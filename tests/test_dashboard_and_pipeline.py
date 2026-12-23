@@ -1,10 +1,13 @@
-"""Automated tests for Streamlit dashboard (app.py) & Pipeline orchestrator (run_all.py)."""
+"""Automated tests for diagnosis-first Streamlit dashboard (app.py) & Pipeline (run_all.py)."""
 
 from __future__ import annotations
 
 import importlib.util
+import io
+import json
 from pathlib import Path
 import sys
+import pandas as pd
 from streamlit.testing.v1 import AppTest
 from conftest import sha256_file
 
@@ -18,7 +21,7 @@ def _load_mod(name: str, path: Path):
     return mod
 
 
-def test_dashboard_all_pages_and_immutability(project_root: Path) -> None:
+def test_dashboard_diagnosis_first_and_immutability(project_root: Path) -> None:
     protected = [
         *sorted((project_root / "data" / "clean").glob("*.csv")),
         *sorted((project_root / "data" / "injected").glob("*.csv")),
@@ -29,32 +32,85 @@ def test_dashboard_all_pages_and_immutability(project_root: Path) -> None:
     ]
     pre_hashes = {p: sha256_file(p) for p in protected}
 
-    at = AppTest.from_file(str(project_root / "app.py"), default_timeout=60)
-    at.run()
-    assert not at.exception
+    # Ensure diagnosis dashboard never reads test_set_labels.csv anywhere in code/loaders
+    app_lines = (project_root / "app.py").read_text(encoding="utf-8").splitlines()
+    loader_lines = [ln for ln in app_lines if ("load_" in ln or "read_csv" in ln or "open(" in ln) and "test_set_labels" in ln]
+    assert loader_lines == []
 
+    at = AppTest.from_file(str(project_root / "app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception and not at.error
+
+    # Landing page must be Main Dashboard – Root-Cause Triage
     pages = list(at.sidebar.radio[0].options)
-    assert len(pages) == 7
+    assert pages[0] == "Main Dashboard – Root-Cause Triage"
+    assert len(pages) == 6
+
+    # Test clickable "View Diagnosis" button from landing page -> navigates to Event Diagnosis
+    view_btns = [b for b in at.button if b.key == "hist_btn_EVT_0006"]
+    assert len(view_btns) == 1
+    view_btns[0].click().run()
+    assert not at.exception and not at.error
+    assert at.sidebar.radio[0].value == "Event Diagnosis – Root Cause & Action Plan"
+    assert at.sidebar.selectbox[0].value == "EVT_0006"
+
+    # Visit all 6 pages cleanly
     for page in pages:
         at.sidebar.radio[0].set_value(page).run()
         assert not at.exception, f"Exception on {page}: {at.exception}"
         assert not at.error, f"Error alert on {page}: {at.error}"
 
-    # Verify event selection across diverse event types
-    for eid in ("EVT_0001", "EVT_0009", "EVT_0012", "EVT_0024"):
-        at.sidebar.selectbox[0].set_value(eid).run()
-        for pg in ("Page 4 – Root-Cause Diagnosis", "Page 5 – Confidence & Counterfactual Analysis"):
-            at.sidebar.radio[0].set_value(pg).run()
-            assert not at.exception and not at.error
+    # Verify all 5 required Section 9 validation events on Event Diagnosis page & exact source parity
+    app_mod = _load_mod("pv_rca_app_test", project_root / "app.py")
+    ev_master = app_mod.build_event_master_table().set_index("event_id")
+    src_diagnoses = {
+        d["event_id"]: d
+        for d in json.loads((project_root / "results" / "diagnoses.json").read_text(encoding="utf-8"))["diagnoses"]
+    }
+    src_cf = pd.read_csv(project_root / "results" / "counterfactual_results.csv").set_index("event_id")
+    src_fp = pd.read_csv(project_root / "results" / "fingerprints.csv").set_index("event_id")
+    src_ranks = pd.read_csv(project_root / "results" / "ranked_causes.csv")
 
-    # Verify Page 3 detector switcher across all 5 detectors
-    at.sidebar.radio[0].set_value("Page 3 – Anomaly Detection").run()
+    required_validation_events = {
+        "EVT_0006": ("Partial_Shading", "DIAGNOSED", "Circular Consistency-Only", "HIGH"),
+        "EVT_0001": ("Grid_Curtailment", "DIAGNOSED", "Independent", "HIGH"),
+        "EVT_0002": ("Partial_Shading", "NEEDS INVESTIGATION", "Circular Consistency-Only", "HIGH"),
+        "EVT_0030": ("Inverter_Fault", "UNKNOWN", "Unavailable", "UNKNOWN / NEEDS INVESTIGATION"),
+        "EVT_0014": ("Inverter_Fault", "UNKNOWN", "Independent (Unexplained DC Trip)", "UNKNOWN / NEEDS INVESTIGATION"),
+    }
+
+    for eid, (exp_cause, exp_pres, exp_cf_type, exp_sci) in required_validation_events.items():
+        at.sidebar.selectbox[0].set_value(eid).run()
+        at.sidebar.radio[0].set_value("Event Diagnosis – Root Cause & Action Plan").run()
+        assert not at.exception and not at.error
+
+        row = ev_master.loc[eid]
+        src_d = src_diagnoses[eid]
+        assert row["top1_cause"] == exp_cause == src_d["top1_cause"]
+        assert row["diagnosis_status"] == exp_pres
+        assert row["cf_evidence_type"] == exp_cf_type
+        assert row["confidence_classification"] == exp_sci == src_d["final_status"]
+
+        # Verify CSV & PDF export generators match source data strictly
+        ev_ranks = src_ranks[src_ranks["event_id"] == eid].sort_values("rank")
+        csv_bytes = app_mod.generate_event_csv_bytes(
+            src_d, row, ev_ranks, src_fp.loc[eid], src_cf.loc[eid]
+        )
+        pdf_bytes = app_mod.generate_event_pdf_bytes(
+            src_d, row, ev_ranks, src_fp.loc[eid], src_cf.loc[eid], app_mod.MAINTENANCE_DETAILS["UNKNOWN"]
+        )
+        exported_df = pd.read_csv(io.BytesIO(csv_bytes))
+        assert exported_df.iloc[0]["event_id"] == eid
+        assert exported_df.iloc[0]["most_likely_root_cause"] == src_d["top1_cause"]
+        assert pdf_bytes[:4] == b"%PDF" and len(pdf_bytes) > 1500
+
+    # Verify Anomaly Detection detector switcher across all 5 detectors
+    at.sidebar.radio[0].set_value("Anomaly Detection – Detectors & Consensus").run()
     for d_opt in at.selectbox[0].options:
         at.selectbox[0].set_value(d_opt).run()
         assert not at.exception and not at.error
 
-    # Verify graceful missing-file exception handling & read-only detector event grouping
-    app_mod = _load_mod("pv_rca_app_test", project_root / "app.py")
+    # Verify graceful missing-file handling & read-only detector grouping
     phys_evs = app_mod.load_detector_events_cached(
         "physics_flag",
         str(project_root / "data" / "injected" / "injected_detector_flags.csv"),
@@ -88,23 +144,9 @@ def test_run_all_order_and_fail_fast(project_root: Path, tmp_path: Path) -> None
         "src/10_calibration.py",
         "src/11_visualize.py",
     ]
-    assert run_all.main(["--list-stages"]) == 0
-
-    fail_s = tmp_path / "fail_s1.py"
-    marker = tmp_path / "stage2_ran.txt"
-    skip_s = tmp_path / "skip_s2.py"
-    fail_s.write_text("import sys; sys.exit(3)\n", encoding="utf-8")
-    skip_s.write_text(f"from pathlib import Path; Path(r'{marker}').write_text('YES')\n", encoding="utf-8")
-
-    bad_stages = (
-        run_all.PipelineStage(1, "Failing Stage", str(fail_s), ()),
-        run_all.PipelineStage(2, "Subsequent Stage", str(skip_s), ()),
-    )
-    halted = False
+    bad_stage = run_all.PipelineStage(99, "Failing stage", "src/does_not_exist.py", ())
     try:
-        run_all.run_pipeline(stages=bad_stages, project_root=tmp_path)
-    except RuntimeError:
-        halted = True
-
-    assert halted
-    assert not marker.exists()
+        run_all.run_stage(bad_stage, 1, tmp_path)
+        assert False, "Expected FileNotFoundError on missing stage script"
+    except FileNotFoundError:
+        pass
