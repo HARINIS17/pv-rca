@@ -1,0 +1,131 @@
+==============================================================================================
+PV-RCA PHASE 2 STEP 5 - FINAL VALIDATION REPORT
+==============================================================================================
+Diagnoses JSON:      C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\diagnoses.json
+Counterfactual CSV:  C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\counterfactual_results.csv
+Stability CSV:       C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\stability_experiments.csv
+
+1. MANDATORY VERIFICATION CHECKS
+  [PASS] 1. All 32 detected events processed
+         Expected: 32 diagnoses & counterfactual rows
+         Actual:   diag=32, cf=32
+  [PASS] 2. Every event has exactly one diagnosis
+         Expected: 32 unique IDs matching injected_events.csv
+         Actual:   unique=32
+  [PASS] 3. Seven candidate causes retained per event
+         Expected: 7 causes in every diagnosis
+         Actual:   all_7=True
+  [PASS] 4. Top-three rankings match ranked_causes.csv
+         Expected: Exact top-3 parity across 32 events
+         Actual:   matched=True
+  [PASS] 5. Counterfactual uses correct cause-specific baseline
+         Expected: Exact method match for all 32 events
+         Actual:   matched=True
+  [PASS] 6. Clean training data alone determines baselines
+         Expected: 20556 valid-physics split=='train' rows
+         Actual:   n=20556, ok=True
+  [PASS] 7. No ground-truth injection labels accessed
+         Expected: 0 label reads, 0 label cols
+         Actual:   reads_labels=False, no_label_cols=True
+  [PASS] 8. Invalid denominators handled
+         Expected: All non-positive denominators marked NA/unavailable
+         Actual:   nonpositive_denoms=4, safe=True
+  [PASS] 9. Explained fractions within [0, 1] when valid
+         Expected: All available values finite in [0,1]
+         Actual:   n_valid=27, ok=True
+  [PASS] 10. Exactly 20 stability runs recorded per event
+         Expected: 640 rows (20 per event)
+         Actual:   rows=640, min=20, max=20
+  [PASS] 11. Stability values within [0, 1]
+         Expected: All 32 values finite in [0,1]
+         Actual:   min=0.00, max=1.00
+  [PASS] 12. Conformal Q90 uses clean training residuals only
+         Expected: Q90=14.406256%
+         Actual:   computed=14.406256%, match=True
+  [PASS] 13. Ranking margins independently reproducible
+         Expected: Exact match across 32 events
+         Actual:   reproducible=True
+  [PASS] 14. Confidence calculations independently reproducible
+         Expected: Exact match when available; NA when counterfactual NA
+         Actual:   reproducible=True
+  [PASS] 15. HIGH/MEDIUM/UNKNOWN rules correctly applied
+         Expected: Exact threshold enforcement
+         Actual:   exact=True
+  [PASS] 16. UNKNOWN cases preserved
+         Expected: All low/missing/unexplained cases set to UNKNOWN
+         Actual:   unknown_count=16, preserved=True
+  [PASS] 17. Maintenance recommendations match cause or UNKNOWN
+         Expected: Exact recommendation mapping for 32 events
+         Actual:   matched=True
+  [PASS] 18. No unverified kWh claims produced
+         Expected: units_verified=False & explicit raw impact unit label
+         Actual:   unverified_flagged=True
+  [PASS] 19. JSON parses successfully
+         Expected: Valid JSON with 32 diagnosis records
+         Actual:   parsed_ok=True
+  [PASS] 20. Original Phase 1 & Phase 2 outputs unchanged
+         Expected: All 11 SHA-256 hashes unchanged
+         Actual:   verified=11, matched=True
+
+2. INDEPENDENT MANUAL AUDIT (6 DIVERSE EVENTS)
+
+--- Manual Audit EVT_0008 | top1=Inverter_Fault | status=UNKNOWN / NEEDS INVESTIGATION ---
+  Window:              2020-06-06T12:45:00 -> 2020-06-06T13:30:00 (60.0m)
+  Counterfactual:      method=restore_median_clean_training_ac_dc_ratio, status=VALID_NON_CIRCULAR
+  Power values:        P_act=604.7542, P_exp=858.3024, P_cf=854.7625, loss=253.5483
+  Explained fraction:  0.986038 (diagnosis=0.9860384344570119)
+  Stability (20 runs): 0/20 = 0.0000 (diagnosis=0.0000)
+  Margin:              (0.555882 - 0.427778) / 0.555882 = 0.230453 (diagnosis=0.230453)
+  Conformal check:     mean|res%|=10.8250% vs Q90=14.4063% -> abnormal=False (diagnosis=False)
+  Confidence & action: conf=0.3649473328062393 -> status=UNKNOWN / NEEDS INVESTIGATION | action='Manual site investigation.'
+
+--- Manual Audit EVT_0013 | top1=Grid_Curtailment | status=HIGH ---
+  Window:              2020-06-07T11:00:00 -> 2020-06-07T13:15:00 (150.0m)
+  Counterfactual:      method=restore_median_clean_training_ac_dc_ratio, status=VALID_NON_CIRCULAR
+  Power values:        P_act=748.3400, P_exp=1212.0186, P_cf=1234.9908, loss=463.6786
+  Explained fraction:  1.000000 (diagnosis=1.0)
+  Stability (20 runs): 20/20 = 1.0000 (diagnosis=1.0000)
+  Margin:              (0.700000 - 0.411250) / 0.700000 = 0.412500 (diagnosis=0.412500)
+  Conformal check:     mean|res%|=2.3258% vs Q90=14.4063% -> abnormal=False (diagnosis=False)
+  Confidence & action: conf=0.82375 -> status=HIGH | action='Confirm dispatch limits.'
+
+--- Manual Audit EVT_0002 | top1=Partial_Shading | status=HIGH ---
+  Window:              2020-06-04T12:15:00 -> 2020-06-04T13:15:00 (75.0m)
+  Counterfactual:      method=restore_physics_based_expected_dc_power, status=VALID_CIRCULAR
+  Power values:        P_act=811.9935, P_exp=1117.0667, P_cf=1117.0667, loss=305.0732
+  Explained fraction:  1.000000 (diagnosis=1.0)
+  Stability (20 runs): 20/20 = 1.0000 (diagnosis=1.0000)
+  Margin:              (0.700000 - 0.700000) / 0.700000 = 0.000000 (diagnosis=0.000000)
+  Conformal check:     mean|res%|=26.7986% vs Q90=14.4063% -> abnormal=True (diagnosis=True)
+  Confidence & action: conf=0.7 -> status=HIGH | action='Inspect for obstructions.'
+
+--- Manual Audit EVT_0009 | top1=Sensor_Fault | status=UNKNOWN / NEEDS INVESTIGATION ---
+  Window:              2020-06-06T13:30:00 -> 2020-06-06T14:00:00 (45.0m)
+  Counterfactual:      method=restore_model_corrected_irradiance, status=UNAVAILABLE_NONPOSITIVE_LOSS_DENOMINATOR
+  Power values:        P_act=915.6452, P_exp=811.9393, P_cf=811.9393, loss=-103.7059
+  Explained fraction:  NA (diagnosis=None)
+  Stability (20 runs): 0/20 = 0.0000 (diagnosis=0.0000)
+  Margin:              (1.000000 - 0.625000) / 1.000000 = 0.375000 (diagnosis=0.375000)
+  Conformal check:     mean|res%|=21.8592% vs Q90=14.4063% -> abnormal=True (diagnosis=True)
+  Confidence & action: conf=None -> status=UNKNOWN / NEEDS INVESTIGATION | action='Manual site investigation.'
+
+--- Manual Audit EVT_0027 | top1=Inverter_Fault | status=UNKNOWN / NEEDS INVESTIGATION ---
+  Window:              2020-06-14T11:00:00 -> 2020-06-14T14:15:00 (210.0m)
+  Counterfactual:      method=restore_median_clean_training_ac_dc_ratio, status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  Power values:        P_act=37.9375, P_exp=893.5745, P_cf=37.9394, loss=855.6370
+  Explained fraction:  0.000002 (diagnosis=2.2582994425692675e-06)
+  Stability (20 runs): 20/20 = 1.0000 (diagnosis=1.0000)
+  Margin:              (0.700000 - 0.451111) / 0.700000 = 0.355556 (diagnosis=0.355556)
+  Conformal check:     mean|res%|=96.2256% vs Q90=14.4063% -> abnormal=True (diagnosis=True)
+  Confidence & action: conf=0.5066673441564995 -> status=UNKNOWN / NEEDS INVESTIGATION | action='Manual site investigation.'
+
+--- Manual Audit EVT_0030 | top1=Inverter_Fault | status=UNKNOWN / NEEDS INVESTIGATION ---
+  Window:              2020-06-16T12:30:00 -> 2020-06-16T12:45:00 (30.0m)
+  Counterfactual:      method=restore_median_clean_training_ac_dc_ratio, status=UNAVAILABLE_ZERO_DC
+  Power values:        P_act=0.0000, P_exp=657.0743, P_cf=NA, loss=657.0743
+  Explained fraction:  NA (diagnosis=None)
+  Stability (20 runs): 20/20 = 1.0000 (diagnosis=1.0000)
+  Margin:              (1.000000 - 0.550000) / 1.000000 = 0.450000 (diagnosis=0.450000)
+  Conformal check:     mean|res%|=100.0000% vs Q90=14.4063% -> abnormal=True (diagnosis=True)
+  Confidence & action: conf=None -> status=UNKNOWN / NEEDS INVESTIGATION | action='Manual site investigation.'
+==============================================================================================

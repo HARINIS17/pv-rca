@@ -1,0 +1,41 @@
+============================================================================================
+PV-RCA PHASE 2 STEP 4 - KNOWLEDGE GRAPH & ROOT-CAUSE RANKING SUMMARY
+============================================================================================
+Fingerprints input:   C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\fingerprints.csv
+Flags input:          C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\injected\injected_detector_flags.csv (label-free)
+Knowledge graph out:  C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\knowledge_graph.graphml
+Ranked causes out:    C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\ranked_causes.csv
+
+1. KNOWLEDGE GRAPH STRUCTURE
+  Nodes (13): {'fault_cause': 7, 'signal': 5, 'component': 1}
+  Edges (33): {'cause_effect': 24, 'physical_dependency': 9}
+
+2. RANKING OVERVIEW (32 EVENTS x 7 CAUSES = 224 ROWS)
+  Top-1 cause distribution: {'Inverter_Fault': 11, 'Grid_Curtailment': 8, 'Partial_Shading': 7, 'Sensor_Fault': 5, 'String_Module_Degradation': 1}
+  Top-1 final score range:  min=0.5559, median=0.8631, max=1.0000
+  Top-1 to Top-2 margin:    min=0.0000, median=0.2425, max=0.5625
+
+3. PER-CAUSE SUMMARY
+  Soiling                    top1= 0 | sig_mean=0.441 | final_mean=0.390 | granger_avail=18/32
+  Partial_Shading            top1= 7 | sig_mean=0.488 | final_mean=0.421 | granger_avail=18/32
+  Inverter_Fault             top1=11 | sig_mean=0.499 | final_mean=0.420 | granger_avail=18/32
+  String_Module_Degradation  top1= 1 | sig_mean=0.562 | final_mean=0.485 | granger_avail=18/32
+  Sensor_Fault               top1= 5 | sig_mean=0.462 | final_mean=0.431 | granger_avail=18/32
+  Grid_Curtailment           top1= 8 | sig_mean=0.326 | final_mean=0.307 | granger_avail=11/32
+  Environmental_Transient    top1= 0 | sig_mean=0.499 | final_mean=0.459 | granger_avail=18/32
+
+4. GRANGER CAUSALITY AVAILABILITY ([start_time - 1h, end_time], maxlag<=4, alpha=0.05)
+  module_temp    available=18/32, significant(p<0.05)= 5, unavailable=14
+  irradiance     available=18/32, significant(p<0.05)= 4, unavailable=14
+  ac_dc_ratio    available=11/32, significant(p<0.05)= 1, unavailable=21
+  Unavailable handling: When all mapped predictors for a cause are unavailable
+    (e.g., n < 8 observations or constant/missing AC/DC series), granger_evidence is
+    preserved as NA and final_score renormalizes cleanly to 1.0 * signature_score
+    so missing tests are never penalized as negative 0.0 evidence.
+
+5. DOCUMENTED NOTE ON PROJECT PLAN REFERENCE
+  - report/PV-RCA_3-Day_Project_Plan.pdf was not present in the workspace on disk;
+    cause-to-signal relationships follow standard solar PV physics and the fault
+    mechanisms documented in README.md and report/injection_summary.txt without
+    referencing any injection labels.
+============================================================================================

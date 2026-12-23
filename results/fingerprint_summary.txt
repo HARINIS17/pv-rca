@@ -1,0 +1,42 @@
+========================================================================================
+PV-RCA PHASE 2 STEP 3 - EVENT FINGERPRINTING SUMMARY
+========================================================================================
+Clean baseline source:   C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\features.csv (split=='train' & is_valid_physics, n=20556)
+Injected flags source:   C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\injected\injected_detector_flags.csv (label-free)
+Detected events source:  C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\injected\injected_events.csv
+Output CSV:              C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\fingerprints.csv
+
+1. EVENT COVERAGE & COMPLETENESS
+  Total events fingerprinted:    32
+  Complete fingerprints (7/7):   31
+  Partial fingerprints (<7/7):   1
+  Unique inverters affected:     19
+  Duration (min):                min=30.0, median=75.0, max=210.0
+
+2. SIGNAL DEVIATION STATISTICS (TIME-OF-DAY HH:MM CLEAN TRAINING BASELINES)
+  dc_power               train_global= 622.1170 +/- 375.5555 | abs_dev_med=-144.7184 | pct_dev_med=  -18.41% | NA=0 | dirs={'negative': 18, 'positive': 9, 'unchanged': 5}
+  ac_power               train_global= 608.3455 +/- 366.4783 | abs_dev_med=-252.5809 | pct_dev_med=  -26.65% | NA=0 | dirs={'negative': 26, 'unchanged': 5, 'positive': 1}
+  performance_ratio      train_global=   0.9696 +/-   0.0976 | abs_dev_med=  -0.3779 | pct_dev_med=  -38.19% | NA=0 | dirs={'negative': 28, 'positive': 4}
+  irradiance             train_global=   0.4620 +/-   0.2884 | abs_dev_med=  +0.0963 | pct_dev_med=  +15.25% | NA=0 | dirs={'positive': 17, 'unchanged': 9, 'negative': 6}
+  module_temp            train_global=  41.8260 +/-  11.3192 | abs_dev_med=  +0.2491 | pct_dev_med=   +0.51% | NA=0 | dirs={'unchanged': 17, 'negative': 12, 'positive': 3}
+  ac_dc_ratio            train_global=   0.9776 +/-   0.0039 | abs_dev_med=  -0.0007 | pct_dev_med=   -0.07% | NA=1 | dirs={'unchanged': 21, 'negative': 10, 'NA': 1}
+  irr_power_consistency  train_global=  -0.8186 +/-   9.9462 | abs_dev_med= -28.5012 | pct_dev_med=-1226.47% | NA=0 | dirs={'negative': 20, 'unchanged': 8, 'positive': 4}
+  Note: irr_power_consistency uses existing residual_pct (baseline near 0%);
+        abs_dev (percentage points) is the primary magnitude, while pct_dev amplifies small denominators.
+
+3. ONSET ORDER COVERAGE (2-SD CROSSINGS WITHIN EVENT WINDOW)
+  Onset stage counts:            {'has_1st_onset': 32, 'has_2nd_onset': 10, 'has_3rd_onset': 4, 'first_simultaneous': 31}
+  First onset signal counts:     {'irr_power_consistency + performance_ratio': 11, 'ac_dc_ratio + performance_ratio': 9, 'ac_power + dc_power + irr_power_consistency + performance_ratio': 9, 'irr_power_consistency + module_temp + performance_ratio': 2, 'module_temp': 1}
+
+4. EVENT SHAPE DISTRIBUTION
+  Shape counts:                  {'STEP': 12, 'TRANSIENT': 9, 'UNCLEAR': 7, 'GRADUAL': 4}
+  Residual slope (%/hr):         min=-57.22, median=+0.54, max=+43.65
+
+5. TIME-OF-DAY DISTRIBUTION (MIDPOINT BOUNDARIES: <11:00 MORNING, 11:00-14:00 MIDDAY, >=14:00 AFTERNOON)
+  Time-of-day counts:            {'MIDDAY': 26, 'MORNING': 4, 'AFTERNOON': 2}
+
+6. MISSING SIGNAL INFORMATION
+  EVT_0030 (zBIq5rxdHJRwDNY, 2020-06-16 12:30:00): missing=[ac_dc_ratio] (dc_power_injected == 0 throughout event; AC/DC ratio undefined)
+  Note: second/third onset fields and onset time differences are preserved as NA when fewer
+        than 2 or 3 distinct 2-SD crossing timestamps occur inside the event window.
+========================================================================================

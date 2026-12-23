@@ -1,0 +1,91 @@
+==================================================================================================
+PV-RCA PHASE 3 STEP 3 - CONFIDENCE CALIBRATION ANALYSIS SUMMARY
+==================================================================================================
+WARNING - SMALL SAMPLE SIZE: Only n = 11 / 70 (15.7%) injected events have a valid 1-to-1 consensus
+  match (>= 50% overlap) with ground-truth categories (partial_shading=5, grid_curtailment=6).
+  Five fault categories have 0 matched events. All calibration metrics are descriptive only and
+  must NOT be interpreted as proof of statistical calibration.
+
+Metric definitions:
+  - Correctness target y_i: 1 if top1_cause == LABEL_TO_DIAGNOSIS_CAUSE[fault_type], else 0 (n=11).
+  - Unmatched/baseline-only consensus events (21/32) are excluded from correctness & ECE/Brier.
+  - ECE = sum_b (|B_b| / n) * |acc(B_b) - mean_conf(B_b)| across 5 equal-width 0.20 bins on [0, 1].
+  - Brier = (1 / n) * sum_i (conf_i - y_i)^2 treating heuristic composite confidence on [0, 1].
+  - Original confidence:    0.4*Stability + 0.3*Explained_fraction + 0.3*Normalized_margin.
+  - Alternative confidence: (0.4/0.7)*Stability + (0.3/0.7)*Normalized_margin on circular
+    counterfactuals (VALID_CIRCULAR, VALID_CIRCULAR_SENSOR); original preserved otherwise.
+
+1. OVERALL CALIBRATION ON MATCHED EVENTS (n = 11 evaluated, 21 excluded)
+  Original Confidence    | mean_conf=0.6788 | obs_top1_acc=0.8182 (9/11) | ECE(5-bin)=0.1940 | Brier=0.0931
+  Alternative Confidence | mean_conf=0.5982 | obs_top1_acc=0.8182 (9/11) | ECE(5-bin)=0.2201 | Brier=0.1327
+
+  All-32 Consensus Events Confidence Distribution (valid vs unavailable NA):
+    Original   : valid=27/32 (NA=5) | min=0.2063, q25=0.4883, median=0.6800, mean=0.6018, q75=0.7757, max=0.8470
+    Alternative: valid=27/32 (NA=5) | min=0.0008, q25=0.4790, median=0.5429, mean=0.5450, q75=0.7757, max=0.8470
+
+2. RELIABILITY BINS ON MATCHED EVENTS (n = 11)
+  [original] 5 equal-width 0.20 bins:
+    [0.0, 0.2)  | n= 0 | correct= 0 | obs_acc=    NA | mean_conf=    NA | gap=    NA | events=-
+    [0.2, 0.4)  | n= 1 | correct= 0 | obs_acc=0.0000 | mean_conf=0.3006 | gap=0.3006 | events=EVT_0024
+    [0.4, 0.6)  | n= 2 | correct= 1 | obs_acc=0.5000 | mean_conf=0.4964 | gap=0.0036 | events=EVT_0012,EVT_0022
+    [0.6, 0.8)  | n= 4 | correct= 4 | obs_acc=1.0000 | mean_conf=0.7216 | gap=0.2784 | events=EVT_0020,EVT_0023,EVT_0025,EVT_0029
+    [0.8, 1.0]  | n= 4 | correct= 4 | obs_acc=1.0000 | mean_conf=0.8219 | gap=0.1781 | events=EVT_0007,EVT_0013,EVT_0026,EVT_0031
+  [original] 3 decision-band bins:
+    [0.0, 0.4) [UNKNOWN band]  | n= 1 | correct= 0 | obs_acc=0.0000 | mean_conf=0.3006 | gap=0.3006
+    [0.4, 0.6) [MEDIUM band]   | n= 2 | correct= 1 | obs_acc=0.5000 | mean_conf=0.4964 | gap=0.0036
+    [0.6, 1.0] [HIGH band]     | n= 8 | correct= 8 | obs_acc=1.0000 | mean_conf=0.7717 | gap=0.2283
+  [alternative_circular_aware] 5 equal-width 0.20 bins:
+    [0.0, 0.2)  | n= 1 | correct= 0 | obs_acc=0.0000 | mean_conf=0.0008 | gap=0.0008 | events=EVT_0024
+    [0.2, 0.4)  | n= 1 | correct= 1 | obs_acc=1.0000 | mean_conf=0.2857 | gap=0.7143 | events=EVT_0012
+    [0.4, 0.6)  | n= 3 | correct= 2 | obs_acc=0.6667 | mean_conf=0.5357 | gap=0.1309 | events=EVT_0020,EVT_0022,EVT_0029
+    [0.6, 0.8)  | n= 2 | correct= 2 | obs_acc=1.0000 | mean_conf=0.6996 | gap=0.3004 | events=EVT_0023,EVT_0025
+    [0.8, 1.0]  | n= 4 | correct= 4 | obs_acc=1.0000 | mean_conf=0.8219 | gap=0.1781 | events=EVT_0007,EVT_0013,EVT_0026,EVT_0031
+  [alternative_circular_aware] 3 decision-band bins:
+    [0.0, 0.4) [UNKNOWN band]  | n= 2 | correct= 1 | obs_acc=0.5000 | mean_conf=0.1433 | gap=0.3567
+    [0.4, 0.6) [MEDIUM band]   | n= 3 | correct= 2 | obs_acc=0.6667 | mean_conf=0.5357 | gap=0.1309
+    [0.6, 1.0] [HIGH band]     | n= 6 | correct= 6 | obs_acc=1.0000 | mean_conf=0.7811 | gap=0.2189
+
+3. ORIGINAL vs ALTERNATIVE COMPARISON ON CIRCULAR EVENTS (9/32 EVENTS; 5 IN MATCHED N=11)
+  EVT_0002 [Partial_Shading           | UNMATCHED               ]: orig=0.7000 (HIGH) -> alt=0.5714 (MEDIUM)
+  EVT_0004 [Sensor_Fault              | UNMATCHED               ]: orig=0.3405 (UNKNOWN / NEEDS INVESTIGATION) -> alt=0.0579 (UNKNOWN / NEEDS INVESTIGATION)
+  EVT_0006 [Partial_Shading           | UNMATCHED               ]: orig=0.7500 (HIGH) -> alt=0.6429 (HIGH)
+  EVT_0012 [Partial_Shading           | MATCHED(partial_shading)]: orig=0.5000 (MEDIUM) -> alt=0.2857 (UNKNOWN / NEEDS INVESTIGATION)
+  EVT_0020 [Partial_Shading           | MATCHED(partial_shading)]: orig=0.7000 (HIGH) -> alt=0.5714 (MEDIUM)
+  EVT_0021 [Partial_Shading           | UNMATCHED               ]: orig=0.7000 (HIGH) -> alt=0.5714 (MEDIUM)
+  EVT_0024 [String_Module_Degradation | MATCHED(partial_shading)]: orig=0.3006 (UNKNOWN / NEEDS INVESTIGATION) -> alt=0.0008 (UNKNOWN / NEEDS INVESTIGATION)
+  EVT_0025 [Partial_Shading           | MATCHED(partial_shading)]: orig=0.7500 (HIGH) -> alt=0.6429 (HIGH)
+  EVT_0029 [Partial_Shading           | MATCHED(partial_shading)]: orig=0.6800 (HIGH) -> alt=0.5429 (MEDIUM)
+
+4. DECISION STATUS & UNKNOWN ANALYSIS (ALL 32 EVENTS AND MATCHED N = 11)
+  [Original Phase 2]
+    HIGH                          | all32=14 (valid_conf=14) | conf_med=0.7757, range=[0.6800, 0.8470] | matched= 8/11, top1_corr= 8, acc=1.0000
+    MEDIUM                        | all32= 2 (valid_conf= 2) | conf_med=0.4964, range=[0.4929, 0.5000] | matched= 2/11, top1_corr= 1, acc=0.5000
+    UNKNOWN / NEEDS INVESTIGATION | all32=16 (valid_conf=11) | conf_med=0.4744, range=[0.2063, 0.5067] | matched= 1/11, top1_corr= 0, acc=0.0000
+  [Alternative (Circular-Aware)]
+    HIGH                          | all32=10 (valid_conf=10) | conf_med=0.8200, range=[0.6429, 0.8470] | matched= 6/11, top1_corr= 6, acc=1.0000
+    MEDIUM                        | all32= 5 (valid_conf= 5) | conf_med=0.5714, range=[0.4929, 0.5714] | matched= 3/11, top1_corr= 2, acc=0.6667
+    UNKNOWN / NEEDS INVESTIGATION | all32=17 (valid_conf=12) | conf_med=0.4197, range=[0.0008, 0.5067] | matched= 2/11, top1_corr= 1, acc=0.5000
+  Note: On the single originally UNKNOWN matched event (EVT_0024, tied Partial_Shading vs String_Module_Degradation), raw top1_cause differed from Partial_Shading, so UNKNOWN safely abstained rather than issuing an overconfident wrong diagnosis.
+
+5. MATCHED EVENTS DETAIL (ALL 11 EVALUATED EVENTS)
+  EVT_0007 | INJ_0060 (grid_curtailment, NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=1) | cf=VALID_NON_CIRCULAR | orig=0.8162 [HIGH] | alt=0.8162 [HIGH]
+  EVT_0012 | INJ_0024 (partial_shading , NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=1) | cf=VALID_CIRCULAR     | orig=0.5000 [MEDIUM] | alt=0.2857 [UNKNOWN / NEEDS INVESTIGATION]
+  EVT_0013 | INJ_0055 (grid_curtailment, NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=1) | cf=VALID_NON_CIRCULAR | orig=0.8237 [HIGH] | alt=0.8237 [HIGH]
+  EVT_0020 | INJ_0028 (partial_shading , NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=1) | cf=VALID_CIRCULAR     | orig=0.7000 [HIGH] | alt=0.5714 [MEDIUM]
+  EVT_0022 | INJ_0057 (grid_curtailment, HYBRID_BASELINE_AND_INJECTED  ) | top1=Inverter_Fault (ok=0) | cf=VALID_NON_CIRCULAR | orig=0.4929 [MEDIUM] | alt=0.4929 [MEDIUM]
+  EVT_0023 | INJ_0053 (grid_curtailment, NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=1) | cf=VALID_NON_CIRCULAR | orig=0.7562 [HIGH] | alt=0.7562 [HIGH]
+  EVT_0024 | INJ_0023 (partial_shading , NEWLY_DETECTED_INJECTED_OVERLAP) | top1=String_Module_Degradation (ok=0) | cf=VALID_CIRCULAR     | orig=0.3006 [UNKNOWN / NEEDS INVESTIGATION] | alt=0.0008 [UNKNOWN / NEEDS INVESTIGATION]
+  EVT_0025 | INJ_0021 (partial_shading , NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=1) | cf=VALID_CIRCULAR     | orig=0.7500 [HIGH] | alt=0.6429 [HIGH]
+  EVT_0026 | INJ_0051 (grid_curtailment, NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=1) | cf=VALID_NON_CIRCULAR | orig=0.8237 [HIGH] | alt=0.8237 [HIGH]
+  EVT_0029 | INJ_0026 (partial_shading , NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=1) | cf=VALID_CIRCULAR     | orig=0.6800 [HIGH] | alt=0.5429 [MEDIUM]
+  EVT_0031 | INJ_0054 (grid_curtailment, NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=1) | cf=VALID_NON_CIRCULAR | orig=0.8237 [HIGH] | alt=0.8237 [HIGH]
+
+6. SCIENTIFIC LIMITATIONS
+  - Only 11 injected events are matched (>= 50% overlap), yielding wide bin uncertainties.
+  - Five fault categories (soiling, inverter_fault, string_degradation, sensor_fault,
+    environmental_transient) have 0 matched events in calibration evaluation.
+  - Synthetic fault injections do not represent field fault prevalence or sensor noise.
+  - Low ECE or Brier score on n=11 (with empty bins) does NOT establish statistical calibration.
+  - Circular counterfactuals (VALID_CIRCULAR / VALID_CIRCULAR_SENSOR) confirm accounting
+    consistency rather than providing independent causal validation.
+==================================================================================================

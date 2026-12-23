@@ -1,0 +1,9 @@
+row_type,fault_category,diagnosis_cause_name,n_total_injections,n_matched_events_ge50pct,attribution_coverage,n_evaluated_non_unknown,n_unknown_among_matched,top1_correct,top1_accuracy,top2_correct,top2_accuracy,decision_non_unknown_top1_accuracy,n_ambiguous_hybrid_matches,matched_event_ids,notes
+overall,ALL,ALL,70,11,0.15714285714285714,10,1,9,0.8181818181818182,10,0.9090909090909091,0.9,1,"EVT_0007,EVT_0012,EVT_0013,EVT_0020,EVT_0022,EVT_0023,EVT_0024,EVT_0025,EVT_0026,EVT_0029,EVT_0031",Evaluated strictly on 1-to-1 matched events (>= 50% overlap).
+per_category,soiling,Soiling,10,0,0.0,0,0,0,,0,,,0,none,No injected windows matched >= 50% overlap; accuracy preserved as NA.
+per_category,partial_shading,Partial_Shading,10,5,0.5,4,1,4,0.8,5,1.0,1.0,0,"EVT_0012,EVT_0020,EVT_0024,EVT_0025,EVT_0029",Clean 1-to-1 matches.
+per_category,inverter_fault,Inverter_Fault,10,0,0.0,0,0,0,,0,,,0,none,No injected windows matched >= 50% overlap; accuracy preserved as NA.
+per_category,string_degradation,String_Module_Degradation,10,0,0.0,0,0,0,,0,,,0,none,No injected windows matched >= 50% overlap; accuracy preserved as NA.
+per_category,sensor_fault,Sensor_Fault,10,0,0.0,0,0,0,,0,,,0,none,No injected windows matched >= 50% overlap; accuracy preserved as NA.
+per_category,grid_curtailment,Grid_Curtailment,10,6,0.6,6,0,5,0.8333333333333334,5,0.8333333333333334,0.8333333333333334,1,"EVT_0007,EVT_0013,EVT_0022,EVT_0023,EVT_0026,EVT_0031",Includes hybrid baseline+injected match EVT_0022
+per_category,environmental_transient,Environmental_Transient,10,0,0.0,0,0,0,,0,,,0,none,No injected windows matched >= 50% overlap; accuracy preserved as NA.

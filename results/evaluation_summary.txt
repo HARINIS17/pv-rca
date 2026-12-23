@@ -1,0 +1,70 @@
+==================================================================================================
+PV-RCA PHASE 3 STEP 1 - EVALUATION FRAMEWORK SUMMARY
+==================================================================================================
+Matching Rule:     Strict 1-to-1 matching requiring >= 50.0% inclusive overlap of injection
+                   duration (greedy descending overlap_fraction, overlap_minutes, IDs).
+                   Note: 15-minute discrete grid slots -> overlap_min = (min_end - max_start)/60 + 15.
+
+1. DETECTION EVALUATION (4 INDIVIDUAL DETECTORS + 2-OF-4 CONSENSUS)
+  Observation-level evaluated on valid_physics_injected==True (n=14,872; injected=5,319).
+  Note: Observation-level FP includes real unlabelled baseline test anomalies (14 events).
+  physics      | obs P=0.479 R=0.030 F1=0.057 (TP=160, FP=174, FN=5159) | ev_matched= 8/70 ( 11.4%) | delay_med=0.0m | events=51 (base=9, hyb=0, new_inj=38, unm=4, unm/day=0.286)
+  group        | obs P=0.417 R=0.024 F1=0.044 (TP=125, FP=175, FN=5194) | ev_matched= 5/70 (  7.1%) | delay_med=15.0m | events=40 (base=10, hyb=0, new_inj=22, unm=8, unm/day=0.571)
+  iforest      | obs P=0.378 R=0.021 F1=0.039 (TP=110, FP=181, FN=5209) | ev_matched= 7/70 ( 10.0%) | delay_med=0.0m | events=44 (base=12, hyb=1, new_inj=19, unm=12, unm/day=0.857)
+  autoencoder  | obs P=0.314 R=0.026 F1=0.049 (TP=140, FP=306, FN=5179) | ev_matched= 9/70 ( 12.9%) | delay_med=0.0m | events=86 (base=10, hyb=1, new_inj=27, unm=48, unm/day=3.429)
+  consensus    | obs P=0.473 R=0.021 F1=0.041 (TP=113, FP=126, FN=5206) | ev_matched=11/70 ( 15.7%) | delay_med=15.0m | events=32 (base=13, hyb=1, new_inj=18, unm=0, unm/day=0.000)
+
+  Consensus Per-Category Breakdown (1-to-1 >= 50% matched):
+  soiling                  | matched= 0/10 (  0.0%) | obs_R=0.003 | mean_delay=NA
+  partial_shading          | matched= 5/10 ( 50.0%) | obs_R=0.371 | mean_delay=+18.0m
+  inverter_fault           | matched= 0/10 (  0.0%) | obs_R=0.133 | mean_delay=NA
+  string_degradation       | matched= 0/10 (  0.0%) | obs_R=0.038 | mean_delay=NA
+  sensor_fault             | matched= 0/10 (  0.0%) | obs_R=0.034 | mean_delay=NA
+  grid_curtailment         | matched= 6/10 ( 60.0%) | obs_R=0.431 | mean_delay=+2.5m
+  environmental_transient  | matched= 0/10 (  0.0%) | obs_R=0.000 | mean_delay=NA
+
+2. FALSE-ALARM & BASELINE EVENT SEPARATION (14 CLEAN TEST DAYS)
+  - Original clean test set contains 14 baseline anomalous events (EVT_0044..EVT_0057) without
+    ground-truth fault labels; these MUST NOT be treated as false alarms.
+  - Consensus 32 events partition into: 13 ORIGINAL_BASELINE_ONLY + 1 HYBRID (EVT_0022 merges
+    baseline EVT_0053 with INJ_0057) + 18 NEWLY_DETECTED_INJECTED_OVERLAP + 0 UNMATCHED_NEW_EVENT.
+  - Unmatched new event rate per clean test day (14 days) is an operational proxy only.
+
+3. ROOT-CAUSE ATTRIBUTION EVALUATION (11 MATCHED CONSENSUS EVENTS >= 50% OVERLAP)
+  ALL                      | cov=11/70 ( 15.7%) | top1=81.8% (9/11)     | top2=90.9% (10/11)    | non_unk_top1=90.0% (n=10)
+  soiling                  | cov= 0/10 (  0.0%) | top1=NA               | top2=NA               | non_unk_top1=NA
+  partial_shading          | cov= 5/10 ( 50.0%) | top1=80.0% (4/5)      | top2=100.0% (5/5)     | non_unk_top1=100.0% (n=4)
+  inverter_fault           | cov= 0/10 (  0.0%) | top1=NA               | top2=NA               | non_unk_top1=NA
+  string_degradation       | cov= 0/10 (  0.0%) | top1=NA               | top2=NA               | non_unk_top1=NA
+  sensor_fault             | cov= 0/10 (  0.0%) | top1=NA               | top2=NA               | non_unk_top1=NA
+  grid_curtailment         | cov= 6/10 ( 60.0%) | top1=83.3% (5/6)      | top2=83.3% (5/6)      | non_unk_top1=83.3% (n=6)
+  environmental_transient  | cov= 0/10 (  0.0%) | top1=NA               | top2=NA               | non_unk_top1=NA
+
+  Matched Event Details:
+  EVT_0007 <-> INJ_0060 (grid_curtailment, ov=0.50, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=True), top2=Environmental_Transient (ok2=True), status=HIGH
+  EVT_0012 <-> INJ_0024 (partial_shading , ov=1.00, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=True), top2=String_Module_Degradation (ok2=True), status=MEDIUM
+  EVT_0013 <-> INJ_0055 (grid_curtailment, ov=0.83, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=True), top2=Environmental_Transient (ok2=True), status=HIGH
+  EVT_0020 <-> INJ_0028 (partial_shading , ov=0.50, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=True), top2=String_Module_Degradation (ok2=True), status=HIGH
+  EVT_0022 <-> INJ_0057 (grid_curtailment, ov=0.83, cls=HYBRID_BASELINE_AND_INJECTED) | top1=Inverter_Fault (ok=False), top2=Environmental_Transient (ok2=False), status=MEDIUM
+  EVT_0023 <-> INJ_0053 (grid_curtailment, ov=0.75, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=True), top2=Environmental_Transient (ok2=True), status=HIGH
+  EVT_0024 <-> INJ_0023 (partial_shading , ov=0.50, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=String_Module_Degradation (ok=False), top2=Partial_Shading (ok2=True), status=UNKNOWN / NEEDS INVESTIGATION
+  EVT_0025 <-> INJ_0021 (partial_shading , ov=0.50, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=True), top2=String_Module_Degradation (ok2=True), status=HIGH
+  EVT_0026 <-> INJ_0051 (grid_curtailment, ov=0.83, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=True), top2=Environmental_Transient (ok2=True), status=HIGH
+  EVT_0029 <-> INJ_0026 (partial_shading , ov=0.83, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Partial_Shading (ok=True), top2=String_Module_Degradation (ok2=True), status=HIGH
+  EVT_0031 <-> INJ_0054 (grid_curtailment, ov=0.50, cls=NEWLY_DETECTED_INJECTED_OVERLAP) | top1=Grid_Curtailment (ok=True), top2=Environmental_Transient (ok2=True), status=HIGH
+
+4. COUNTERFACTUAL EVALUATION (SEPARATED BY INDEPENDENCE CATEGORY)
+  CIRCULAR_CONSISTENCY_ONLY  | events= 9 (matched=5, base=0) | ef=1.0000 [1.0000, 1.0000] | matched_cats=partial_shading
+  INDEPENDENT_NON_CIRCULAR   | events=18 (matched=6, base=8) | ef=0.5212 [0.0000, 1.0000] | matched_cats=grid_curtailment
+  UNAVAILABLE                | events= 5 (matched=0, base=5) | ef=NA | matched_cats=none
+  IMPORTANT: Circular restorations (Partial_Shading, String_Module_Degradation, Sensor_Fault)
+  always yield explained_fraction=1.0 when P_expected > P_actual and are NOT independent causal proof.
+
+5. LIMITATIONS
+  - Synthetic fault evaluation measures performance on injected perturbations, NOT real-world accuracy.
+  - Five fault categories (soiling, string_degradation, inverter_fault, sensor_fault,
+    environmental_transient) had 0/10 matched events >= 50% overlap under frozen Phase 1 thresholds;
+    attribution accuracy for those categories is preserved as NA.
+  - EVT_0022 merges pre-existing baseline trip EVT_0053 (10:00-10:15) with grid curtailment INJ_0057
+    (10:45-12:00), creating an ambiguous hybrid event whose top-1 diagnosis reflects the initial trip.
+==================================================================================================

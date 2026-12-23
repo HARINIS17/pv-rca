@@ -1,0 +1,82 @@
+======================================================================================
+PV-RCA PHASE 2 STEP 1 - CONTROLLED FAULT INJECTION SUMMARY
+======================================================================================
+Input features:      C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\features.csv
+Existing events:     C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\events.csv
+Random seed:         42
+Training P_STC used: 1484.8474 (gamma=-0.004)
+Test period rows:    29372 (2020-06-04 00:00:00 -> 2020-06-17 23:45:00)
+Total injections:    70
+Injections/category: {'soiling': 10, 'partial_shading': 10, 'inverter_fault': 10, 'string_degradation': 10, 'sensor_fault': 10, 'grid_curtailment': 10, 'environmental_transient': 10}
+Affected inverters (22/22): ['1BY6WEcLGh8j5v7', '1IF53ai7Xc0U56Y', '3PZuoBAID5Wc2HD', '7JYdWkrLSPkdwr4', 'McdE0feGgRqW7Ca', 'VHMLBKoKgIrUVDU', 'WRmjgnKYAwPKWDb', 'YxYtjZvoooNbGkE', 'ZnxXDlPa8U1GXgE', 'ZoEaEvLYb1n2sOq', 'adLQvlD726eNBSB', 'bvBOhCH3iADSZry', 'iCRJl6heRkivqQ3', 'ih0vzX44oOqAx2f', 'pkci93gMrogZuBj', 'rGa61gmuvPhdLxV', 'sjndEbLyjtCKgGv', 'uHbuxQJl8lW7ozc', 'wCURE6d3bPkepu2', 'z9Y9gH1T5YWrNuG', 'zBIq5rxdHJRwDNY', 'zVJPv84UY57bAof']
+Total injected rows: 10146 / 29372 (daytime valid: 5319)
+
+1. CATEGORY-LEVEL SIGNAL COMPARISON (ORIGINAL VS MODIFIED ON AFFECTED DAYTIME ROWS)
+
+  [soiling] injections=10, daytime_rows=4204, dur_min=[10080..14400]
+    DC scaled:   orig_mean=597.27 -> inj_mean=552.79
+    AC power:    orig_mean=584.21 -> inj_mean=540.69
+    Irradiation: orig_mean=0.4296 -> inj_mean=0.4296
+    Residual %:  orig_mean=0.25% -> inj_mean=-7.35%
+    Perf Ratio:  orig_mean=0.980 -> inj_mean=0.906
+
+  [partial_shading] injections=10, daytime_rows=62, dur_min=[60..150]
+    DC scaled:   orig_mean=660.26 -> inj_mean=430.26
+    AC power:    orig_mean=646.21 -> inj_mean=421.09
+    Irradiation: orig_mean=0.4617 -> inj_mean=0.4617
+    Residual %:  orig_mean=2.11% -> inj_mean=-34.15%
+    Perf Ratio:  orig_mean=1.000 -> inj_mean=0.645
+
+  [inverter_fault] injections=10, daytime_rows=90, dur_min=[60..240]
+    DC scaled:   orig_mean=879.18 -> inj_mean=879.18
+    AC power:    orig_mean=859.23 -> inj_mean=638.89
+    Irradiation: orig_mean=0.6392 -> inj_mean=0.6392
+    Residual %:  orig_mean=2.85% -> inj_mean=2.85%
+    Perf Ratio:  orig_mean=1.006 -> inj_mean=0.747
+
+  [string_degradation] injections=10, daytime_rows=729, dur_min=[1440..2880]
+    DC scaled:   orig_mean=623.65 -> inj_mean=509.46
+    AC power:    orig_mean=609.89 -> inj_mean=498.21
+    Irradiation: orig_mean=0.4525 -> inj_mean=0.4525
+    Residual %:  orig_mean=-0.53% -> inj_mean=-18.66%
+    Perf Ratio:  orig_mean=0.973 -> inj_mean=0.795
+
+  [sensor_fault] injections=10, daytime_rows=148, dur_min=[120..300]
+    DC scaled:   orig_mean=896.24 -> inj_mean=896.24
+    AC power:    orig_mean=875.84 -> inj_mean=875.84
+    Irradiation: orig_mean=0.6541 -> inj_mean=0.7126
+    Residual %:  orig_mean=2.64% -> inj_mean=-5.65%
+    Perf Ratio:  orig_mean=1.004 -> inj_mean=0.922
+
+  [grid_curtailment] injections=10, daytime_rows=72, dur_min=[60..180]
+    DC scaled:   orig_mean=1065.94 -> inj_mean=1065.94
+    AC power:    orig_mean=1040.60 -> inj_mean=763.58
+    Irradiation: orig_mean=0.8057 -> inj_mean=0.8057
+    Residual %:  orig_mean=0.33% -> inj_mean=0.33%
+    Perf Ratio:  orig_mean=0.980 -> inj_mean=0.738
+
+  [environmental_transient] injections=10, daytime_rows=14, dur_min=[15..30]
+    DC scaled:   orig_mean=998.82 -> inj_mean=594.16
+    AC power:    orig_mean=975.50 -> inj_mean=580.29
+    Irradiation: orig_mean=0.7516 -> inj_mean=0.4481
+    Residual %:  orig_mean=-0.97% -> inj_mean=-0.97%
+    Perf Ratio:  orig_mean=0.967 -> inj_mean=0.967
+
+2. VALIDATION CHECKS
+  [PASS] 1. ~70 injections generated: count=70 (7 categories)
+  [PASS] 2. All injections in test period: 2020-06-04 00:00:00 -> 2020-06-17 23:45:00
+  [PASS] 3. No overlapping windows: inj_overlaps=0, existing_event_overlaps=0
+  [PASS] 4. Valid 1:1 ground-truth labels: data_ids=70, label_ids=70
+  [PASS] 5. Original columns unchanged: verified 22 columns
+  [PASS] 6. Unaffected rows unchanged: unaffected_rows=19226
+  [PASS] 7. Intended category signatures: soiling(dDC=-44.5, dAC=-43.5, dIrr=+0.000); partial_shading(dDC=-230.0, dAC=-225.1, dIrr=+0.000); inverter_fault(dDC=+0.0, dAC=-220.3, dIrr=+0.000); string_degradation(dDC=-114.2, dAC=-111.7, dIrr=+0.000); sensor_fault(dDC=+0.0, dAC=+0.0, dIrr=+0.058); grid_curtailment(dDC=+0.0, dAC=-277.0, dIrr=+0.000); environmental_transient(dDC=-404.7, dAC=-395.2, dIrr=-0.304)
+  [PASS] 8. Sensor fault preserves power: sensor_fault_rows=148
+  [PASS] 9. Grid curtailment modifies AC only: clipped_rows=66/72
+  [PASS] 10. No fabricated missing values: NaNs inj/orig -> dc:0/0, ac:0/0, irr:0/0, res_pct:14500/14500, ramp:54/54
+  [PASS] 11. Timestamp gaps handled safely: non_15m_rows=54 have NA ramp
+
+3. WARNINGS & LIMITATIONS
+  - All injected faults are synthetic perturbations overlaid on Plant 1 test data and must NOT be reported as real-world measured fault labels.
+  - Because Plant 1 raw CSV headers do not confirm W vs kW units, power_loss_injected remains in dc_power_scaled units (unverified kWh).
+  - Sensor faults in this inverter-level simulation perturb irradiation_injected on the targeted inverter rows so the sensor-vs-power inconsistency is observable at the inverter level.
+======================================================================================

@@ -1,0 +1,32 @@
+==============================================================================================
+PV-RCA PHASE 3 STEP 4 - SCIENTIFIC VISUALIZATION VALIDATION REPORT
+==============================================================================================
+Figures directory: C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\figures
+Descriptions file: C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\figure_descriptions.txt
+
+MANDATORY VALIDATION CHECKS
+  [PASS] 1. All four figures generated successfully
+         Expected: All 4 PNGs exist (>10 KB each)
+         Actual:   sizes={'fig1_pv_power_environment.png': 1171535, 'fig2_detection_comparison.png': 515585, 'fig3_rootcause_attribution.png': 672084, 'fig4_confidence_counterfactual.png': 923390}
+  [PASS] 2-3. Data derived strictly from actual project outputs (no invented numbers)
+         Expected: agg=3158, clean_ev=57, inj_ev=32, labels=70, det=5, matched=11
+         Actual:   verified=True
+  [PASS] 4. Zero-sample fault categories displayed as NA (not implied validated)
+         Expected: 5 zero-match categories NA in metrics & Figure 3 hatched NA bars
+         Actual:   n_zero_cats=5, all_na=True, doc_ok=True
+  [PASS] 5. Circular counterfactual evidence visibly distinguished from independent evidence
+         Expected: Hatched circular bars (n=9) vs solid independent (n=18) vs NA (n=5)
+         Actual:   circ_n=9, indep_n=18, hatched_plot=True
+  [PASS] 6. Confidence is never misrepresented as a calibrated probability
+         Expected: Explicit 'Heuristic Confidence Score [0-1, Not Prob.]' axes & notes
+         Actual:   axis_and_note_verified=True
+  [PASS] 7. Every axis and unit accurately labelled
+         Expected: All 4 figures label exact metrics and raw/deg C/events-per-day units
+         Actual:   labels_verified=True
+  [PASS] 8. All Phase 1, Phase 2, and Phase 3 Step 1-3 outputs unchanged
+         Expected: All 19 SHA-256 hashes identical
+         Actual:   verified=19, matched=True
+  [PASS] 9. Figure & description SHA-256 digests recorded for determinism
+         Expected: Valid SHA-256 digests across all 4 PNGs and descriptions
+         Actual:   digests={'fig1_pv_power_environment.png': 'ab93aa361a1fad6350f50a722f588f3ea6e764ddeb62fff9c79ddf4c898bdb65', 'fig2_detection_comparison.png': '2974ac755d9ec5e06d191e279b570e101b082624ac26f98cc4e5cbee54b8ba2f', 'fig3_rootcause_attribution.png': 'ece017478f25753fe38f823fe74d41f6f80b554714bdee05cc8e2e678a9e5997', 'fig4_confidence_counterfactual.png': '9fbfc4858c01ad81b353b9b204381b76f539cdf38c7369897a9f1c29436245bb', 'figure_descriptions.txt': 'aebb6d3bd87bd61b7d719f0ed03b5b1e12f0d7d3d0582e096a13854b274a6ce2'}
+==============================================================================================

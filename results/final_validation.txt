@@ -1,0 +1,118 @@
+==============================================================================================
+PV-RCA MASTER COMPLETION - FINAL VALIDATION REPORT
+==============================================================================================
+Project Root:        C:\Users\harin\OneDrive\Documents\pva\pv_rca
+Validation Date:     2026-12-22
+Python Environment:  Python 3.11.9 (pytest 9.1.1, streamlit 1.56.0, python-docx 1.2.0, python-pptx 1.0.2)
+
+----------------------------------------------------------------------------------------------
+1. AUTOMATED PYTEST SUITE VERIFICATION (pv_rca/tests/)
+----------------------------------------------------------------------------------------------
+Command:  pytest pv_rca/tests -v
+Result:   17 PASSED, 0 FAILED, 0 SKIPPED in 68.76s
+
+Module Breakdown:
+1. tests/test_data_integrity.py
+   - test_required_columns_present ................................. PASS
+   - test_timestamps_and_dimensions ................................ PASS
+   - test_no_duplicate_keys ........................................ PASS
+   - test_missing_values_handled_safely ............................ PASS
+2. tests/test_detection.py
+   - test_four_detectors_present ................................... PASS
+   - test_consensus_vote_logic ..................................... PASS
+   - test_event_grouping_and_boundaries ............................ PASS
+3. tests/test_rootcause.py
+   - test_seven_causes_and_rankings ................................ PASS
+   - test_missing_granger_renormalization .......................... PASS
+   - test_knowledge_graph_and_actions .............................. PASS
+   - test_no_label_leakage_in_diagnosis_scripts .................... PASS
+4. tests/test_confidence.py
+   - test_confidence_bounds_and_unknown_preservation ............... PASS
+   - test_circular_counterfactual_distinction ...................... PASS
+5. tests/test_evaluation.py
+   - test_detection_and_attribution_denominators ................... PASS
+   - test_calibration_excludes_unmatched_events .................... PASS
+6. tests/test_dashboard_and_pipeline.py
+   - test_dashboard_all_pages_and_immutability ..................... PASS
+   - test_run_all_order_and_fail_fast .............................. PASS
+
+Note on App.py Missing-File Handling:
+  - Verified non-mutation across all protected outputs during live 7-page AppTest execution.
+  - Note: Missing-file UI fallback branches inside `app.py` were inspected in source code
+    (graceful error messages when CSV/JSON paths are absent), whereas automated AppTest ran
+    against the complete populated `data/` and `results/` tree (dedicated fault-injected
+    missing-file UI test: NOT TESTED).
+
+----------------------------------------------------------------------------------------------
+2. END-TO-END CLEAN-RUN PIPELINE VERIFICATION (run_all.py)
+----------------------------------------------------------------------------------------------
+Command:  python pv_rca/run_all.py --clean-test
+Scope:    Isolated temporary workspace clone with `data/clean/*`, `data/injected/*`, and
+          all generated `results/*` removed prior to execution.
+Result:   PASS — PIPELINE COMPLETED SUCCESSFULLY in 493.40s (12/12 stages executed)
+Parity:   24/24 exact artifact matches vs production baseline (23 byte-for-byte SHA-256 matches
+          plus path-normalized exact match for `results/diagnoses.json`).
+Fail-fast: Verified in `test_run_all_order_and_fail_fast` (non-zero stage exit aborts pipeline).
+
+----------------------------------------------------------------------------------------------
+3. DELIVERABLE INTEGRITY & PROTECTED OUTPUT IMMUTABILITY
+----------------------------------------------------------------------------------------------
+Protected Baseline Check:
+  - 28 protected project files (`data/raw/*`, `data/clean/*`, `data/injected/*`,
+    `results/*.csv`, `results/*.json`, `results/*.graphml`, `results/figures/*.png`)
+  - SHA-256 comparison against baseline snapshot: 28 checked, 0 mismatches (PASS).
+
+Academic Report Deliverable (`report/PV_RCA_Final_Project_Report.docx`):
+  - Size: 3,672,670 bytes | Paragraphs: 84 | Tables: 4 | Inline Images: 6 (4 matplotlib + 2 diagrams)
+  - SHA-256: b3734bd3c65a15ba059e3e2ad5316ca885578512809e23b7494240052796ba18
+  - Status: PASS (parses cleanly in python-docx with 20 academic sections).
+
+Academic Presentation Deliverable (`report/PV_RCA_Final_Presentation.pptx`):
+  - Size: 3,689,019 bytes | Slides: 20 | Pictures: 6 | Tables: 5
+  - SHA-256: d19c11936fffd4439f980c3f8a8629c0717867f3f77e01528f6b84bde485c5be
+  - Status: PASS (parses cleanly in python-pptx; white/dark/red theme applied).
+
+Updated Application & Documentation Checksums:
+  - app.py:           391b3259df0aee6750332f280ae72d6889d95583fe66055f56b5ab3c0dc3743d
+  - run_all.py:       42ca50fadf069003f97105d1a0734a01b82024035f1c72b377a75c57555cb729
+  - README.md:        2807a51e856263b65cbf85905e14436f4e3f932b7fb439912c74eb7fef5a43f8
+  - requirements.txt: 2540087eb51f1ade0e87ab11bf5a0b1bf35de8aa4445700bd1f7a85750af4bff
+
+----------------------------------------------------------------------------------------------
+4. MASTER PROMPT SECTION 11 COMPLETION CHECKLIST
+----------------------------------------------------------------------------------------------
+- [PASS] Project audit completed -> results/final_project_audit.txt
+- [PASS] Seven-page Streamlit dashboard working -> app.py (verified via AppTest across 7 pages)
+- [PASS] Event inspection working -> app.py Pages 3 & 4 (event selector & ranked diagnosis)
+- [PASS] All four scientific figures integrated -> Page 7 + DOCX + PPTX
+- [PASS] Full pipeline integrated through run_all.py -> 12-stage CLI with --run-all / --from-stage
+- [PASS] Clean-run integration tested -> python run_all.py --clean-test (24/24 parity, 493.40s)
+- [PASS] Automated tests executed -> pytest pv_rca/tests -v (17/17 PASSED in 68.76s)
+- [PASS] Previous scientific outputs preserved -> 28/28 protected SHA-256 checksums intact
+- [PASS] README completed -> README.md (all 26 numbered sections + project guide)
+- [PASS] Technical documentation completed -> README.md + requirements.txt + audit/validation docs
+- [PASS] Final project report generated -> report/PV_RCA_Final_Project_Report.docx
+- [PASS] Final presentation generated -> report/PV_RCA_Final_Presentation.pptx
+- [PASS] Final validation report generated -> results/final_validation.txt
+- [PARTIAL: PASS (reproduction) / NOT TESTED (fresh venv pip install)]
+  Installation and reproduction instructions tested:
+  - Reproduction (--clean-test 12-stage pipeline, pytest 17/17, Streamlit AppTest, python-pptx
+    pip install): PASS.
+  - Installing `pip install -r requirements.txt` into a brand-new empty virtualenv: NOT TESTED.
+
+----------------------------------------------------------------------------------------------
+5. SCIENTIFIC LIMITATIONS PRESERVED
+----------------------------------------------------------------------------------------------
+1. Synthetic fault injection testbed (70 windows, 7 categories) over Plant 1 telemetry; not a
+   claim of real-world field fault-diagnosis accuracy.
+2. Frozen 2-of-4 consensus achieves 15.7% (11/70) >=50% one-to-one event coverage (5/10 partial
+   shading, 6/10 grid curtailment; remaining 5 categories 0/10 = NA).
+3. Confidence calibration rests on n = 11 matched events across 2 categories; ECE and Brier
+   scores are descriptive small-sample diagnostics, not formal statistical calibration proof.
+4. Heuristic confidence scores (Original and Circular-Aware Alt) are bounded indices on [0, 1],
+   never calibrated probabilities.
+5. Mathematically circular counterfactual restorations (9/32 events: EF = 1.0 by construction)
+   remain explicitly flagged and separated from non-circular (18/32) and unavailable (5/32)
+   counterfactuals.
+6. Raw CSV power units remain unverified (`units_verified = False`).
+==============================================================================================

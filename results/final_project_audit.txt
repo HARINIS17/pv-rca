@@ -1,0 +1,153 @@
+==============================================================================================
+PV-RCA MASTER COMPLETION - STAGE 1: FULL PROJECT AUDIT REPORT
+==============================================================================================
+Project Root:    C:\Users\harin\OneDrive\Documents\pva\pv_rca
+Audit Timestamp: 2026-12-22
+Python Runtime:  Python 3.11.9
+
+----------------------------------------------------------------------------------------------
+1. EXISTING COMPLETED COMPONENTS (VERIFIED ON DISK)
+----------------------------------------------------------------------------------------------
+A. Raw & Processed Data (`data/`):
+  - `data/raw/`: `Plant_1_Generation_Data.csv`, `Plant_1_Weather_Sensor_Data.csv`, plus Plant 2
+    CSVs (`Plant_2_Generation_Data.csv`, `Plant_2_Weather_Sensor_Data.csv`, untouched).
+  - `data/clean/`: `plant1_merged.csv` (68,778 rows, 22 inverters), `plant1_aggregated.csv`
+    (3,158 timestamps), `features.csv` (35,428 valid physics rows: train=20,556, test=14,872),
+    `detector_flags.csv`, `events.csv` (57 baseline events: train=43, test=14).
+  - `data/injected/`: `injected_test_data.csv` (29,372 test rows), `test_set_labels.csv`
+    (70 synthetic fault windows across 7 categories x 10), `injected_detector_flags.csv`,
+    `injected_events.csv` (32 consensus events).
+
+B. Core Scientific & Evaluation Scripts (`src/`):
+  - Phase 1: `01_preprocess.py`, `02_features.py`, `03_detect.py`
+  - Phase 2: `07_inject.py`, `detect_injected.py`, `04_fingerprint.py`,
+             `05_rootcause.py`, `06_confidence.py`
+  - Phase 3: `08_evaluate.py`, `09_ablation.py`, `10_calibration.py`, `11_visualize.py`
+  All 12 scripts run deterministically with frozen training baselines and zero label leakage.
+
+C. Existing Outputs & Validation Reports (`report/` & `results/`):
+  - Phase 1 reports: `report/dataset_inspection.txt`, `preprocessing_summary.txt`,
+    `feature_summary.txt`, `detection_summary.txt`, `injection_summary.txt`,
+    `phase1_validation.txt`.
+  - Phase 2 outputs: `fingerprints.csv`, `knowledge_graph.graphml` (13 nodes, 33 edges),
+    `ranked_causes.csv` (224 rows), `diagnoses.json` (32 events), `counterfactual_results.csv`,
+    `stability_experiments.csv` (640 rows = 20 runs x 32), plus `*_summary.txt`,
+    `*_validation.txt`, `rootcause_scientific_audit.txt`, `phase2_scientific_audit.txt`.
+  - Phase 3 outputs: `detection_metrics.csv`, `attribution_metrics.csv`,
+    `counterfactual_metrics.csv`, `ablation_results.csv`, `calibration_results.csv`,
+    `evaluation_summary.txt`, `ablation_summary.txt`, `calibration_summary.txt`,
+    `figure_descriptions.txt`, `evaluation_validation.txt`, `ablation_validation.txt`,
+    `calibration_validation.txt`, `figure_validation.txt`, `integration_validation.txt`,
+    `dashboard_validation.txt`, and 4 PNG figures under `results/figures/` (`fig1..fig4`).
+
+D. Existing Application & Integration Files:
+  - `app.py` (7-page Streamlit UI, white/dark/red theme via `.streamlit/config.toml`)
+  - `run_all.py` (12-stage subprocess orchestrator verified across 24 hashed outputs)
+  - `README.md` (concise operational guide), `requirements.txt` (7 core packages)
+  - Earlier summary deliverables: `report/PV_RCA_Final_Report.md/.docx/.pdf`
+
+----------------------------------------------------------------------------------------------
+2. MISSING COMPONENTS & IMPLEMENTATION GAPS VS MASTER PROMPT
+----------------------------------------------------------------------------------------------
+A. Missing Files / Directories:
+  1. `tests/` directory & formal `pytest` automated test suite (Task 4) — missing.
+  2. `results/final_validation.txt` — missing (this audit creates `final_project_audit.txt`).
+  3. `report/PV_RCA_Final_Project_Report.docx` — missing exact required filename and
+     20-section academic project report structure (only short `PV_RCA_Final_Report.docx` exists).
+  4. `report/PV_RCA_Final_Presentation.pptx` — missing completely (Task 7).
+
+B. Dashboard Gaps (`app.py`, Task 2):
+  1. Page 1 (`Executive Overview`): `Top-2 Attribution Accuracy` (90.9%, 10/11) is currently
+     a subtext note inside the Root-Cause Accuracy card rather than a prominent dedicated KPI
+     metric alongside Top-1 accuracy (81.8%, 9/11).
+  2. Page 2 (`Data Exploration`): Plots `AC Power`, `Irradiance`, and `Module Temp`, while
+     `DC Power` (`dc_power_scaled`) is absent from the main interactive plots (present only
+     in the expander table). Raw CSV inspection (`data/raw/Plant_1_Generation_Data.csv`,
+     `Plant_1_Weather_Sensor_Data.csv`) vs processed data comparison is also not surfaced.
+  3. Page 3 (`Anomaly Detection`): Reconstructs individual detector KPIs/metrics from
+     `detection_metrics.csv` and plots consensus event durations, but does not display
+     reconstructed event intervals/durations or shaded anomaly intervals for the selected
+     individual detector on the score time-series plot.
+  4. Page 6 (`Evaluation & Ablation`): Detection delay columns (`mean_detection_delay_min`,
+     `median_detection_delay_min`) appear inside `det_m` raw table, and ECE / Brier score
+     plus reliability-bin summaries can be visualized more clearly in Tab 4.
+
+C. Pipeline Orchestrator Gaps (`run_all.py`, Task 3):
+  1. Lacks `argparse` CLI flags (`--help`, `--run-all`, `--from-stage`, `--verify-only`) and
+     a documented CLI help interface required by Task 3.
+  2. Has not yet been tested from a completely clean output state on an isolated temporary
+     project copy (Task 3 requires clean-run verification using a temporary copy without
+     deleting existing verified research outputs).
+
+D. Documentation Gaps (`README.md`, Task 5):
+  1. Current `README.md` (113 lines) omits detailed academic sections required by Task 5
+     (Problem Statement, Existing System Limitations, mathematical equations for Physics/
+     Fingerprinting/Granger/Counterfactuals/Confidence/Calibration, full 26-section outline,
+     and full input/output file reference).
+
+----------------------------------------------------------------------------------------------
+3. DEPENDENCY & STRUCTURAL AUDIT
+----------------------------------------------------------------------------------------------
+A. Environment Dependencies (`pip` / Python 3.11.9):
+  - Installed: `pandas 2.3.3`, `numpy 2.4.6`, `scikit-learn 1.9.0`, `statsmodels 0.15.0`,
+    `networkx 3.6.1`, `matplotlib 3.11.2`, `streamlit 1.56.0`, `python-docx 1.2.0`,
+    `pytest 9.1.1`, `pypdf 6.16.2`, `Pillow 10.4.0`.
+  - MISSING dependency: `python-pptx` (`pptx`) is NOT installed in Python 3.11.9! Required to
+    generate `report/PV_RCA_Final_Presentation.pptx` (Task 7).
+  - `requirements.txt` gap: Lists only 7 runtime packages; omits `python-docx`, `python-pptx`,
+    and `pytest` needed for full report/presentation generation and automated test execution.
+  - Note: `plotly` is not installed, but `matplotlib` fulfills all plotting needs cleanly.
+
+B. File Paths & Directory Nuances:
+  - Empty `pv_rca/figures/` directory exists alongside `pv_rca/results/figures/` (all 4
+    active PNGs reside in `pv_rca/results/figures/`, matching `src/11_visualize.py` & `app.py`).
+  - `report/PV-RCA_3-Day_Project_Plan.pdf` does not exist anywhere in the workspace (already
+    documented as absent in `results/rootcause_summary.txt`).
+  - Pipeline numbering note: Execution order is NOT numeric filename order (`07_inject.py` &
+    `detect_injected.py` must run immediately after `03_detect.py` and before
+    `04_fingerprint.py`). `run_all.py` already documents and enforces this true dependency order.
+
+----------------------------------------------------------------------------------------------
+4. SCIENTIFIC CONCERNS & CONSTRAINTS (MUST BE PRESERVED)
+----------------------------------------------------------------------------------------------
+1. Synthetic Coverage Limit: Only 11 / 70 injected windows (15.7%) match >=50% overlap under
+   frozen 2-of-4 consensus (`partial_shading`: 5/10, `grid_curtailment`: 6/10). Five fault
+   categories (`soiling`, `inverter_fault`, `string_degradation`, `sensor_fault`,
+   `environmental_transient`) have 0/10 matched detections and MUST remain `NA` in attribution.
+2. Small Calibration Sample: Reliability bins, ECE (Orig=0.1940, Alt=0.2201), and Brier score
+   (Orig=0.0931, Alt=0.1327) rest on `n=11` matched events across only 2 categories; these
+   are descriptive diagnostics and MUST NOT be claimed as statistically calibrated.
+3. Heuristic Confidence vs Probability: Confidence scores combine stability, explained
+   fraction, and margin heuristically on `[0, 1]` and must never be described as probabilities.
+4. Circular Counterfactuals (9 / 32 Events): `Partial_Shading` (7), `String_Module_Degradation`
+   (1), and positive-loss `Sensor_Fault` (1) produce `explained_fraction = 1.0` by algebraic
+   identity; these must stay visibly distinguished from independent AC/DC restorations (`n=18`)
+   and unavailable cases (`n=5`).
+5. Unverified Raw Units & Unlabelled Baseline Events: Raw CSV headers do not specify W vs kW
+   (`units_verified = False`). The 14 clean-test baseline events (`EVT_0044..EVT_0057`) lack
+   ground-truth labels and are kept separate from false-alarm proxies.
+
+----------------------------------------------------------------------------------------------
+5. RECOMMENDED CORRECTIONS (STAGED EXECUTION PLAN)
+----------------------------------------------------------------------------------------------
+- Stage 2 (Tasks 2 & 3):
+  1. Enhance `app.py` (Page 1 explicit Top-1 + Top-2 KPIs; Page 2 DC power plot + raw/processed
+     data inspector; Page 3 per-detector event duration & interval highlighting from `03_detect`
+     grouping rules without altering outputs; Page 6 highlighted detection delay & calibration
+     reliability chart) and re-verify `AppTest` + unchanged hashes on all 28 protected files.
+  2. Add `argparse` CLI flags (`--help`, `--run-all`, `--clean-test`) to `run_all.py` and run a
+     true clean-output test inside an isolated temporary project copy (`tempfile`) verifying full
+     regeneration and deterministic hashes without modifying existing research outputs.
+- Stage 3 (Task 4):
+  3. Create `pv_rca/tests/` with comprehensive `pytest` test modules covering Data Integrity,
+     Detection, Root-Cause Analysis, Confidence, Evaluation, Dashboard, and Pipeline, run `pytest`,
+     and save honest PASS/FAIL/NOT TESTED results to `results/final_validation.txt`.
+- Stage 4 (Task 5):
+  4. Expand `README.md` to cover all 26 academic/engineering sections and update `requirements.txt`.
+- Stage 5 (Tasks 6 & 7):
+  5. Build 20-section academic `report/PV_RCA_Final_Project_Report.docx` using `python-docx` with
+     verified equations, workflow diagrams, embedded 300 DPI figures, and honest limitations.
+  6. Install `python-pptx` (with user/sandbox permission if network needed) or verify build, and
+     generate 20-slide `report/PV_RCA_Final_Presentation.pptx` matching the white/dark/red
+     scientific theme.
+==============================================================================================

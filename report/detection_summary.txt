@@ -1,0 +1,52 @@
+==================================================================================
+PV-RCA PHASE 1 STEP 4 - ANOMALY DETECTION & EVENT GROUPING SUMMARY
+==================================================================================
+Input features:      C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\features.csv
+Random seed:         42
+Total rows:          68778 (train=39406, test=29372)
+Valid physics rows:  35428 (train=20556, test=14872)
+Non-valid-physics:   33350 rows (detectors output NA)
+
+1. LEARNED TRAINING THRESHOLDS & MODEL PARAMETERS
+  [Detector 1 - Physics Residual]
+    Train |residual_pct| mean: 6.7556%, std: 7.3455%
+    Threshold (mean + 3*std):  28.7921%
+  [Detector 2 - Group Benchmark (100 W/m2 x 5 C)]
+    Train bins total=58, sufficient (>=20)=58, insufficient=0
+    Train dev std: 71.8551, Threshold (3*std): 215.5654
+    Valid-physics rows missing group benchmark (unseen/insufficient bin): 132
+  [Detector 3 - Isolation Forest]
+    Features: ['irradiation', 'module_temp', 'dc_power_scaled', 'ac_power', 'performance_ratio', 'dc_ramp_rate_per_hr']
+    contamination=0.02, n_estimators=200
+    Imputed dc_ramp_rate_per_hr NaNs (train/all valid_physics): 141 / 163
+  [Detector 4 - MLPRegressor Autoencoder]
+    Architecture=(16, 3, 16), n_iter=60
+    Train MSE median=0.004323, Threshold (99th pct)=0.065621
+
+2. DETECTOR FLAGS & MISSING OUTPUTS
+  physics_flag       total=  492 (train= 298, test= 194) | missing_all=33350, missing_valid_physics=   0
+  group_flag         total=  563 (train= 360, test= 203) | missing_all=33482, missing_valid_physics= 132
+  iforest_flag       total=  639 (train= 412, test= 227) | missing_all=33350, missing_valid_physics=   0
+  autoencoder_flag   total=  632 (train= 206, test= 426) | missing_all=33350, missing_valid_physics=   0
+
+3. CONSENSUS ANOMALIES (>= 2 OF 4 DETECTORS)
+  Total consensus anomalies: 389 / 68778 (1.10% of valid physics rows)
+  Train consensus anomalies: 253 / 20556 valid physics
+  Test consensus anomalies:  136 / 14872 valid physics
+  Vote count distribution:   {0: 67125, 1: 1264, 2: 193, 3: 108, 4: 88}
+  Valid-physics rows with partial missing detectors (n_detectors_valid < 4): 132
+
+4. GROUPED ANOMALY EVENTS (>= 30 MIN, MAX GAP 1 MISSING 15-MIN STEP)
+  Total events:     57
+  Events by split:  {'train': 43, 'test': 14}
+  Unique inverters with events: 19 / 22
+  Events per inverter: {'1BY6WEcLGh8j5v7': 8, '1IF53ai7Xc0U56Y': 1, '3PZuoBAID5Wc2HD': 2, '7JYdWkrLSPkdwr4': 1, 'McdE0feGgRqW7Ca': 4, 'VHMLBKoKgIrUVDU': 2, 'WRmjgnKYAwPKWDb': 6, 'ZnxXDlPa8U1GXgE': 3, 'adLQvlD726eNBSB': 4, 'bvBOhCH3iADSZry': 4, 'ih0vzX44oOqAx2f': 3, 'pkci93gMrogZuBj': 2, 'rGa61gmuvPhdLxV': 3, 'sjndEbLyjtCKgGv': 1, 'uHbuxQJl8lW7ozc': 2, 'wCURE6d3bPkepu2': 4, 'z9Y9gH1T5YWrNuG': 5, 'zBIq5rxdHJRwDNY': 1, 'zVJPv84UY57bAof': 1}
+  Duration (min):   min=30.0, median=45.0, max=210.0
+  Energy loss sum:  22616.27 (mean_res_pct median=1.77%)
+
+5. LIMITATIONS & WARNINGS
+  - Nighttime / missing-weather rows (~is_valid_physics) are not evaluated by detectors and retain NA detector flags rather than being treated as confirmed normal daytime points.
+  - Detector 2 leaves group_flag as NA on unseen or insufficient-sample (irr, temp) bins rather than inventing benchmark medians; those rows are tracked via n_detectors_valid.
+  - Training data is unlabelled, so thresholds learn from real baseline operations that may include minor historical anomalies.
+  - total_energy_loss_kwh computes power_loss * 0.25 on valid 15-minute steps using dc_power_scaled units (reported as kWh-equivalent per Plant 1 yield scale).
+==================================================================================

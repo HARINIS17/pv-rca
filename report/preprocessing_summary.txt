@@ -1,0 +1,73 @@
+================================================================================
+PV-RCA PHASE 1 STEP 2 - PREPROCESSING VALIDATION SUMMARY
+================================================================================
+Raw Generation path:  C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\raw\Plant_1_Generation_Data.csv
+Raw Weather path:     C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\raw\Plant_1_Weather_Sensor_Data.csv
+Verified weather SOURCE_KEY (dropped before merge): HmiyD2TTLFNqkNe
+Daytime irradiation threshold: > 0.02
+Candidate DC scale divisor:    / 10.0
+
+1. ROW COUNTS & COVERAGE
+  Input Generation rows:           68778
+  Input Weather rows:              3182
+  Output merged (inverter) rows:   68778
+  Output aggregated (plant) rows:  3158
+  Unique inverters (inverter_id):  22
+  Unique timestamps (merged/agg):  3158
+  Timestamp span:                  2020-05-15 00:00:00 -> 2020-06-17 23:45:00
+  Daytime rows (merged):           35428 / 68778
+  Daytime timestamps (aggregated): 1612 / 3158
+
+2. DUPLICATE KEYS
+  Generation duplicate (timestamp, inverter_id): 0
+  Weather duplicate (timestamp, plant_id):       0
+
+3. MISSING WEATHER RECORDS (LEFT JOIN)
+  Merged inverter rows with weather_missing=True: 4
+  Unique timestamps with weather_missing=True:    1
+  Missing weather timestamps: ['2020-06-03 14:00:00']
+
+4. TIMESTAMP GAPS (dt_minutes != 15.0)
+  Inverter-level non-15m intervals: 332 / 68756 (min=15.0m, max=540.0m)
+  Inverter-level gap distribution (top 5): {60.0: 52, 30.0: 46, 90.0: 37, 105.0: 35, 45.0: 33}
+  Plant-level non-15m intervals:    9 / 3157 (min=15.0m, max=540.0m)
+  Plant-level gap distribution:     {30.0: 2, 180.0: 1, 255.0: 1, 60.0: 1, 540.0: 1, 105.0: 1, 480.0: 1, 45.0: 1}
+
+5. DC / AC POWER RATIOS (WHERE DC > 0 AND AC > 0)
+  Inverter-level dc_power_raw / ac_power (n=36827): min=9.3816, median=10.2202, mean=10.2337, max=10.4655
+  Inverter-level dc_power_scaled / ac_power (n=36827): min=0.9382, median=1.0220, mean=1.0234, max=1.0466
+  Aggregated dc_power_raw / ac_power (n=1688): min=9.9564, median=10.2209, mean=10.2345, max=10.3831
+  Aggregated dc_power_scaled / ac_power (n=1688): min=0.9956, median=1.0221, mean=1.0235, max=1.0383
+
+6. NUMERIC SUMMARY - plant1_merged.csv (INVERTER-LEVEL)
+  Column                          Min         Median            Max     NaNs
+  --------------------------------------------------------------------------
+  dc_power_raw                 0.0000       429.0000     14471.1250        0
+  dc_power_scaled              0.0000        42.9000      1447.1125        0
+  ac_power                     0.0000        41.4938      1410.9500        0
+  daily_yield                  0.0000      2658.7143      9163.0000        0
+  total_yield            6183645.0000   7146685.0000   7846821.0000        0
+  ambient_temp                20.3985        24.6702        35.2525        4
+  module_temp                 18.1404        24.8190        65.5457        4
+  irradiation                  0.0000         0.0316         1.2217        4
+  dt_minutes                  15.0000        15.0000       540.0000       22
+
+7. NUMERIC SUMMARY - plant1_aggregated.csv (PLANT-LEVEL)
+  Column                          Min         Median            Max     NaNs
+  --------------------------------------------------------------------------
+  n_inverters                  4.0000        22.0000        22.0000        0
+  dc_power_raw                 0.0000      8515.2857    298937.7857        0
+  dc_power_scaled              0.0000       851.5286     29893.7786        0
+  ac_power                     0.0000       823.0330     29150.2125        0
+  daily_yield                  0.0000     66068.0000    193770.0000        0
+  total_yield           26540040.0000 153531986.9830 156142755.0000        0
+  ambient_temp                20.3985        24.6803        35.2525        1
+  module_temp                 18.1404        24.8020        65.5457        1
+  irradiation                  0.0000         0.0277         1.2217        1
+  dt_minutes                  15.0000        15.0000       540.0000        1
+
+8. OUTPUT FILES WRITTEN
+  - C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\plant1_merged.csv
+  - C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\plant1_aggregated.csv
+  - C:\Users\harin\OneDrive\Documents\pva\pv_rca\report\preprocessing_summary.txt
+================================================================================

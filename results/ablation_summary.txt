@@ -1,0 +1,43 @@
+==================================================================================================
+PV-RCA PHASE 3 STEP 2 - ABLATION STUDY SUMMARY
+==================================================================================================
+Matching criterion:  1-to-1 matching >= 50.0% overlap (same rules as Phase 3 Step 1)
+Random baseline:     seed=42, trials=1000 (no favourable run selection)
+
+1. DETECTION ABLATION (ALL 70 INJECTIONS, 14,872 VALID-PHYSICS TEST OBSERVATIONS, 14 TEST DAYS)
+  [PRIMARY] physics_only             | obs P=0.479 R=0.030 F1=0.057 | matched= 8/70 ( 11.4%) | delay_med=0.0m | events=51 (base=9, hyb=0, new_inj=38, unm=4, unm/day=0.286)
+  [PRIMARY] iforest_only             | obs P=0.378 R=0.021 F1=0.039 | matched= 7/70 ( 10.0%) | delay_med=0.0m | events=44 (base=12, hyb=1, new_inj=19, unm=12, unm/day=0.857)
+  [PRIMARY] autoencoder_only         | obs P=0.314 R=0.026 F1=0.049 | matched= 9/70 ( 12.9%) | delay_med=0.0m | events=86 (base=10, hyb=1, new_inj=27, unm=48, unm/day=3.429)
+  [PRIMARY] full_consensus_2of4      | obs P=0.473 R=0.021 F1=0.041 | matched=11/70 ( 15.7%) | delay_med=15.0m | events=32 (base=13, hyb=1, new_inj=18, unm=0, unm/day=0.000)
+  [SUPPL. ] group_only_supplementary | obs P=0.417 R=0.024 F1=0.044 | matched= 5/70 (  7.1%) | delay_med=15.0m | events=40 (base=10, hyb=0, new_inj=22, unm=8, unm/day=0.571)
+
+  Key Per-Category Event Detections (>= 50% 1-to-1 matched):
+  physics_only             | partial_shading=8/10 | grid_curtailment=0/10 | inverter_fault=0/10 (all other 4 categories=0/10)
+  iforest_only             | partial_shading=0/10 | grid_curtailment=6/10 | inverter_fault=1/10 (all other 4 categories=0/10)
+  autoencoder_only         | partial_shading=0/10 | grid_curtailment=6/10 | inverter_fault=3/10 (all other 4 categories=0/10)
+  full_consensus_2of4      | partial_shading=5/10 | grid_curtailment=6/10 | inverter_fault=0/10 (all other 4 categories=0/10)
+  group_only_supplementary | partial_shading=5/10 | grid_curtailment=0/10 | inverter_fault=0/10 (all other 4 categories=0/10)
+  Insight: Physics-only captures DC shading (8/10) but misses all AC curtailment (0/10), while
+           IForest & Autoencoder capture AC curtailment (6/10) but miss shading (0/10) and
+           autoencoder generates 48 unmatched events (3.429/day). 2-of-4 consensus achieves the
+           highest matched detection count (11/70) with 0 unmatched new events (0.000/day).
+
+2. ATTRIBUTION ABLATION (11 MATCHED CONSENSUS EVENTS >= 50% OVERLAP)
+  signature_only           | n=11/70 (cov=15.7%) | top1=90.9% +/- 0.0%     | top2=90.9% +/- 0.0%    
+  signature_plus_granger   | n=11/70 (cov=15.7%) | top1=81.8% +/- 0.0%     | top2=90.9% +/- 0.0%    
+  random_baseline          | n=11/70 (cov=15.7%) | top1=14.3% +/- 10.2%    | top2=29.0% +/- 13.4%   
+  Random baseline range over 1000 trials: top1=[0.0%, 54.5%], top2=[0.0%, 72.7%]
+  Signature-only vs Signature+Granger differences:
+  EVT_0024 (partial_shading): signature_only=Partial_Shading (ok=True) vs sig+granger=String_Module_Degradation (ok=False)
+  Insight: Both signature_only (90.9% top-1) and signature_plus_granger (81.8% top-1)
+           substantially outperform random guessing (14.3% +/- 10.2%). Adding Granger causality
+           did not improve accuracy on the 11 matched events and slightly flipped tied EVT_0024
+           (partial_shading vs string_degradation, safely caught as UNKNOWN in Step 5).
+
+3. SCIENTIFIC LIMITATIONS
+  - Five fault categories have 0/10 matched detections >= 50% overlap, leaving attribution
+    coverage at 11/70 (15.7%) and those 5 categories' attribution accuracy as NA.
+  - Unmatched events per clean test day is an operational proxy; original baseline test events
+    lack ground-truth labels and are kept strictly separate from false alarms.
+  - Synthetic fault injection results do not establish real-world field diagnostic accuracy.
+==================================================================================================

@@ -1,0 +1,48 @@
+================================================================================
+PV-RCA PHASE 1 STEP 3 - FEATURE ENGINEERING VALIDATION SUMMARY
+================================================================================
+Input path:  C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\plant1_merged.csv
+Output path: C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\clean\features.csv
+Physics model: expected_dc = P_STC * (irradiation / 1.0) * (1 + -0.004 * (module_temp - 25.0))
+
+1. P_STC ESTIMATION (TRAINING DATA ONLY)
+  Valid positive-power daytime training rows used: 20540
+  Estimated P_STC (median ratio, used):            1484.8474
+  Reference P_STC (OLS through origin):            1485.4319
+
+2. CHRONOLOGICAL SPLIT (60% / 40% BY CALENDAR DATE)
+  Training dates (20 days): 2020-05-15 -> 2020-06-03 | rows=39406 (valid_physics=20556)
+  Testing dates  (14 days):  2020-06-04 -> 2020-06-17 | rows=29372 (valid_physics=14872)
+
+3. ROW FILTERING & VALIDITY COUNTS
+  Total rows:                           68778
+  Valid physics rows (is_valid_physics): 35428
+  Excluded weather-missing rows:        4
+  Nighttime rows (with valid weather):  33346
+  Total non-daytime rows (~is_daytime): 33350
+  Daytime valid-weather rows w/ DC<=0:  77
+
+4. MISSING VALUES IN GENERATED FEATURES
+  expected_dc                   4 / 68778
+  residual                      4 / 68778
+  residual_pct              33350 / 68778
+  performance_ratio         33350 / 68778
+  power_loss                    4 / 68778
+  is_daytime                    0 / 68778
+  is_valid_physics              0 / 68778
+  dc_ramp_rate_per_hr         354 / 68778
+
+5. FEATURE STATISTICS (ON VALID PHYSICS ROWS / ALL VALID)
+  expected_dc (all valid):         count=68774, mean=315.0974, std=400.9182, min=0.0000, p05=0.0000, median=47.6587, p95=1115.0752, max=1564.4658
+  expected_dc (valid_physics):     count=35428, mean=611.0228, std=362.4956, min=30.0867, p05=65.5719, median=615.3672, p95=1209.7739, max=1564.4658
+  residual_pct (valid_physics):    count=35428, mean=-0.8268, std=10.4412, min=-100.0000, p05=-16.3695, median=0.2414, p95=11.8104, max=117.3083
+  performance_ratio (valid_phys):  count=35428, mean=0.9696, std=0.1024, min=0.0000, p05=0.8171, median=0.9805, p95=1.0940, max=2.1188
+  power_loss (valid_physics):      count=35428, mean=20.9164, std=60.7782, min=0.0000, p05=0.0000, median=0.0000, p95=96.6953, max=1564.4658
+  dc_ramp_rate_per_hr (valid 15m): count=68424, mean=-0.0382, std=488.3756, min=-4879.3500, p05=-802.3718, median=0.0000, p95=759.6857, max=4076.1143
+
+6. TRAIN VS TEST RESIDUAL / PR CHECK (VALID PHYSICS)
+  Train residual_pct:      count=20556, mean=-0.8186, std=9.9462, min=-100.0000, p05=-16.2314, median=-0.0105, p95=12.0113, max=117.3083
+  Test residual_pct:       count=14872, mean=-0.8382, std=11.0894, min=-100.0000, p05=-16.5630, median=0.6026, p95=11.5890, max=56.8402
+  Train performance_ratio: count=20556, mean=0.9696, std=0.0976, min=0.0000, p05=0.8188, median=0.9779, p95=1.0956, max=2.1188
+  Test performance_ratio:  count=14872, mean=0.9697, std=0.1088, min=0.0000, p05=0.8155, median=0.9843, p95=1.0925, max=1.5307
+================================================================================

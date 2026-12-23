@@ -1,0 +1,137 @@
+================================================================================================
+PV-RCA PHASE 2 FINAL SCIENTIFIC AUDIT REPORT (src/06_confidence.py)
+================================================================================================
+Audited script:        c:\Users\harin\OneDrive\Documents\pva\pv_rca\src\06_confidence.py
+Diagnoses JSON:        c:\Users\harin\OneDrive\Documents\pva\pv_rca\results\diagnoses.json
+Counterfactual CSV:    c:\Users\harin\OneDrive\Documents\pva\pv_rca\results\counterfactual_results.csv
+Stability CSV:         c:\Users\harin\OneDrive\Documents\pva\pv_rca\results\stability_experiments.csv
+
+================================================================================================
+CHECK 1: COUNTERFACTUAL INDEPENDENCE AUDIT (ALL 7 CAUSE-SPECIFIC RESTORATION METHODS)
+================================================================================================
+  [Soiling] (top-1 count in 32 events = 0)
+    Method:                  restore_median_clean_training_performance_ratio
+    Signal restored:         performance_ratio -> PR_train_median (0.977946)
+    Equations recalculated:  P_expected = mean(expected_dc * PR_med); P_cf = mean(expected_dc * PR_med); P_actual = mean(ac_power)
+    Directly determines P_cf:YES (P_cf == P_expected identically)
+    Mathematically circular: YES (mathematically circular: ef = 1.0 whenever P_expected > P_actual)
+    Independent evidence:    NO (accounting consistency check only)
+  [Partial_Shading] (top-1 count in 32 events = 7)
+    Method:                  restore_physics_based_expected_dc_power
+    Signal restored:         dc_power -> expected_dc
+    Equations recalculated:  P_expected = mean(expected_dc); P_cf = mean(expected_dc); P_actual = mean(dc_power)
+    Directly determines P_cf:YES (P_cf == P_expected identically)
+    Mathematically circular: YES (mathematically circular: (P_exp - P_act)/(P_exp - P_act) == 1.0)
+    Independent evidence:    NO (accounting consistency check only)
+  [String_Module_Degradation] (top-1 count in 32 events = 1)
+    Method:                  restore_physics_based_expected_dc_power
+    Signal restored:         dc_power -> expected_dc
+    Equations recalculated:  P_expected = mean(expected_dc); P_cf = mean(expected_dc); P_actual = mean(dc_power)
+    Directly determines P_cf:YES (P_cf == P_expected identically)
+    Mathematically circular: YES (mathematically circular: (P_exp - P_act)/(P_exp - P_act) == 1.0)
+    Independent evidence:    NO (accounting consistency check only)
+  [Inverter_Fault] (top-1 count in 32 events = 11)
+    Method:                  restore_median_clean_training_ac_dc_ratio
+    Signal restored:         ac_dc_ratio -> acdc_train_median (0.978496), dc_power unchanged
+    Equations recalculated:  P_actual = mean(ac_power); P_expected = mean(expected_dc * acdc_med); P_cf = mean(dc_power * acdc_med)
+    Directly determines P_cf:NO (P_cf uses measured dc_power, independent of expected_dc)
+    Mathematically circular: NO (non-circular; yields ~0.66-0.99 on AC derating vs ~0.00 on DC+AC trips, NA if DC==0)
+    Independent evidence:    YES (independently tests AC-stage conversion loss vs DC-side shutdown)
+  [Grid_Curtailment] (top-1 count in 32 events = 8)
+    Method:                  restore_median_clean_training_ac_dc_ratio
+    Signal restored:         ac_dc_ratio -> acdc_train_median (0.978496), dc_power unchanged
+    Equations recalculated:  P_actual = mean(ac_power); P_expected = mean(expected_dc * acdc_med); P_cf = mean(dc_power * acdc_med)
+    Directly determines P_cf:NO (P_cf uses measured dc_power, independent of expected_dc)
+    Mathematically circular: NO (non-circular; tests whether DC generation stayed high while AC was clipped)
+    Independent evidence:    YES (independently confirms AC-only curtailment mechanism)
+  [Sensor_Fault] (top-1 count in 32 events = 5)
+    Method:                  restore_model_corrected_irradiance
+    Signal restored:         irradiation -> irr_corr = dc_power / (P_STC * (1 + gamma*(Tmod - 25)))
+    Equations recalculated:  p_exp_corr = mean(dc_power); P_cf = P_actual + (P_expected - p_exp_corr) = P_expected
+    Directly determines P_cf:YES (irr_corr is inverted directly from dc_power, forcing P_cf == P_expected)
+    Mathematically circular: YES when P_expected > P_actual (circular 1.0); UNAVAILABLE when P_expected <= P_actual
+    Independent evidence:    NO (circular on apparent loss; unavailable on positive-residual sensor bias)
+  [Environmental_Transient] (top-1 count in 32 events = 0)
+    Method:                  restore_clean_training_tod_median_irradiance
+    Signal restored:         irradiation -> clean training HH:MM median irradiance
+    Equations recalculated:  P_cf = mean(P_STC * irr_clean_tod * temp_factor); P_expected = mean(expected_dc); P_actual = mean(dc_power)
+    Directly determines P_cf:NO (uses independent clean-training HH:MM climatology)
+    Mathematically circular: NO (non-circular, though physically limited: weather shifts are real irradiance changes)
+    Independent evidence:    PARTIAL / LIMITED (climatological reference only; mark NA when P_expected <= P_actual)
+
+================================================================================================
+CHECK 2: CONFIDENCE CALCULATION & CIRCULARITY IMPACT ANALYSIS
+================================================================================================
+Baseline project formula preserved in src/06_confidence.py:
+  Confidence_baseline = 0.4 * Stability + 0.3 * Explained_fraction + 0.3 * Normalized_margin
+
+Finding: Circular counterfactuals (explained_fraction = 1.0 by algebraic identity) ARE included
+with weight 0.30 in Confidence_baseline on 9 events (7 Partial_Shading, 1 String_Module_Degradation,
+1 Sensor_Fault). On 5 of those events (EVT_0002, EVT_0012, EVT_0020, EVT_0021, EVT_0029),
+Normalized_margin is literally 0.0000 (an exact tie between Partial_Shading and
+String_Module_Degradation), yet the circular +0.30 term elevates Confidence_baseline to HIGH
+(0.6800-0.7000 on 4 events) or MEDIUM (0.5000 on EVT_0012).
+
+Scientifically Defensible Alternative (Circular-Aware Renormalized Confidence):
+  - Retain Confidence_baseline (0.4/0.3/0.3) as the documented baseline metric.
+  - For events with circular counterfactuals (VALID_CIRCULAR, VALID_CIRCULAR_SENSOR), treat
+    explained_fraction = 1.0 as a consistency check only (NOT independent causal proof), exclude
+    it from causal confidence, and renormalize across the two independent dimensions:
+      Confidence_alt = (0.4 / 0.7) * Stability + (0.3 / 0.7) * Normalized_margin
+    with status thresholds applied to Confidence_alt (and optional cap at MEDIUM when no
+    non-circular counterfactual validation is available).
+
+  Affected circular events comparison (Baseline vs Scientifically Defensible Alternative):
+    EVT_0002 (Partial_Shading          ): stab=1.00, ef=1.00(CIRC), margin=0.0000 | base=0.7000 (HIGH) -> alt=0.5714 (MEDIUM)
+    EVT_0004 (Sensor_Fault             ): stab=0.00, ef=1.00(CIRC), margin=0.1351 | base=0.3405 (UNKNOWN / NEEDS INVESTIGATION) -> alt=0.0579 (UNKNOWN / NEEDS INVESTIGATION)
+    EVT_0006 (Partial_Shading          ): stab=1.00, ef=1.00(CIRC), margin=0.1667 | base=0.7500 (HIGH) -> alt=0.6429 (HIGH)
+    EVT_0012 (Partial_Shading          ): stab=0.50, ef=1.00(CIRC), margin=0.0000 | base=0.5000 (MEDIUM) -> alt=0.2857 (UNKNOWN / NEEDS INVESTIGATION)
+    EVT_0020 (Partial_Shading          ): stab=1.00, ef=1.00(CIRC), margin=0.0000 | base=0.7000 (HIGH) -> alt=0.5714 (MEDIUM)
+    EVT_0021 (Partial_Shading          ): stab=1.00, ef=1.00(CIRC), margin=0.0000 | base=0.7000 (HIGH) -> alt=0.5714 (MEDIUM)
+    EVT_0024 (String_Module_Degradation): stab=0.00, ef=1.00(CIRC), margin=0.0019 | base=0.3006 (UNKNOWN / NEEDS INVESTIGATION) -> alt=0.0008 (UNKNOWN / NEEDS INVESTIGATION)
+    EVT_0025 (Partial_Shading          ): stab=1.00, ef=1.00(CIRC), margin=0.1667 | base=0.7500 (HIGH) -> alt=0.6429 (HIGH)
+    EVT_0029 (Partial_Shading          ): stab=0.95, ef=1.00(CIRC), margin=0.0000 | base=0.6800 (HIGH) -> alt=0.5429 (MEDIUM)
+
+================================================================================================
+CHECK 3: STABILITY AUDIT (20 PERTURBATIONS PER EVENT)
+================================================================================================
+  [PASS] 3.1 Exactly 20 experiments per event: rows=640, min=20, max=20 (True)
+  [PASS] 3.2 Threshold perturbations strictly within +/-10%: range=[0.90006, 1.10000] (True)
+  [PASS] 3.3 One-sample (+/-15m) window shifts verified: True (odd=-15m, even=+15m)
+  [PASS] 3.4 All 7 causes reconsidered in every experiment: True (unique perturbed top1=['Environmental_Transient', 'Grid_Curtailment', 'Inverter_Fault', 'Partial_Shading', 'Sensor_Fault', 'String_Module_Degradation'])
+  [PASS] 3.5 Deterministic across repeated CLI runs (SHA-256 identical on all 5 outputs): True
+  [PASS] 3.6 Zero ground-truth labels accessed: True
+  SHA-256 digests verified: {'diagnoses.json': 'c632cc4e541390fa18b42bff9920bbc39c9f6becb245b6c9258ebcceb805e270', 'counterfactual_results.csv': '6e1efc5e00da649d716e2d594334fb7603eeefa1b0b49ae8e0e7cb6bbd54c3fd', 'stability_experiments.csv': 'ba36f4d2969195ebbe3a5466af4af0a682cac1b2122ae0fc08266e244112127e', 'confidence_summary.txt': 'cab3bcaa6f1a086742006530a1a27a2534f7b4a9abe919e8fadb206932f07d65', 'phase2_final_validation.txt': '2871291ce533beae818cd5424e69fb31aacc3b02476a800623dfe0c13c23671f'}
+
+================================================================================================
+CHECK 4: CONFORMAL Q90 AUDIT
+================================================================================================
+  Clean training valid_physics rows: 20556 (split=='train' & is_valid_physics==True)
+  Independent pandas Q90:            14.406256%
+  Independent numpy Q90:             14.406256%
+  Reported diagnoses.json Q90:       14.406256%
+  [PASS] 4.1 Q90 = 14.4063% exclusively from clean training residuals: True
+  [PASS] 4.2 Event mean|residual_pct| > Q90 parity across all 32 events: mismatches=0
+
+================================================================================================
+CHECK 5: DECISION LOGIC AUDIT (HIGH / MEDIUM / UNKNOWN)
+================================================================================================
+  Status distribution (32 events): {'HIGH': 14, 'MEDIUM': 2, 'UNKNOWN / NEEDS INVESTIGATION': 16}
+  [PASS] 5.1 All 32 decisions match exact HIGH/MEDIUM/UNKNOWN rules: mismatches=0
+  [PASS] 5.2 Missing/invalid/low-ef evidence never produces HIGH: violations=0
+
+================================================================================================
+OVERALL AUDIT SUMMARY & RECOMMENDATIONS
+================================================================================================
+  1. Implementation Integrity: All 5 audit checks pass quantitatively without errors in
+     stability, conformal Q90, counterfactual denominators, determinism, or decision thresholds.
+  2. Key Scientific Limitation Documented: 9 events use mathematically circular counterfactuals
+     (Partial_Shading: 7, String_Module_Degradation: 1, Sensor_Fault: 1), which inject +0.30
+     into the 0.4/0.3/0.3 baseline confidence score. Specifically, 4 tied Partial_Shading events
+     (EVT_0002, EVT_0020, EVT_0021, EVT_0029 with margin=0.0000) reach HIGH confidence (0.68-0.70)
+     solely due to circular ef=1.0, and EVT_0012 (stab=0.50, margin=0.00) reaches MEDIUM (0.50).
+  3. Recommendation: Preserve the 0.4/0.3/0.3 baseline as implemented for Phase 2 parity, and
+     report Confidence_alt = (0.4/0.7)*Stability + (0.3/0.7)*Margin alongside it whenever
+     counterfactual_validation_status indicates circular restoration (downgrading EVT_0002,
+     EVT_0020, EVT_0021, EVT_0029 from HIGH to MEDIUM and EVT_0012 from MEDIUM to UNKNOWN).
+================================================================================================

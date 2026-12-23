@@ -1,0 +1,42 @@
+====================================================================================
+PV-RCA PHASE 2 STEP 2 - INJECTED TEST DETECTION VALIDATION REPORT
+====================================================================================
+Injected flags path:  C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\injected\injected_detector_flags.csv
+Injected events path: C:\Users\harin\OneDrive\Documents\pva\pv_rca\data\injected\injected_events.csv
+
+1. VALIDATION CHECKS
+  [PASS] 1. All injected test observations processed: rows=29372 (expected 29372)
+  [PASS] 2. Valid detector flags or documented NA: NA counts={'physics_flag': 14500, 'group_flag': 14634, 'iforest_flag': 14500, 'autoencoder_flag': 14500}, valid_physics=14872
+  [PASS] 3. Consensus matches 2-of-4 rule: consensus_anomalies=239
+  [PASS] 4. Original training thresholds & outputs unchanged: d1=28.7921%, d2=215.5654, d4=0.065621 (exact train match)
+  [PASS] 5. Fitted strictly on clean training split: train_rows_used=39406 (no injected test rows used)
+  [PASS] 6. Event start/end timestamps valid: events=32
+  [PASS] 7. Event durations non-negative (>=30m): min=30.0m, max=210.0m
+  [PASS] 8. No event bridges gap > 30 min: max_internal_gap=30.0m
+  [PASS] 9. All 70 injected labels unchanged: labels=70
+  [PASS] 10. Phase 1 outputs & inputs unchanged: verified 5 SHA-256 digests
+  [PASS] 11. Unaffected test consensus parity: matched 19207 unaffected non-boundary rows
+
+2. INJECTED FAULT vs DETECTED EVENT OVERLAP (>= 50% TEMPORAL OVERLAP)
+  Total injected windows:                 70
+  Any temporal overlap (> 0 min):         17 / 70
+  Single event >= 50% overlap:            11 / 70
+  Union of events >= 50% overlap:         11 / 70
+
+  Per-category breakdown:
+    string_degradation       total=10 | any= 3 | single>=50%= 0 | union>=50%= 0 | mean_union_frac=0.008
+    soiling                  total=10 | any= 0 | single>=50%= 0 | union>=50%= 0 | mean_union_frac=0.000
+    partial_shading          total=10 | any= 5 | single>=50%= 5 | union>=50%= 5 | mean_union_frac=0.333
+    sensor_fault             total=10 | any= 0 | single>=50%= 0 | union>=50%= 0 | mean_union_frac=0.000
+    grid_curtailment         total=10 | any= 7 | single>=50%= 6 | union>=50%= 6 | mean_union_frac=0.458
+    inverter_fault           total=10 | any= 2 | single>=50%= 0 | union>=50%= 0 | mean_union_frac=0.050
+    environmental_transient  total=10 | any= 0 | single>=50%= 0 | union>=50%= 0 | mean_union_frac=0.000
+
+3. INTERPRETATION & LIMITATIONS
+  - Multi-day faults (soiling 7-10d, string_degradation 1-2d) span nighttime hours (~45% of
+    total calendar duration) during which detectors output NA, and mild 1-15% soiling
+    remains below the 28.79% physics residual threshold, explaining lower >=50% overlap there.
+  - Environmental transients (15-30m) scale irradiance and power together, preserving normal
+    PR (~0.97) and residual (~0%), so physics/group detectors intentionally do not flag them.
+  - Original clean Phase 1 files and test_set_labels.csv were verified unmodified.
+====================================================================================

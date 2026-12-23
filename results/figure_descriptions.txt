@@ -1,0 +1,71 @@
+==================================================================================================
+PV-RCA PHASE 3 STEP 4 - SCIENTIFIC FIGURE DESCRIPTIONS
+==================================================================================================
+
+FIGURE 1: results/figures/fig1_pv_power_environment.png
+  Title:          PV Plant Power, Environmental Conditions, Baseline Anomalies, and Injected Fault Windows
+  Data Sources:   data/clean/plant1_aggregated.csv (3,158 15-min timestamps), data/clean/features.csv
+                  (train/test split boundary), data/clean/events.csv (57 clean baseline events),
+                  data/injected/injected_events.csv (32 consensus detected events),
+                  data/injected/test_set_labels.csv (70 injected fault windows).
+  Calculations:   Overlapping intervals within each track are merged strictly for shaded background spans
+                  in Panels 1-3 (pad +15 min for slot end); Panel 4 plots individual unmerged intervals
+                  in 4 aligned tracks separating episodic injections (n=50, <=300 min) from multi-day
+                  sustained injections (n=20, soiling & string_degradation).
+  Axes & Units:   Shared x-axis: Timestamp (2020 May 15 - Jun 17, 15-min steps). Panel 1 y-axis: AC Power
+                  [raw plant units; unverified W vs kW]. Panel 2 y-axis: Irradiance [raw sensor units].
+                  Panel 3 y-axis: Module Temperature [deg C]. Panel 4 y-axis: Categorical event tracks.
+  Interpretation: Shows the 20-day clean training period (43 baseline events) and 14-day injected test
+                  period (14 baseline events, 70 synthetic fault injections, 32 consensus detections).
+  Limitations:    Raw power headers do not verify W vs kW; plant-level sum smooths single-inverter drops.
+
+FIGURE 2: results/figures/fig2_detection_comparison.png
+  Title:          Individual Detector vs 2-of-4 Consensus Performance (Observation-Level vs Event-Level)
+  Data Sources:   results/detection_metrics.csv (exact Phase 3 Step 1 metrics matching ablation_results.csv).
+  Calculations:   Panel A plots observation-level precision, recall, and F1 on is_valid_physics==True
+                  (n=14,872; Group n=14,738). Panel B stacks 1-to-1 matched injection counts (>=50% overlap)
+                  divided by 70 total injections (% coverage). Panel C reports unmatched new events divided
+                  by 14.0 clean test days as an operational proxy (excluding 14 unlabelled baseline events).
+  Axes & Units:   x-axis: 5 detectors (Physics-only, Group benchmark, Isolation Forest, Autoencoder,
+                  Full 2-of-4 consensus). Panel A y: Score [0-1]. Panel B y: Event Detection Coverage
+                  [% of 70 injections]. Panel C y: Unmatched events per clean test day [events/day].
+  Interpretation: Demonstrates detector complementarity: Physics captures partial shading (8/10) while
+                  IForest & Autoencoder capture grid curtailment (6/10); 2-of-4 consensus achieves the highest
+                  matched count (11/70, 15.7%) with 0 unmatched new events (0.000/day vs 3.429/day AE).
+  Limitations:    Five fault categories achieved 0/10 consensus matches; observation-level false positives
+                  include real unlabelled baseline anomalies present in the clean test set.
+
+FIGURE 3: results/figures/fig3_rootcause_attribution.png
+  Title:          Root-Cause Attribution Accuracy, Category Coverage, and All-32 Ranking Distribution
+  Data Sources:   results/ablation_results.csv, results/attribution_metrics.csv, results/diagnoses.json.
+  Calculations:   Panels A & B evaluate exact 1-to-1 matched consensus events (n=11/70 = 15.7% coverage)
+                  comparing Signature-only (90.9% Top-1), Signature+Granger (81.8% Top-1), and deterministic
+                  Random Baseline (seed=42, 1,000 trials: 14.3% +/- 10.2% Top-1, 29.0% +/- 13.4% Top-2).
+                  Panel C counts Rank-1, Rank-2, and Rank-3 predicted causes across all 32 consensus events.
+  Axes & Units:   Panel A x: Method, y: Accuracy [%]. Panel B x: Top-1 Accuracy [%], y: Fault category
+                  with matched count & coverage (zero-match categories shown as hatched NA). Panel C x:
+                  Event count across all 32 events [count], y: Predicted cause.
+  Interpretation: Rule signatures strongly outperform random ranking on matched Grid Curtailment (5/6) and
+                  Partial Shading (4/5 Sig+Granger; 5/5 Sig-only). Adding Granger did not improve Top-1 on
+                  n=11 and shifted tied EVT_0024. 5/7 categories have n=0 matched -> NA (unvalidated).
+  Limitations:    Small matched sample (n=11), 0 matched coverage in 5/7 fault categories, and synthetic test
+                  perturbations preclude claiming general field diagnostic accuracy.
+
+FIGURE 4: results/figures/fig4_confidence_counterfactual.png
+  Title:          Heuristic Confidence Analysis, Counterfactual Independence, & n=11 Reliability Bins
+  Data Sources:   results/calibration_results.csv, results/counterfactual_metrics.csv.
+  Calculations:   Panel A compares Original (0.4*Stab + 0.3*EF + 0.3*Margin) vs Alternative Circular-Aware
+                  ((0.4/0.7)*Stab + (0.3/0.7)*Margin on circular statuses) across 27 valid events plus 5 NA
+                  events. Panel B counts HIGH/MEDIUM/UNKNOWN statuses across 32 events and matched accuracy.
+                  Panel C groups explained fractions by counterfactual_metrics.csv independence_category.
+                  Panel D bins n=11 matched events into 5 equal-width 0.20 bins (Orig ECE=0.1940, Brier=0.0931;
+                  Alt ECE=0.2201, Brier=0.1327).
+  Axes & Units:   Panel A y: Heuristic Confidence Score [0-1, NOT probability] & right y: Unavailable [count].
+                  Panel B y: Event count [of 32]. Panel C x: Explained Loss Fraction [0-1]. Panel D x:
+                  Mean Heuristic Confidence Score [0-1], y: Observed Top-1 Accuracy [fraction correct].
+  Interpretation: Separates independent non-circular restorations (Grid Curtailment EF 0.75-1.00; DC trips
+                  EF~0.00 -> safely UNKNOWN) from circular restorations (EF=1.0 by identity, hatched). Shows
+                  alternative scoring downgrades 4 tied circular events from HIGH to MEDIUM and 1 MED to UNK.
+  Limitations:    Confidence is a heuristic composite score, NOT a calibrated probability. Reliability bins
+                  with n=11 (and 0-4 events/bin) cannot establish statistical calibration.
+==================================================================================================

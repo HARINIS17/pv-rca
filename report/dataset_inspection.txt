@@ -1,0 +1,220 @@
+================================================================================
+PV-RCA DATASET INSPECTION SUMMARY (PLANT 1)
+================================================================================
+Generation file: c:\Users\harin\OneDrive\Documents\pva\pv_rca\data\raw\Plant_1_Generation_Data.csv
+Weather file:    c:\Users\harin\OneDrive\Documents\pva\pv_rca\data\raw\Plant_1_Weather_Sensor_Data.csv
+All CSV files in data/raw/: ['Plant_1_Generation_Data.csv', 'Plant_1_Weather_Sensor_Data.csv', 'Plant_2_Generation_Data.csv', 'Plant_2_Weather_Sensor_Data.csv']
+
+--------------------------------------------------------------------------------
+FILE: Plant_1_Generation_Data.csv
+Shape: 68778 rows x 7 columns
+
+Columns and dtypes:
+  - DATE_TIME: object
+  - PLANT_ID: int64
+  - SOURCE_KEY: object
+  - DC_POWER: float64
+  - AC_POWER: float64
+  - DAILY_YIELD: float64
+  - TOTAL_YIELD: float64
+
+First 5 rows:
+          DATE_TIME  PLANT_ID       SOURCE_KEY  DC_POWER  AC_POWER  DAILY_YIELD  TOTAL_YIELD
+0  15-05-2020 00:00   4135001  1BY6WEcLGh8j5v7       0.0       0.0          0.0    6259559.0
+1  15-05-2020 00:00   4135001  1IF53ai7Xc0U56Y       0.0       0.0          0.0    6183645.0
+2  15-05-2020 00:00   4135001  3PZuoBAID5Wc2HD       0.0       0.0          0.0    6987759.0
+3  15-05-2020 00:00   4135001  7JYdWkrLSPkdwr4       0.0       0.0          0.0    7602960.0
+4  15-05-2020 00:00   4135001  McdE0feGgRqW7Ca       0.0       0.0          0.0    7158964.0
+
+Missing values per column:
+DATE_TIME      0
+PLANT_ID       0
+SOURCE_KEY     0
+DC_POWER       0
+AC_POWER       0
+DAILY_YIELD    0
+TOTAL_YIELD    0
+
+Exact duplicate rows: 0
+
+--------------------------------------------------------------------------------
+FILE: Plant_1_Weather_Sensor_Data.csv
+Shape: 3182 rows x 6 columns
+
+Columns and dtypes:
+  - DATE_TIME: object
+  - PLANT_ID: int64
+  - SOURCE_KEY: object
+  - AMBIENT_TEMPERATURE: float64
+  - MODULE_TEMPERATURE: float64
+  - IRRADIATION: float64
+
+First 5 rows:
+             DATE_TIME  PLANT_ID       SOURCE_KEY  AMBIENT_TEMPERATURE  MODULE_TEMPERATURE  IRRADIATION
+0  2020-05-15 00:00:00   4135001  HmiyD2TTLFNqkNe            25.184316           22.857507          0.0
+1  2020-05-15 00:15:00   4135001  HmiyD2TTLFNqkNe            25.084589           22.761668          0.0
+2  2020-05-15 00:30:00   4135001  HmiyD2TTLFNqkNe            24.935753           22.592306          0.0
+3  2020-05-15 00:45:00   4135001  HmiyD2TTLFNqkNe            24.846130           22.360852          0.0
+4  2020-05-15 01:00:00   4135001  HmiyD2TTLFNqkNe            24.621525           22.165423          0.0
+
+Missing values per column:
+DATE_TIME              0
+PLANT_ID               0
+SOURCE_KEY             0
+AMBIENT_TEMPERATURE    0
+MODULE_TEMPERATURE     0
+IRRADIATION            0
+
+Exact duplicate rows: 0
+
+--------------------------------------------------------------------------------
+TIMESTAMP FORMAT & COVERAGE INSPECTION
+
+[Generation] Timestamp column 'DATE_TIME':
+  First 5 raw values: ['15-05-2020 00:00', '15-05-2020 00:00', '15-05-2020 00:00', '15-05-2020 00:00', '15-05-2020 00:00']
+  Last 3 raw values:  ['17-06-2020 23:45', '17-06-2020 23:45', '17-06-2020 23:45']
+  String lengths:     {16: 68778}
+  Matches '%d-%m-%Y %H:%M': 68778 / 68778
+  Detected format:   %d-%m-%Y %H:%M
+  Min timestamp:     2020-05-15 00:00:00
+  Max timestamp:     2020-06-17 23:45:00
+  Unique timestamps: 3158
+  Top step intervals:
+    0 days 00:15:00: 3148
+    0 days 00:30:00: 2
+    0 days 03:00:00: 1
+    0 days 04:15:00: 1
+    0 days 01:00:00: 1
+
+[Weather] Timestamp column 'DATE_TIME':
+  First 5 raw values: ['2020-05-15 00:00:00', '2020-05-15 00:15:00', '2020-05-15 00:30:00', '2020-05-15 00:45:00', '2020-05-15 01:00:00']
+  Last 3 raw values:  ['2020-06-17 23:15:00', '2020-06-17 23:30:00', '2020-06-17 23:45:00']
+  String lengths:     {19: 3182}
+  Matches '%Y-%m-%d %H:%M:%S': 3182 / 3182
+  Detected format:   %Y-%m-%d %H:%M:%S
+  Min timestamp:     2020-05-15 00:00:00
+  Max timestamp:     2020-06-17 23:45:00
+  Unique timestamps: 3182
+  Top step intervals:
+    0 days 00:15:00: 3173
+    0 days 00:30:00: 2
+    0 days 01:00:00: 1
+    0 days 03:00:00: 1
+    0 days 04:15:00: 1
+
+--------------------------------------------------------------------------------
+COMMON COLUMNS & MERGE KEY ANALYSIS
+Common column names: ['DATE_TIME', 'PLANT_ID', 'SOURCE_KEY']
+
+Column 'DATE_TIME':
+  Generation unique count: 3158 | sample values: ['15-05-2020 00:00', '15-05-2020 00:15', '15-05-2020 00:30', '15-05-2020 00:45', '15-05-2020 01:00']
+  Weather unique count:    3182 | sample values: ['2020-05-15 00:00:00', '2020-05-15 00:15:00', '2020-05-15 00:30:00', '2020-05-15 00:45:00', '2020-05-15 01:00:00']
+
+Column 'PLANT_ID':
+  Generation unique count: 1 | sample values: [4135001]
+  Weather unique count:    1 | sample values: [4135001]
+
+Column 'SOURCE_KEY':
+  Generation unique count: 22 | sample values: ['1BY6WEcLGh8j5v7', '1IF53ai7Xc0U56Y', '3PZuoBAID5Wc2HD', '7JYdWkrLSPkdwr4', 'McdE0feGgRqW7Ca']
+  Weather unique count:    1 | sample values: ['HmiyD2TTLFNqkNe']
+
+Parsed timestamp overlap:
+  Generation unique timestamps: 3158
+  Weather unique timestamps:    3182
+  Intersection count:           3157
+  Only in Generation:           1
+  Only in Weather:              25
+
+Generation duplicates on (DATE_TIME, SOURCE_KEY): 0
+Generation unique SOURCE_KEY per timestamp: min=4, median=22.0, max=22
+Weather duplicates on DATE_TIME: 0
+Weather duplicates on (DATE_TIME, SOURCE_KEY): 0
+
+--------------------------------------------------------------------------------
+NUMERIC SUMMARY & VALUE RANGES
+
+[Generation] Numeric describe():
+        PLANT_ID      DC_POWER      AC_POWER   DAILY_YIELD   TOTAL_YIELD
+count    68778.0  68778.000000  68778.000000  68778.000000  6.877800e+04
+mean   4135001.0   3147.426211    307.802752   3295.968737  6.978712e+06
+std          0.0   4036.457169    394.396439   3145.178309  4.162720e+05
+min    4135001.0      0.000000      0.000000      0.000000  6.183645e+06
+25%    4135001.0      0.000000      0.000000      0.000000  6.512003e+06
+50%    4135001.0    429.000000     41.493750   2658.714286  7.146685e+06
+75%    4135001.0   6366.964286    623.618750   6274.000000  7.268706e+06
+max    4135001.0  14471.125000   1410.950000   9163.000000  7.846821e+06
+
+[Weather] Numeric describe():
+        PLANT_ID  AMBIENT_TEMPERATURE  MODULE_TEMPERATURE  IRRADIATION
+count     3182.0          3182.000000         3182.000000  3182.000000
+mean   4135001.0            25.531606           31.091015     0.228313
+std          0.0             3.354856           12.261222     0.300836
+min    4135001.0            20.398505           18.140415     0.000000
+25%    4135001.0            22.705182           21.090553     0.000000
+50%    4135001.0            24.613814           24.618060     0.024653
+75%    4135001.0            27.920532           41.307840     0.449588
+max    4135001.0            35.252486           65.545714     1.221652
+
+Additional value distribution checks:
+  Generation.PLANT_ID: min=4.135e+06, median=4.135e+06, max=4.135e+06, zeros=0, negatives=0
+  Generation.DC_POWER: min=0, median=429, max=14471.1, zeros=31951, negatives=0
+  Generation.AC_POWER: min=0, median=41.4938, max=1410.95, zeros=31951, negatives=0
+  Generation.DAILY_YIELD: min=0, median=2658.71, max=9163, zeros=18696, negatives=0
+  Generation.TOTAL_YIELD: min=6.18364e+06, median=7.14668e+06, max=7.84682e+06, zeros=0, negatives=0
+  Weather.PLANT_ID: min=4.135e+06, median=4.135e+06, max=4.135e+06, zeros=0, negatives=0
+  Weather.AMBIENT_TEMPERATURE: min=20.3985, median=24.6138, max=35.2525, zeros=0, negatives=0
+  Weather.MODULE_TEMPERATURE: min=18.1404, median=24.6181, max=65.5457, zeros=0, negatives=0
+  Weather.IRRADIATION: min=0, median=0.0246535, max=1.22165, zeros=1425, negatives=0
+
+Ratio DC_POWER / AC_POWER (where both > 0, n=36827): min=9.3816, median=10.2202, mean=10.2337, max=10.4655
+
+================================================================================
+DEEP-DIVE UNIT, ALIGNMENT & SCHEMA DIAGNOSTICS (PLANT 1)
+================================================================================
+15-min DAILY_YIELD increment vs AC_POWER*0.25h ratio (median): 0.9924
+15-min DAILY_YIELD increment vs DC_POWER*0.25h ratio (median): 0.0971
+Sample row: DC_POWER=278.00, AC_POWER=26.86, d_yield=2.62, AC*0.25=6.72
+
+Timestamps only in Generation (1): ['2020-06-03 14:00:00']
+Timestamps only in Weather (25): ['2020-05-20 23:00:00', '2020-05-20 23:15:00', '2020-05-20 23:30:00', '2020-05-20 23:45:00', '2020-05-21 00:00:00', '2020-05-21 00:15:00', '2020-05-21 00:30:00', '2020-05-23 05:15:00', '2020-05-25 05:45:00', '2020-05-28 22:30:00']
+
+Weather IRRADIATION peak: 1.2217
+Mean daily sum(IRRADIATION): 21.37; Mean daily sum(IRRADIATION)*0.25h: 5.34
+
+Inverter count: 22
+Rows per inverter: min=3104, max=3155
+Max DC_POWER across inverters: min=12976.00, max=14471.12
+Max AC_POWER across inverters: min=1265.16, max=1410.95
+
+Plant 2 files also present in data/raw/ (for reference):
+  Plant_2_Generation_Data.csv columns:     ['DATE_TIME', 'PLANT_ID', 'SOURCE_KEY', 'DC_POWER', 'AC_POWER', 'DAILY_YIELD', 'TOTAL_YIELD'] | sample DATE_TIME: 2020-05-15 00:00:00
+  Plant_2_Weather_Sensor_Data.csv columns: ['DATE_TIME', 'PLANT_ID', 'SOURCE_KEY', 'AMBIENT_TEMPERATURE', 'MODULE_TEMPERATURE', 'IRRADIATION'] | sample DATE_TIME: 2020-05-15 00:00:00
+  Plant 2 DC_POWER/AC_POWER median ratio: 1.0220 (vs Plant 1: 10.2202)
+
+================================================================================
+DIFFERENCES FROM PLANNED SCHEMA & PREPROCESSING RECOMMENDATIONS
+================================================================================
+1. Multi-inverter structure: Generation has 22 inverters (SOURCE_KEY) per timestamp;
+   Weather has 1 sensor row per timestamp. Merge on parsed (DATE_TIME, PLANT_ID),
+   renaming Weather SOURCE_KEY or dropping it before merge so inverter IDs remain intact.
+2. Timestamp format mismatch: Generation uses '%d-%m-%Y %H:%M'; Weather uses
+   '%Y-%m-%d %H:%M:%S'. Both must be parsed to timezone-naive datetime64 before merging.
+3. DC_POWER scaling in Plant 1: DC_POWER / AC_POWER median ratio is 10.2202 (and
+   DAILY_YIELD 15-min delta matches AC_POWER * 0.25h with median ratio 0.9924).
+   DC_POWER is scaled 10x relative to AC_POWER (consistent with 0.1-unit reporting
+   vs AC_POWER). Normalize DC_POWER (e.g., DC_POWER_KW = DC_POWER / 10.0 if AC_POWER
+   is in kW, or keep explicit unit columns) before physics-based expected DC modeling.
+4. Units observed:
+   - IRRADIATION: 0.0 to 1.2217 (consistent with irradiance in kW/m2; daily integral
+     * 0.25h averages ~5.34 kWh/m2/day).
+   - AMBIENT_TEMPERATURE: 20.40 to 35.25 deg C.
+   - MODULE_TEMPERATURE: 18.14 to 65.55 deg C.
+   - AC_POWER: 0.0 to 1410.95; DC_POWER: 0.0 to 14471.125; DAILY_YIELD: 0.0 to 9163.0.
+5. Alignment gaps & nighttime rows:
+   - 1 Generation timestamp (2020-06-03 14:00:00) has no Weather record (inner join
+     drops 22 rows, or left-join + short interpolation/drop).
+   - 25 Weather timestamps have no Generation record.
+   - ~45% of rows are nighttime/zero-irradiance (IRRADIATION == 0); daytime filtering
+     and zero-division guards are needed for Performance Ratio and anomaly detection.
+   - Time gaps up to 4h15m exist; ramp rate and consecutive-event grouping must
+     use actual time deltas rather than row index differences.

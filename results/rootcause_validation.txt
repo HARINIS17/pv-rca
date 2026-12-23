@@ -1,0 +1,91 @@
+==============================================================================================
+PV-RCA PHASE 2 STEP 4 - KNOWLEDGE GRAPH & ROOT-CAUSE VALIDATION REPORT
+==============================================================================================
+Ranked causes CSV:    C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\ranked_causes.csv
+Knowledge graph GML:  C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\knowledge_graph.graphml
+
+1. MANDATORY VERIFICATION CHECKS
+  [PASS] 1. All 32 fingerprints processed
+         Expected: 32 unique events matching fingerprints.csv
+         Actual:   n_events=32
+  [PASS] 2. Every event has seven candidate causes
+         Expected: 224 rows (7 per event)
+         Actual:   rows=224, min_per_ev=7, max_per_ev=7
+  [PASS] 3. No duplicate event-cause combinations
+         Expected: 0 duplicates
+         Actual:   duplicates=0
+  [PASS] 4. All scores finite and within [0, 1]
+         Expected: signature, available granger, final in [0,1]
+         Actual:   sig_ok=True, fin_ok=True, g_ok=True (g_na=105)
+  [PASS] 5. Ranking sorted correctly
+         Expected: rank 1..7 & non-increasing final_score
+         Actual:   sorted_ok=True
+  [PASS] 6. Top-three candidates distinct
+         Expected: 3 distinct causes per event
+         Actual:   distinct_ok=True
+  [PASS] 7. Knowledge graph contains expected nodes & edges
+         Expected: 13 expected nodes, physical & cause-effect edges, recommended_action
+         Actual:   nodes=13, edges=33, all_nodes=True, causes_connected=True, actions=True
+  [PASS] 8. Granger tests use correct [start-1h, end] windows
+         Expected: exact observation counts in [start-1h, end]
+         Actual:   window_counts_match=True
+  [PASS] 9. Insufficient observations handled safely
+         Expected: short windows mark granger NA & renormalize weight=1.0
+         Actual:   short_events=14, safe=True
+  [PASS] 10. Every score traceable to individual rules
+         Expected: recomputed signature == CSV within 1e-5
+         Actual:   max_trace_err=0.00e+00
+  [PASS] 11. No injection labels or fault IDs accessed
+         Expected: 0 label reads, 0 label cols in outputs
+         Actual:   reads_labels=False, no_label_cols=True
+  [PASS] 12. Results deterministic across two executions
+         Expected: exact parity on re-execution
+         Actual:   deterministic=True
+  [PASS] 13. All previous outputs remain unchanged
+         Expected: all 10 SHA-256 hashes unchanged
+         Actual:   verified=10, matched=True
+
+2. MANUAL EVENT AUDITS (6 PHYSICALLY DIVERSE EVENTS)
+
+--- Audit EVT_0013 | inv=YxYtjZvoooNbGkE | 2020-06-07 11:00:00 -> 2020-06-07 13:15:00 (150m, shape=UNCLEAR, tod=MIDDAY) ---
+  Physical summary: dc_pct=+24.8%(positive), ac_pct=-24.2%(negative), pr_pct=-38.8%(negative), acdc=negative, irr=positive, temp=positive, res_mean=+2.00%
+  #1 Grid_Curtailment           final=0.7000 (sig=1.0000, granger=0.0000) | sig=1.000 [CURT_R1_ACDC_COLLAPSE(1.00), CURT_R2_DC_UNAFFECTED(1.00), CURT_R3_NORMAL_DC_RESIDUAL(1.00), CURT_R4_FLAT_AC_CAP(1.00), CURT_R5_ONSET_ACDC_PR(1.00)] | granger=0.000 (ac_dc_ratio:p=0.2559@L3(s=0.00))
+  #2 Environmental_Transient    final=0.4113 (sig=0.5875, granger=0.0000) | sig=0.588 [ENV_R1_TRANSIENT_OR_SHORT(1.00), ENV_R2_WEATHER_SHIFT_OR_CV(0.60), ENV_R4_NOT_DEEP_FAULT_OUTAGE(1.00)] | granger=0.000 (irradiance:p=0.1339@L3(s=0.00); module_temp:p=0.2140@L3(s=0.00))
+  #3 Sensor_Fault               final=0.1750 (sig=0.2500, granger=0.0000) | sig=0.250 [SENS_R2_WEATHER_SENSOR_DEV(1.00)] | granger=0.000 (irradiance:p=0.1339@L3(s=0.00); module_temp:p=0.2140@L3(s=0.00))
+  #4 String_Module_Degradation  final=0.1556 (sig=0.2222, granger=0.0000) | sig=0.222 [STR_R5_NON_ZERO_BASELINE_FLOOR(1.00)] | granger=0.000 (module_temp:p=0.2140@L3(s=0.00); irradiance:p=0.1339@L3(s=0.00))
+
+--- Audit EVT_0027 | inv=1BY6WEcLGh8j5v7 | 2020-06-14 11:00:00 -> 2020-06-14 14:15:00 (210m, shape=STEP, tod=MIDDAY) ---
+  Physical summary: dc_pct=-96.0%(negative), ac_pct=-96.0%(negative), pr_pct=-96.3%(negative), acdc=unchanged, irr=unchanged, temp=negative, res_mean=-96.23%
+  #1 Inverter_Fault             final=0.7000 (sig=1.0000, granger=0.0000) | sig=1.000 [INV_R1_TRIP_OR_ACDC_FAULT(1.00), INV_R2_SEVERE_POWER_LOSS(1.00), INV_R3_PR_COLLAPSE(1.00), INV_R4_NOT_CURTAILMENT_CAP(1.00), INV_R5_ONSET_CONSISTENCY(1.00)] | granger=0.000 (ac_dc_ratio:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)); module_temp:p=0.0643@L4(s=0.00))
+  #2 String_Module_Degradation  final=0.4511 (sig=0.6444, granger=0.0000) | sig=0.644 [STR_R1_DC_AC_DEFICIT(1.00), STR_R2_NEG_RES_AND_PR(0.40), STR_R3_ACDC_PRESERVED(1.00), STR_R4_SUSTAINED_DURATION_SHAPE(1.00)] | granger=0.000 (module_temp:p=0.0643@L4(s=0.00); irradiance:p=0.1059@L4(s=0.00))
+  #3 Partial_Shading            final=0.3547 (sig=0.5067, granger=0.0000) | sig=0.507 [SHAD_R1_NEG_RES_AND_PR(0.40), SHAD_R2_DC_AC_DROP(1.00), SHAD_R3_ACDC_PRESERVED(1.00)] | granger=0.000 (irradiance:p=0.1059@L4(s=0.00))
+  #4 Environmental_Transient    final=0.3062 (sig=0.4375, granger=0.0000) | sig=0.438 [ENV_R2_WEATHER_SHIFT_OR_CV(1.00), ENV_R3_COUPLED_GENERATION_RAMP(1.00)] | granger=0.000 (irradiance:p=0.1059@L4(s=0.00); module_temp:p=0.0643@L4(s=0.00))
+
+--- Audit EVT_0016 | inv=wCURE6d3bPkepu2 | 2020-06-07 12:15:00 -> 2020-06-07 13:45:00 (105m, shape=GRADUAL, tod=MIDDAY) ---
+  Physical summary: dc_pct=-88.1%(negative), ac_pct=-88.2%(negative), pr_pct=-90.7%(negative), acdc=unchanged, irr=positive, temp=unchanged, res_mean=-90.57%
+  #1 Inverter_Fault             final=0.8698 (sig=0.8824, granger=0.8404) | sig=0.882 [INV_R1_TRIP_OR_ACDC_FAULT(1.00), INV_R2_SEVERE_POWER_LOSS(1.00), INV_R3_PR_COLLAPSE(1.00), INV_R4_NOT_CURTAILMENT_CAP(1.00)] | granger=0.840 (ac_dc_ratio:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)); module_temp:p=0.0266@L2(s=0.84))
+  #2 String_Module_Degradation  final=0.6276 (sig=0.6444, granger=0.5883) | sig=0.644 [STR_R1_DC_AC_DEFICIT(1.00), STR_R2_NEG_RES_AND_PR(0.40), STR_R3_ACDC_PRESERVED(1.00), STR_R4_SUSTAINED_DURATION_SHAPE(1.00)] | granger=0.588 (module_temp:p=0.0266@L2(s=0.84); irradiance:p=0.2396@L2(s=0.00))
+  #3 Sensor_Fault               final=0.5044 (sig=0.6125, granger=0.2521) | sig=0.613 [SENS_R2_WEATHER_SENSOR_DEV(0.70), SENS_R3_OPPOSITE_PR_RES_SHIFT(1.00), SENS_R4_ACDC_PRESERVED(1.00)] | granger=0.252 (irradiance:p=0.2396@L2(s=0.00); module_temp:p=0.0266@L2(s=0.84))
+  #4 Environmental_Transient    final=0.4946 (sig=0.5625, granger=0.3362) | sig=0.562 [ENV_R2_WEATHER_SHIFT_OR_CV(1.00), ENV_R3_COUPLED_GENERATION_RAMP(1.00), ENV_R5_WEATHER_OR_TEMP_ONSET(1.00)] | granger=0.336 (irradiance:p=0.2396@L2(s=0.00); module_temp:p=0.0266@L2(s=0.84))
+
+--- Audit EVT_0009 | inv=7JYdWkrLSPkdwr4 | 2020-06-06 13:30:00 -> 2020-06-06 14:00:00 (45m, shape=TRANSIENT, tod=MIDDAY) ---
+  Physical summary: dc_pct=-0.7%(unchanged), ac_pct=-0.7%(unchanged), pr_pct=+14.9%(positive), acdc=unchanged, irr=negative, temp=negative, res_mean=+16.72%
+  #1 Sensor_Fault               final=1.0000 (sig=1.0000, granger=NA) | sig=1.000 [SENS_R1_TRUE_POWER_UNCHANGED(1.00), SENS_R2_WEATHER_SENSOR_DEV(1.00), SENS_R3_OPPOSITE_PR_RES_SHIFT(1.00), SENS_R4_ACDC_PRESERVED(1.00)] | granger=NA (irradiance:UNAVAIL(insufficient_observations (n=7 < 8 for lag>=1)); module_temp:UNAVAIL(insufficient_observations (n=7 < 8 for lag>=1)))
+  #2 Environmental_Transient    final=0.6250 (sig=0.6250, granger=NA) | sig=0.625 [ENV_R1_TRANSIENT_OR_SHORT(1.00), ENV_R2_WEATHER_SHIFT_OR_CV(1.00), ENV_R5_WEATHER_OR_TEMP_ONSET(1.00)] | granger=NA (irradiance:UNAVAIL(insufficient_observations (n=7 < 8 for lag>=1)); module_temp:UNAVAIL(insufficient_observations (n=7 < 8 for lag>=1)))
+  #3 String_Module_Degradation  final=0.3889 (sig=0.3889, granger=NA) | sig=0.389 [STR_R3_ACDC_PRESERVED(1.00), STR_R5_NON_ZERO_BASELINE_FLOOR(1.00)] | granger=NA (module_temp:UNAVAIL(insufficient_observations (n=7 < 8 for lag>=1)); irradiance:UNAVAIL(insufficient_observations (n=7 < 8 for lag>=1)))
+  #4 Soiling                    final=0.3750 (sig=0.3750, granger=NA) | sig=0.375 [SOIL_R3_ACDC_PRESERVED(1.00), SOIL_R4_NONZERO_MIN_DC(1.00)] | granger=NA (irradiance:UNAVAIL(insufficient_observations (n=7 < 8 for lag>=1)))
+
+--- Audit EVT_0022 | inv=z9Y9gH1T5YWrNuG | 2020-06-09 10:00:00 -> 2020-06-09 11:45:00 (120m, shape=TRANSIENT, tod=MORNING) ---
+  Physical summary: dc_pct=+1.3%(unchanged), ac_pct=-23.9%(negative), pr_pct=-37.6%(negative), acdc=negative, irr=positive, temp=unchanged, res_mean=-16.60%
+  #1 Inverter_Fault             final=0.6382 (sig=0.9118, granger=0.0000) | sig=0.912 [INV_R1_TRIP_OR_ACDC_FAULT(1.00), INV_R2_SEVERE_POWER_LOSS(1.00), INV_R3_PR_COLLAPSE(0.50), INV_R4_NOT_CURTAILMENT_CAP(1.00), INV_R5_ONSET_CONSISTENCY(1.00)] | granger=0.000 (ac_dc_ratio:p=0.3672@L2(s=0.00); module_temp:p=0.6581@L2(s=0.00))
+  #2 Environmental_Transient    final=0.4375 (sig=0.6250, granger=0.0000) | sig=0.625 [ENV_R1_TRANSIENT_OR_SHORT(1.00), ENV_R2_WEATHER_SHIFT_OR_CV(1.00), ENV_R5_WEATHER_OR_TEMP_ONSET(1.00)] | granger=0.000 (irradiance:p=0.5785@L1(s=0.00); module_temp:p=0.6581@L2(s=0.00))
+  #3 Sensor_Fault               final=0.2975 (sig=0.4250, granger=0.0000) | sig=0.425 [SENS_R2_WEATHER_SENSOR_DEV(0.70), SENS_R3_OPPOSITE_PR_RES_SHIFT(1.00)] | granger=0.000 (irradiance:p=0.5785@L1(s=0.00); module_temp:p=0.6581@L2(s=0.00))
+  #4 Grid_Curtailment           final=0.2878 (sig=0.4111, granger=0.0000) | sig=0.411 [CURT_R1_ACDC_COLLAPSE(1.00), CURT_R3_NORMAL_DC_RESIDUAL(0.40), CURT_R4_FLAT_AC_CAP(0.30)] | granger=0.000 (ac_dc_ratio:p=0.3672@L2(s=0.00))
+
+--- Audit EVT_0030 | inv=zBIq5rxdHJRwDNY | 2020-06-16 12:30:00 -> 2020-06-16 12:45:00 (30m, shape=TRANSIENT, tod=MIDDAY) ---
+  Physical summary: dc_pct=-100.0%(negative), ac_pct=-100.0%(negative), pr_pct=-100.0%(negative), acdc=nan, irr=negative, temp=negative, res_mean=-100.00%
+  #1 Inverter_Fault             final=1.0000 (sig=1.0000, granger=NA) | sig=1.000 [INV_R1_TRIP_OR_ACDC_FAULT(1.00), INV_R2_SEVERE_POWER_LOSS(1.00), INV_R3_PR_COLLAPSE(1.00), INV_R4_NOT_CURTAILMENT_CAP(1.00), INV_R5_ONSET_CONSISTENCY(1.00)] | granger=NA (ac_dc_ratio:UNAVAIL(insufficient_observations (n=4 < 8 for lag>=1)); module_temp:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)))
+  #2 Partial_Shading            final=0.5500 (sig=0.5500, granger=NA) | sig=0.550 [SHAD_R1_NEG_RES_AND_PR(0.40), SHAD_R2_DC_AC_DROP(1.00), SHAD_R5_WINDOW_SHAPE(1.00)] | granger=NA (irradiance:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)))
+  #3 Environmental_Transient    final=0.4923 (sig=0.4923, granger=NA) | sig=0.492 [ENV_R1_TRANSIENT_OR_SHORT(1.00), ENV_R2_WEATHER_SHIFT_OR_CV(0.60)] | granger=NA (irradiance:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)); module_temp:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)))
+  #4 String_Module_Degradation  final=0.3733 (sig=0.3733, granger=NA) | sig=0.373 [STR_R1_DC_AC_DEFICIT(1.00), STR_R2_NEG_RES_AND_PR(0.40)] | granger=NA (module_temp:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)); irradiance:UNAVAIL(insufficient_observations (n=6 < 8 for lag>=1)))
+==============================================================================================

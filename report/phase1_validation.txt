@@ -1,0 +1,299 @@
+========================================================================================
+PV-RCA PHASE 1 READ-ONLY VALIDATION REPORT
+========================================================================================
+features.csv rows:       68778
+detector_flags.csv rows: 68778
+events.csv rows:         57 (train=43, test=14)
+
+========================================================================================
+1. INDIVIDUAL INSPECTION OF ALL 14 TEST-PERIOD EVENTS
+========================================================================================
+Count of test-period events: 14
+
+[1/14] EVT_0044 | Inverter: 7JYdWkrLSPkdwr4
+  Window:          2020-06-06 13:30:00 -> 2020-06-06 14:00:00 | Duration: 45 min (anom_pts=2, window_rows=3, bridged_non_anom=1, max_step=15m)
+  Residual (%):    mean=28.94%, min=18.86%, max=39.01% | pos=2, neg=0 -> predominantly positive
+  Energy loss*:    0.00 (power_unit*h)
+  Irradiation:     min=0.4570, med=0.5332, max=0.7624 kW/m2
+  Module temp:     min=30.74, med=43.64, max=46.56 C
+  DC (scaled):     min=872.89, med=919.40, max=954.65 (expected_dc med=773.53)
+  AC power:        min=852.71, med=898.04, max=932.58 | PR min=0.902, med=1.161, max=1.358
+  Detector votes:  physics=1/2, group=1/2 (NA=1), iforest=1/2, autoencoder=1/2
+  Vote sequence:   [2, 2] | Concurrent anomalous inverters in window: 5/22
+
+[2/14] EVT_0045 | Inverter: VHMLBKoKgIrUVDU
+  Window:          2020-06-06 13:30:00 -> 2020-06-06 14:00:00 | Duration: 45 min (anom_pts=2, window_rows=3, bridged_non_anom=1, max_step=15m)
+  Residual (%):    mean=30.65%, min=24.06%, max=37.25% | pos=2, neg=0 -> predominantly positive
+  Energy loss*:    0.00 (power_unit*h)
+  Irradiation:     min=0.4570, med=0.5332, max=0.7624 kW/m2
+  Module temp:     min=30.74, med=43.64, max=46.56 C
+  DC (scaled):     min=861.83, med=959.61, max=991.77 (expected_dc med=773.53)
+  AC power:        min=841.96, med=937.33, max=968.44 | PR min=0.936, med=1.212, max=1.341
+  Detector votes:  physics=1/2, group=1/2 (NA=1), iforest=1/2, autoencoder=1/2
+  Vote sequence:   [2, 2] | Concurrent anomalous inverters in window: 5/22
+
+[3/14] EVT_0046 | Inverter: adLQvlD726eNBSB
+  Window:          2020-06-06 13:30:00 -> 2020-06-06 14:00:00 | Duration: 45 min (anom_pts=2, window_rows=3, bridged_non_anom=1, max_step=15m)
+  Residual (%):    mean=30.55%, min=19.64%, max=41.46% | pos=2, neg=0 -> predominantly positive
+  Energy loss*:    0.00 (power_unit*h)
+  Irradiation:     min=0.4570, med=0.5332, max=0.7624 kW/m2
+  Module temp:     min=30.74, med=43.64, max=46.56 C
+  DC (scaled):     min=888.26, med=925.41, max=954.85 (expected_dc med=773.53)
+  AC power:        min=867.74, med=903.96, max=932.77 | PR min=0.902, med=1.169, max=1.382
+  Detector votes:  physics=1/2, group=1/2 (NA=1), iforest=1/2, autoencoder=1/2
+  Vote sequence:   [2, 2] | Concurrent anomalous inverters in window: 5/22
+
+[4/14] EVT_0047 | Inverter: 1BY6WEcLGh8j5v7
+  Window:          2020-06-07 12:15:00 -> 2020-06-07 14:45:00 | Duration: 165 min (anom_pts=11, window_rows=11, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-90.55%, min=-100.00%, max=-43.80% | pos=0, neg=11 -> predominantly negative
+  Energy loss*:    2576.88 (power_unit*h)
+  Irradiation:     min=0.3273, med=0.8325, max=1.0242 kW/m2
+  Module temp:     min=42.69, med=55.83, max=59.99 C
+  DC (scaled):     min=0.00, med=0.00, max=578.35 (expected_dc med=1083.62)
+  AC power:        min=0.00, med=0.00, max=565.73 | PR min=0.000, med=0.000, max=0.550
+  Detector votes:  physics=11/11, group=11/11 (NA=0), iforest=11/11, autoencoder=11/11
+  Vote sequence:   [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] | Concurrent anomalous inverters in window: 6/22
+
+[5/14] EVT_0048 | Inverter: bvBOhCH3iADSZry
+  Window:          2020-06-07 12:15:00 -> 2020-06-07 14:45:00 | Duration: 165 min (anom_pts=11, window_rows=11, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-91.44%, min=-100.00%, max=-43.24% | pos=0, neg=11 -> predominantly negative
+  Energy loss*:    2613.47 (power_unit*h)
+  Irradiation:     min=0.3273, med=0.8325, max=1.0242 kW/m2
+  Module temp:     min=42.69, med=55.83, max=59.99 C
+  DC (scaled):     min=0.00, med=0.00, max=584.19 (expected_dc med=1083.62)
+  AC power:        min=0.00, med=0.00, max=571.42 | PR min=0.000, med=0.000, max=0.555
+  Detector votes:  physics=11/11, group=11/11 (NA=0), iforest=11/11, autoencoder=11/11
+  Vote sequence:   [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] | Concurrent anomalous inverters in window: 6/22
+
+[6/14] EVT_0049 | Inverter: wCURE6d3bPkepu2
+  Window:          2020-06-07 12:15:00 -> 2020-06-07 13:45:00 | Duration: 105 min (anom_pts=7, window_rows=7, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-90.57%, min=-100.00%, max=-41.22% | pos=0, neg=7 -> predominantly negative
+  Energy loss*:    1849.11 (power_unit*h)
+  Irradiation:     min=0.5918, med=0.9547, max=1.0242 kW/m2
+  Module temp:     min=49.84, med=56.90, max=59.99 C
+  DC (scaled):     min=0.00, med=0.00, max=768.80 (expected_dc med=1238.50)
+  AC power:        min=0.00, med=0.00, max=749.59 | PR min=0.000, med=0.000, max=0.573
+  Detector votes:  physics=7/7, group=7/7 (NA=0), iforest=7/7, autoencoder=6/7
+  Vote sequence:   [3, 4, 4, 4, 4, 4, 4] | Concurrent anomalous inverters in window: 6/22
+
+[7/14] EVT_0050 | Inverter: z9Y9gH1T5YWrNuG
+  Window:          2020-06-07 12:15:00 -> 2020-06-07 13:45:00 | Duration: 105 min (anom_pts=7, window_rows=7, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-91.57%, min=-100.00%, max=-41.00% | pos=0, neg=7 -> predominantly negative
+  Energy loss*:    1862.69 (power_unit*h)
+  Irradiation:     min=0.5918, med=0.9547, max=1.0242 kW/m2
+  Module temp:     min=49.84, med=56.90, max=59.99 C
+  DC (scaled):     min=0.00, med=0.00, max=771.71 (expected_dc med=1238.50)
+  AC power:        min=0.00, med=0.00, max=752.41 | PR min=0.000, med=0.000, max=0.575
+  Detector votes:  physics=7/7, group=7/7 (NA=0), iforest=7/7, autoencoder=6/7
+  Vote sequence:   [3, 4, 4, 4, 4, 4, 4] | Concurrent anomalous inverters in window: 6/22
+
+[8/14] EVT_0051 | Inverter: McdE0feGgRqW7Ca
+  Window:          2020-06-07 12:45:00 -> 2020-06-07 13:45:00 | Duration: 75 min (anom_pts=5, window_rows=5, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-92.57%, min=-100.00%, max=-70.74% | pos=0, neg=5 -> predominantly negative
+  Energy loss*:    1296.14 (power_unit*h)
+  Irradiation:     min=0.5918, med=0.9434, max=0.9985 kW/m2
+  Module temp:     min=49.84, med=56.59, max=57.74 C
+  DC (scaled):     min=0.00, med=0.00, max=377.01 (expected_dc med=1222.13)
+  AC power:        min=0.00, med=0.00, max=367.59 | PR min=0.000, med=0.000, max=0.285
+  Detector votes:  physics=5/5, group=5/5 (NA=0), iforest=5/5, autoencoder=5/5
+  Vote sequence:   [4, 4, 4, 4, 4] | Concurrent anomalous inverters in window: 6/22
+
+[9/14] EVT_0052 | Inverter: sjndEbLyjtCKgGv
+  Window:          2020-06-07 12:45:00 -> 2020-06-07 13:45:00 | Duration: 75 min (anom_pts=5, window_rows=5, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-95.32%, min=-100.00%, max=-85.27% | pos=0, neg=5 -> predominantly negative
+  Energy loss*:    1341.46 (power_unit*h)
+  Irradiation:     min=0.5918, med=0.9434, max=0.9985 kW/m2
+  Module temp:     min=49.84, med=56.59, max=57.74 C
+  DC (scaled):     min=0.00, med=0.00, max=189.76 (expected_dc med=1222.13)
+  AC power:        min=0.00, med=0.00, max=185.01 | PR min=0.000, med=0.000, max=0.144
+  Detector votes:  physics=5/5, group=5/5 (NA=0), iforest=5/5, autoencoder=5/5
+  Vote sequence:   [4, 4, 4, 4, 4] | Concurrent anomalous inverters in window: 6/22
+
+[10/14] EVT_0053 | Inverter: z9Y9gH1T5YWrNuG
+  Window:          2020-06-09 10:00:00 -> 2020-06-09 10:15:00 | Duration: 30 min (anom_pts=2, window_rows=2, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-55.95%, min=-100.00%, max=-11.90% | pos=0, neg=2 -> predominantly negative
+  Energy loss*:    172.65 (power_unit*h)
+  Irradiation:     min=0.4063, med=0.5868, max=0.7674 kW/m2
+  Module temp:     min=40.66, med=42.48, max=44.30 C
+  DC (scaled):     min=0.00, med=463.19, max=926.39 (expected_dc med=808.49)
+  AC power:        min=0.00, med=452.19, max=904.39 | PR min=0.000, med=0.430, max=0.860
+  Detector votes:  physics=1/2, group=1/2 (NA=0), iforest=2/2, autoencoder=2/2
+  Vote sequence:   [4, 2] | Concurrent anomalous inverters in window: 3/22
+
+[11/14] EVT_0054 | Inverter: 1BY6WEcLGh8j5v7
+  Window:          2020-06-14 11:00:00 -> 2020-06-14 14:15:00 | Duration: 210 min (anom_pts=14, window_rows=14, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-96.23%, min=-100.00%, max=-72.03% | pos=0, neg=14 -> predominantly negative
+  Energy loss*:    3060.54 (power_unit*h)
+  Irradiation:     min=0.4262, med=0.6454, max=1.2217 kW/m2
+  Module temp:     min=34.78, med=43.16, max=59.39 C
+  DC (scaled):     min=0.00, med=0.00, max=327.29 (expected_dc med=879.41)
+  AC power:        min=0.00, med=0.00, max=320.23 | PR min=0.000, med=0.000, max=0.274
+  Detector votes:  physics=14/14, group=12/14 (NA=2), iforest=14/14, autoencoder=14/14
+  Vote sequence:   [4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 3, 4] | Concurrent anomalous inverters in window: 2/22
+
+[12/14] EVT_0055 | Inverter: bvBOhCH3iADSZry
+  Window:          2020-06-14 11:00:00 -> 2020-06-14 14:15:00 | Duration: 210 min (anom_pts=14, window_rows=14, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-95.83%, min=-100.00%, max=-70.12% | pos=0, neg=14 -> predominantly negative
+  Energy loss*:    3046.96 (power_unit*h)
+  Irradiation:     min=0.4262, med=0.6454, max=1.2217 kW/m2
+  Module temp:     min=34.78, med=43.16, max=59.39 C
+  DC (scaled):     min=0.00, med=0.00, max=349.68 (expected_dc med=879.41)
+  AC power:        min=0.00, med=0.00, max=341.99 | PR min=0.000, med=0.000, max=0.292
+  Detector votes:  physics=14/14, group=12/14 (NA=2), iforest=14/14, autoencoder=14/14
+  Vote sequence:   [4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 3, 4] | Concurrent anomalous inverters in window: 2/22
+
+[13/14] EVT_0056 | Inverter: zBIq5rxdHJRwDNY
+  Window:          2020-06-16 12:30:00 -> 2020-06-16 12:45:00 | Duration: 30 min (anom_pts=2, window_rows=2, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=-100.00%, min=-100.00%, max=-100.00% | pos=0, neg=2 -> predominantly negative
+  Energy loss*:    335.76 (power_unit*h)
+  Irradiation:     min=0.4834, med=0.4931, max=0.5029 kW/m2
+  Module temp:     min=45.41, med=45.73, max=46.04 C
+  DC (scaled):     min=0.00, med=0.00, max=0.00 (expected_dc med=671.51)
+  AC power:        min=0.00, med=0.00, max=0.00 | PR min=0.000, med=0.000, max=0.000
+  Detector votes:  physics=2/2, group=2/2 (NA=0), iforest=2/2, autoencoder=2/2
+  Vote sequence:   [4, 4] | Concurrent anomalous inverters in window: 1/22
+
+[14/14] EVT_0057 | Inverter: WRmjgnKYAwPKWDb
+  Window:          2020-06-17 13:15:00 -> 2020-06-17 13:30:00 | Duration: 30 min (anom_pts=2, window_rows=2, bridged_non_anom=0, max_step=15m)
+  Residual (%):    mean=24.88%, min=19.37%, max=30.39% | pos=2, neg=0 -> predominantly positive
+  Energy loss*:    0.00 (power_unit*h)
+  Irradiation:     min=0.6022, med=0.6308, max=0.6594 kW/m2
+  Module temp:     min=42.58, med=43.63, max=44.69 C
+  DC (scaled):     min=1076.75, med=1080.33, max=1083.90 (expected_dc med=866.63)
+  AC power:        min=1051.50, med=1055.10, max=1058.70 | PR min=1.166, med=1.220, max=1.274
+  Detector votes:  physics=1/2, group=2/2 (NA=0), iforest=0/2, autoencoder=1/2
+  Vote sequence:   [2, 2] | Concurrent anomalous inverters in window: 2/22
+
+========================================================================================
+2. AUTOENCODER RECONSTRUCTION ERROR & FLAG SHIFT ANALYSIS (426 TEST VS 206 TRAIN)
+========================================================================================
+Autoencoder MSE quantiles (valid physics rows):
+  Train (n=20556): mean=0.009533, std=0.015315
+    p 50.0: train=0.004323 | test=0.005884
+    p 75.0: train=0.011886 | test=0.015213
+    p 90.0: train=0.024324 | test=0.032127
+    p 95.0: train=0.034970 | test=0.047797
+    p 98.0: train=0.051641 | test=0.082388
+    p 99.0: train=0.065621 | test=0.109310
+    p 99.5: train=0.083242 | test=0.178581
+    p100.0: train=0.487842 | test=1.528969
+  Test  (n=14872): mean=0.015255, std=0.052771
+
+Train AE flags: 206 (1.00% of train valid physics)
+Test  AE flags: 426 (2.86% of test valid physics)
+  - In test consensus anomalies (votes >= 2): 87 / 426
+  - AE-only single-vote flags (votes == 1):    339 / 426
+  - Test AE flags with missing group_flag (unseen bin): 107 / 426
+
+Mean/Median comparison on Test AE-only vs Test AE-consensus vs Train AE vs Train Normal:
+  Train normal (AE=False)      n=20350 | irr_med=0.452, Tmod_med=42.9, PR_med=0.978, |ramp|_med=296.0, |res%|_med=4.9%
+  Train AE=True                n=  206 | irr_med=0.667, Tmod_med=45.6, PR_med=1.008, |ramp|_med=562.6, |res%|_med=6.7%
+  Test normal (AE=False)       n=14446 | irr_med=0.427, Tmod_med=39.2, PR_med=0.984, |ramp|_med=321.3, |res%|_med=5.0%
+  Test AE-only (votes=1)       n=  339 | irr_med=0.600, Tmod_med=38.9, PR_med=1.028, |ramp|_med=678.0, |res%|_med=6.2%
+  Test AE-consensus (votes>=2) n=   87 | irr_med=0.720, Tmod_med=48.0, PR_med=0.000, |ramp|_med=0.0, |res%|_med=100.0%
+
+Train envelopes: max_irr=1.1511, max_Tmod=65.55, p99(|ramp|)=2219.8
+Test AE=True rows exceeding train max_irr:  2
+Test AE=True rows exceeding train max_Tmod: 0
+Test AE=True rows with |ramp| > train p99:  21
+Test AE=True rows with |res%| > 28.79%:     75
+Top dates for Test AE-only flags:
+{datetime.date(2020, 6, 14): 119, datetime.date(2020, 6, 13): 68, datetime.date(2020, 6, 6): 46, datetime.date(2020, 6, 5): 26, datetime.date(2020, 6, 12): 20, datetime.date(2020, 6, 10): 19, datetime.date(2020, 6, 15): 17}
+
+========================================================================================
+3. ENERGY-LOSS UNITS TRACEABILITY
+========================================================================================
+Median (daily_yield_step / (ac_power * 0.25h)):        0.9924
+Median (daily_yield_step / (dc_power_scaled * 0.25h)): 0.9708
+Per-inverter max dc_power_scaled: 1447.11
+Per-inverter max ac_power:        1410.95
+Per-inverter max daily_yield:     9163.00
+Note: Raw CSV headers contain no explicit unit metadata (W vs kW, Wh vs kWh).
+Therefore, while power_loss * 0.25 matches daily_yield units (~0.98x AC energy),
+whether the unit is kWh or Wh cannot be established solely from the files.
+
+========================================================================================
+4. EVENT GROUPING & TIME-BOUNDARY CONSISTENCY AUDIT (ALL 57 EVENTS)
+========================================================================================
+Total events checked:                    57
+Max gap between consecutive anom pts:    30.0 min (limit: 30.0 min)
+Events bridging > 30.0 min gap:          0
+Events bridging one 15m slot (30m gap):  24
+Events with any point dt_minutes != 15m: 0 (total points=0)
+Min event duration_minutes:              30.0 min
+Events where duration_minutes != n_anomalous_points * 15 (or dt!=15): 24
+  EVT_0004 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0005 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0008 (train): duration=60m, n_anom=3 (45m), dt!=15_pts=0, max_gap=30m
+  EVT_0009 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0010 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0011 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0012 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0015 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0016 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0017 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0018 (train): duration=45m, n_anom=2 (30m), dt!=15_pts=0, max_gap=30m
+  EVT_0025 (train): duration=120m, n_anom=6 (90m), dt!=15_pts=0, max_gap=30m
+  EVT_0029 (train): duration=60m, n_anom=3 (45m), dt!=15_pts=0, max_gap=30m
+  EVT_0031 (train): duration=60m, n_anom=3 (45m), dt!=15_pts=0, max_gap=30m
+  EVT_0032 (train): duration=60m, n_anom=3 (45m), dt!=15_pts=0, max_gap=30m
+
+================================================================================
+5. FINDINGS, WARNINGS, AND RECOMMENDATIONS
+================================================================================
+KEY FINDINGS:
+1. Test Events Breakdown (14 events total):
+   - 10 events are predominantly negative-residual underperformance/outage events:
+     * 2020-06-07 (EVT_0047..EVT_0052, 6 inverters): severe afternoon outages
+       with mean residual -90.55% to -95.32%, DC/AC dropping to 0.00, 3-4 votes.
+     * 2020-06-09 (EVT_0053, 1 inverter): brief 30m partial/zero drop (-55.95%).
+     * 2020-06-14 (EVT_0054, EVT_0055, 2 inverters): 210-min severe outages
+       (-96.23% and -95.83%), PR=0.000 median, ~3060.5 and ~3047.0 energy loss.
+     * 2020-06-16 (EVT_0056, 1 inverter): 30m complete drop (-100.00%, 4/4 votes).
+   - 4 events are predominantly positive-residual events (0.00 energy loss):
+     * 2020-06-06 (EVT_0044..EVT_0046, 3 inverters): 45m (2 anom pts + 1 bridged
+       15m slot), mean residual +28.94% to +30.65%, PR > 1.16, 2/4 votes.
+     * 2020-06-17 (EVT_0057, 1 inverter): 30m, mean residual +24.88%, PR 1.220.
+     These positive-residual events reflect actual power exceeding steady-state
+     expected DC power (characteristic of cloud-edge / environmental transients
+     or pyranometer spatial lag), not inverter failures.
+
+2. Autoencoder Flag Shift (426 test vs 206 train):
+   - Overall test MSE shifted upward across all quantiles (median 0.005884 vs
+     0.004323; p95 0.047797 vs 0.034970; max 1.528969 vs 0.487842).
+   - 87 / 426 (20.4%) of test AE flags are genuine multi-detector abnormalities
+     (median PR=0.000, median |residual_pct|=100.0%).
+   - 339 / 426 (79.6%) are single-vote AE-only flags (votes=1) with normal PR
+     (median 1.028) and small residuals (median |res%|=6.2%), but high DC ramp
+     rates (median |ramp|=678.0 vs normal 321.3) and 107 unseen (irr, Tmod)
+     bin combinations concentrated on 2020-06-13 and 2020-06-14.
+   - Conclusion: The increase is driven primarily by weather/ramp distribution
+     shift (suppressed cleanly by 2-of-4 consensus), plus a real tail of severe
+     test-period inverter outages.
+
+3. Energy-Loss Units:
+   - daily_yield increments match ac_power * 0.25h (median ratio 0.9924) and
+     dc_power_scaled * 0.25h (median ratio 0.9708), confirming power*0.25h aligns
+     with daily_yield units.
+   - WARNING: Raw CSV headers do not state explicit units (kW/kWh vs W/Wh).
+     Therefore, total_energy_loss_kwh is in (dc_power_scaled * hour) units and
+     is NOT YET VERIFIED to be kWh.
+
+4. Event Grouping & Boundary Consistency:
+   - Verified 0 of 57 events bridge a gap > 30 minutes (max internal gap = 30.0m).
+   - Verified 0 anomalous points in any event have dt_minutes != 15.0, confirming
+     energy loss is never summed across missing telemetry gaps.
+   - Boundary nuance: For the 24 events that bridge one non-anomalous 15-minute
+     slot (including EVT_0044..EVT_0046 in test), duration_minutes reflects the
+     full inclusive span (45m) while total_energy_loss_kwh sums only over the
+     anomalous points (30m) because the bridged non-anomalous point is excluded.
+
+RECOMMENDATIONS BEFORE / FOR PHASE 2:
+1. Label energy-loss columns as unverified power-hour units (or verify plant
+   metadata/capacity to confirm W vs kW) before reporting dollar/kWh impact.
+2. In Phase 2 root-cause attribution, leverage residual sign (positive vs
+   negative), multi-inverter concurrency, ramp rate, and PR/DC-AC stability to
+   separate environmental transients (EVT_0044..0046, EVT_0057) from true faults.
+3. Keep the 2-of-4 consensus rule (or require physics/group agreement) so
+   autoencoder ramp/distribution-shift single votes do not create false alarms.
+================================================================================

@@ -1,0 +1,30 @@
+==============================================================================================
+PV-RCA PHASE 3 STEP 1 - EVALUATION VALIDATION REPORT
+==============================================================================================
+Detection metrics CSV:      C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\detection_metrics.csv
+Attribution metrics CSV:    C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\attribution_metrics.csv
+Counterfactual metrics CSV: C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\counterfactual_metrics.csv
+
+MANDATORY VALIDATION CHECKS
+  [PASS] 1. No ground-truth labels read by detection or diagnosis scripts
+         Expected: 0 label reads in detection/fingerprinting/rootcause/confidence
+         Actual:   leaks=[]
+  [PASS] 2. No Phase 1 or Phase 2 outputs modified
+         Expected: All 12 SHA-256 hashes identical
+         Actual:   verified=12, matched=True
+  [PASS] 3. One-to-one event matching (>= 50% overlap) enforced
+         Expected: Unique injection_id & event_id per match across 5 detectors
+         Actual:   violations=[]
+  [PASS] 4. All evaluation denominators correct
+         Expected: obs=14872, inj=70, attr_matched=cons_matched=11, cf_total=32
+         Actual:   exact=True
+  [PASS] 5. All seven fault categories represented in evaluation labels
+         Expected: 7 categories x 10 injections = 70
+         Actual:   categories=['environmental_transient', 'grid_curtailment', 'inverter_fault', 'partial_shading', 'sensor_fault', 'soiling', 'string_degradation'], total=70
+  [PASS] 6. Missing or ambiguous matches handled transparently
+         Expected: Hybrid event flagged & zero-coverage categories preserved as NA
+         Actual:   hybrid_flagged=True, zero_cov_na=True
+  [PASS] 7. Evaluation output SHA-256 digests recorded for determinism
+         Expected: Valid SHA-256 digests across all outputs
+         Actual:   digests={'detection_metrics.csv': '8255e237d7bf889649caf237bd83dbbb8e1ba107e44180ce46592e26df0ba476', 'attribution_metrics.csv': '139bd9df899ba07d0763dab29ae213a5f9be752527a88cb17810b9deb762512c', 'counterfactual_metrics.csv': 'df691b81a0b507d4ee942b41b81d5a14a040c3d258a21e4e5982c0c82fdcd9ec', 'evaluation_summary.txt': '838193f9b5ed657741bd563076b0c95afc8ab928fe06e9a4a6932aae0dacd0c7'}
+==============================================================================================
