@@ -1,0 +1,170 @@
+============================================================================================
+PV-RCA PHASE 2 STEP 3 - FINGERPRINT VALIDATION REPORT
+============================================================================================
+Fingerprints CSV: C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\fingerprints.csv
+
+1. MANDATORY VALIDATION CHECKS
+  [PASS] 1. Exactly 32 detected events processed
+         Expected:    32 rows
+         Actual:      32 rows
+         Limitations: None
+  [PASS] 2. Exactly 32 unique event IDs exist
+         Expected:    32 unique event_id
+         Actual:      32 unique event_id
+         Limitations: None
+  [PASS] 3. No duplicate fingerprints
+         Expected:    0 duplicates
+         Actual:      dup_id=0, dup_span=0
+         Limitations: None
+  [PASS] 4. Event timestamps match injected_events.csv
+         Expected:    Exact match on 32 events
+         Actual:      matched=32, exact=True
+         Limitations: None
+  [PASS] 5. Event durations match original event records
+         Expected:    Exact match on 32 events
+         Actual:      exact=True
+         Limitations: None
+  [PASS] 6. Every calculated baseline comes from clean training data
+         Expected:    split=='train' & is_valid_physics (n=20556)
+         Actual:      verified train_rows=20556, within_tod_bounds=True
+         Limitations: None
+  [PASS] 7. No injection labels were accessed
+         Expected:    0 label reads, 0 label cols in inputs/outputs
+         Actual:      no_label_cols_out=True, no_label_cols_in=True, reads_labels_csv=False
+         Limitations: test_set_labels.csv hashed only for immutability check
+  [PASS] 8. Deviation directions match independent calculations
+         Expected:    0 direction mismatches across 32x7 cells
+         Actual:      mismatches=0
+         Limitations: Deadband |z| <= 0.5 SD or <1% scaled change
+  [PASS] 9. Onset ordering is chronological
+         Expected:    t1 < t2 < t3 within [start_time, end_time]
+         Actual:      chronological=True
+         Limitations: Simultaneous crossings grouped at equal timestamp
+  [PASS] 10. Event shape classifications consistent with residual behaviour
+         Expected:    All shapes in {GRADUAL,STEP,TRANSIENT,UNCLEAR} & consistent
+         Actual:      consistent=True, counts={'STEP': 12, 'TRANSIENT': 9, 'UNCLEAR': 7, 'GRADUAL': 4}
+         Limitations: DC-residual-only events with normal DC residual classify as UNCLEAR
+  [PASS] 11. All numerical values finite or explicitly documented NA
+         Expected:    0 infinities, 0 undocumented numeric NAs
+         Actual:      inf_count=0, undoc_na_cols=[]
+         Limitations: ac_dc_ratio NA on EVT_0030 (DC==0); onset diffs NA when <2 or <3 stages
+  [PASS] 12. Original CSV files remain unchanged
+         Expected:    All 7 SHA-256 hashes identical
+         Actual:      verified=7, matched=True
+         Limitations: None
+  [PASS] 13. Independent manual verification (6 diverse events)
+         Expected:    Exact numerical & directional parity across all 6 events
+         Actual:      all_matched=True
+         Limitations: Selected purely by physical/structural properties (no fault labels)
+
+2. MANUAL VERIFICATION (6 PHYSICALLY DIVERSE EVENTS)
+
+--- Manual Check: EVT_0027 | inv=1BY6WEcLGh8j5v7 | 2020-06-14 11:00:00 -> 2020-06-14 14:15:00 (210m, shape=STEP, tod=MIDDAY) ---
+  Original observations (timestamp, dc, ac, irr, temp, pr, res_pct, ac_dc):
+    2020-06-14 11:00:00 | dc= 215.54 | ac= 210.90 | irr=0.6407 | temp=47.28 | pr=0.2434 | res= -75.13% | ac/dc=0.9785
+    2020-06-14 11:15:00 | dc=   0.00 | ac=   0.00 | irr=0.6502 | temp=43.95 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 11:30:00 | dc=   0.00 | ac=   0.00 | irr=0.6622 | temp=46.03 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 11:45:00 | dc=   0.00 | ac=   0.00 | irr=0.4262 | temp=38.49 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 12:00:00 | dc=   0.00 | ac=   0.00 | irr=0.4920 | temp=37.82 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 12:15:00 | dc=   0.00 | ac=   0.00 | irr=0.4728 | temp=36.61 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 12:30:00 | dc=   0.00 | ac=   0.00 | irr=0.4549 | temp=35.61 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 12:45:00 | dc=   0.00 | ac=   0.00 | irr=0.5193 | temp=37.16 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 13:00:00 | dc=   0.00 | ac=   0.00 | irr=0.5762 | temp=34.78 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 13:15:00 | dc=   0.00 | ac=   0.00 | irr=0.7344 | temp=42.36 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 13:30:00 | dc=   0.00 | ac=   0.00 | irr=0.7278 | temp=45.97 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 13:45:00 | dc=   0.00 | ac=   0.00 | irr=0.9066 | temp=47.96 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 14:00:00 | dc=   0.00 | ac=   0.00 | irr=1.2217 | temp=59.39 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-14 14:15:00 | dc= 327.29 | ac= 320.23 | irr=0.9105 | temp=58.60 | pr=0.2736 | res= -72.03% | ac/dc=0.9784
+  Independent baseline & deviation comparison vs fingerprints.csv:
+    dc_power               base= 975.7827 ev=  38.7732 abs=-937.0095 pct=  -96.03% dir=negative  | fp_match=True
+    ac_power               base= 953.0618 ev=  37.9375 abs=-915.1243 pct=  -96.02% dir=negative  | fp_match=True
+    performance_ratio      base=   0.9936 ev=   0.0369 abs=  -0.9566 pct=  -96.28% dir=negative  | fp_match=True
+    irradiance             base=   0.7363 ev=   0.6711 abs=  -0.0652 pct=   -8.85% dir=unchanged | fp_match=True
+    module_temp            base=  52.8483 ev=  43.7136 abs=  -9.1347 pct=  -17.28% dir=negative  | fp_match=True
+    ac_dc_ratio            base=   0.9778 ev=   0.9785 abs=  +0.0006 pct=   +0.06% dir=unchanged | fp_match=True
+    irr_power_consistency  base=   1.6820 ev= -96.2256 abs= -97.9077 pct=-5820.84% dir=negative  | fp_match=True
+
+--- Manual Check: EVT_0016 | inv=wCURE6d3bPkepu2 | 2020-06-07 12:15:00 -> 2020-06-07 13:45:00 (105m, shape=GRADUAL, tod=MIDDAY) ---
+  Original observations (timestamp, dc, ac, irr, temp, pr, res_pct, ac_dc):
+    2020-06-07 12:15:00 | dc= 768.80 | ac= 749.59 | irr=1.0242 | temp=59.99 | pr=0.5731 | res= -41.22% | ac/dc=0.9750
+    2020-06-07 12:30:00 | dc=   0.00 | ac=   0.00 | irr=1.0065 | temp=59.15 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-07 12:45:00 | dc=   0.00 | ac=   0.00 | irr=0.9985 | temp=57.74 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-07 13:00:00 | dc=   0.00 | ac=   0.00 | irr=0.9434 | temp=56.90 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-07 13:15:00 | dc=   0.00 | ac=   0.00 | irr=0.9547 | temp=56.59 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-07 13:30:00 | dc=   0.00 | ac=   0.00 | irr=0.8325 | temp=55.83 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-07 13:45:00 | dc=  57.24 | ac=  56.16 | irr=0.5918 | temp=49.84 | pr=0.0710 | res= -92.77% | ac/dc=0.9812
+  Independent baseline & deviation comparison vs fingerprints.csv:
+    dc_power               base= 995.7949 ev= 118.0054 abs=-877.7896 pct=  -88.15% dir=negative  | fp_match=True
+    ac_power               base= 972.5628 ev= 115.1069 abs=-857.4559 pct=  -88.16% dir=negative  | fp_match=True
+    performance_ratio      base=   0.9888 ev=   0.0920 abs=  -0.8968 pct=  -90.69% dir=negative  | fp_match=True
+    irradiance             base=   0.7539 ev=   0.9074 abs=  +0.1535 pct=  +20.36% dir=positive  | fp_match=True
+    module_temp            base=  53.6364 ev=  56.5763 abs=  +2.9400 pct=   +5.48% dir=unchanged | fp_match=True
+    ac_dc_ratio            base=   0.9770 ev=   0.9781 abs=  +0.0011 pct=   +0.12% dir=unchanged | fp_match=True
+    irr_power_consistency  base=   1.2046 ev= -90.5700 abs= -91.7746 pct=-7618.69% dir=negative  | fp_match=True
+
+--- Manual Check: EVT_0013 | inv=YxYtjZvoooNbGkE | 2020-06-07 11:00:00 -> 2020-06-07 13:15:00 (150m, shape=UNCLEAR, tod=MIDDAY) ---
+  Original observations (timestamp, dc, ac, irr, temp, pr, res_pct, ac_dc):
+    2020-06-07 11:00:00 | dc=1172.19 | ac= 748.34 | irr=0.8486 | temp=53.65 | pr=0.6708 | res=  +5.07% | ac/dc=0.6384
+    2020-06-07 11:15:00 | dc=1384.71 | ac= 748.34 | irr=1.0933 | temp=58.27 | pr=0.5317 | res=  -1.61% | ac/dc=0.5404
+    2020-06-07 11:30:00 | dc=1157.06 | ac= 748.34 | irr=0.8559 | temp=57.17 | pr=0.6758 | res=  +4.49% | ac/dc=0.6468
+    2020-06-07 11:45:00 | dc=1094.33 | ac= 748.34 | irr=0.8264 | temp=53.52 | pr=0.6884 | res=  +0.67% | ac/dc=0.6838
+    2020-06-07 12:00:00 | dc=1336.14 | ac= 748.34 | irr=1.0175 | temp=56.31 | pr=0.5662 | res=  +1.10% | ac/dc=0.5601
+    2020-06-07 12:15:00 | dc=1319.64 | ac= 748.34 | irr=1.0242 | temp=59.99 | pr=0.5721 | res=  +0.89% | ac/dc=0.5671
+    2020-06-07 12:30:00 | dc=1312.08 | ac= 748.34 | irr=1.0065 | temp=59.15 | pr=0.5799 | res=  +1.68% | ac/dc=0.5703
+    2020-06-07 12:45:00 | dc=1304.79 | ac= 748.34 | irr=0.9985 | temp=57.74 | pr=0.5808 | res=  +1.26% | ac/dc=0.5735
+    2020-06-07 13:00:00 | dc=1266.00 | ac= 748.34 | irr=0.9434 | temp=56.90 | pr=0.6123 | res=  +3.59% | ac/dc=0.5911
+    2020-06-07 13:15:00 | dc=1274.39 | ac= 748.34 | irr=0.9547 | temp=56.59 | pr=0.6042 | res=  +2.90% | ac/dc=0.5872
+  Independent baseline & deviation comparison vs fingerprints.csv:
+    dc_power               base=1011.5440 ev=1262.1318 abs=+250.5878 pct=  +24.77% dir=positive  | fp_match=True
+    ac_power               base= 987.8163 ev= 748.3400 abs=-239.4763 pct=  -24.24% dir=negative  | fp_match=True
+    performance_ratio      base=   0.9935 ev=   0.6082 abs=  -0.3853 pct=  -38.78% dir=negative  | fp_match=True
+    irradiance             base=   0.7657 ev=   0.9569 abs=  +0.1912 pct=  +24.97% dir=positive  | fp_match=True
+    module_temp            base=  53.4565 ev=  56.9284 abs=  +3.4719 pct=   +6.49% dir=positive  | fp_match=True
+    ac_dc_ratio            base=   0.9769 ev=   0.5959 abs=  -0.3810 pct=  -39.00% dir=negative  | fp_match=True
+    irr_power_consistency  base=   1.6992 ev=   2.0038 abs=  +0.3046 pct=  +17.93% dir=unchanged | fp_match=True
+
+--- Manual Check: EVT_0022 | inv=z9Y9gH1T5YWrNuG | 2020-06-09 10:00:00 -> 2020-06-09 11:45:00 (120m, shape=TRANSIENT, tod=MORNING) ---
+  Original observations (timestamp, dc, ac, irr, temp, pr, res_pct, ac_dc):
+    2020-06-09 10:00:00 | dc=   0.00 | ac=   0.00 | irr=0.4063 | temp=40.66 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-09 10:15:00 | dc= 926.39 | ac= 904.39 | irr=0.7674 | temp=44.30 | pr=0.8601 | res= -11.90% | ac/dc=0.9763
+    2020-06-09 10:30:00 | dc=1244.91 | ac=1214.13 | irr=0.9073 | temp=52.05 | pr=1.0106 | res=  +3.62% | ac/dc=0.9753
+    2020-06-09 10:45:00 | dc=1165.61 | ac= 683.03 | irr=0.9500 | temp=55.15 | pr=0.5506 | res=  -6.04% | ac/dc=0.5860
+    2020-06-09 11:00:00 | dc= 955.37 | ac= 683.03 | irr=0.9401 | temp=55.18 | pr=0.5565 | res= -22.16% | ac/dc=0.7149
+    2020-06-09 11:15:00 | dc=1224.65 | ac= 683.03 | irr=0.9228 | temp=57.83 | pr=0.5739 | res=  +2.89% | ac/dc=0.5577
+    2020-06-09 11:30:00 | dc= 869.57 | ac= 683.03 | irr=0.6223 | temp=48.27 | pr=0.8150 | res=  +3.76% | ac/dc=0.7855
+    2020-06-09 11:45:00 | dc=1154.39 | ac= 683.03 | irr=0.9170 | temp=56.50 | pr=0.5740 | res=  -3.00% | ac/dc=0.5917
+  Independent baseline & deviation comparison vs fingerprints.csv:
+    dc_power               base= 930.4672 ev= 942.6118 abs= +12.1446 pct=   +1.31% dir=unchanged | fp_match=True
+    ac_power               base= 909.0298 ev= 691.7083 abs=-217.3216 pct=  -23.91% dir=negative  | fp_match=True
+    performance_ratio      base=   0.9904 ev=   0.6176 abs=  -0.3728 pct=  -37.64% dir=negative  | fp_match=True
+    irradiance             base=   0.6981 ev=   0.8041 abs=  +0.1060 pct=  +15.19% dir=positive  | fp_match=True
+    module_temp            base=  49.6350 ev=  51.2429 abs=  +1.6079 pct=   +3.24% dir=unchanged | fp_match=True
+    ac_dc_ratio            base=   0.9773 ev=   0.7410 abs=  -0.2362 pct=  -24.17% dir=negative  | fp_match=True
+    irr_power_consistency  base=   1.3303 ev= -16.6020 abs= -17.9324 pct=-1347.94% dir=negative  | fp_match=True
+
+--- Manual Check: EVT_0030 | inv=zBIq5rxdHJRwDNY | 2020-06-16 12:30:00 -> 2020-06-16 12:45:00 (30m, shape=TRANSIENT, tod=MIDDAY) ---
+  Original observations (timestamp, dc, ac, irr, temp, pr, res_pct, ac_dc):
+    2020-06-16 12:30:00 | dc=   0.00 | ac=   0.00 | irr=0.4834 | temp=45.41 | pr=0.0000 | res=-100.00% | ac/dc=NA
+    2020-06-16 12:45:00 | dc=   0.00 | ac=   0.00 | irr=0.5029 | temp=46.04 | pr=0.0000 | res=-100.00% | ac/dc=NA
+  Independent baseline & deviation comparison vs fingerprints.csv:
+    dc_power               base=1026.9966 ev=   0.0000 abs=-1026.9966 pct= -100.00% dir=negative  | fp_match=True
+    ac_power               base=1002.8414 ev=   0.0000 abs=-1002.8414 pct= -100.00% dir=negative  | fp_match=True
+    performance_ratio      base=   0.9833 ev=   0.0000 abs=  -0.9833 pct= -100.00% dir=negative  | fp_match=True
+    irradiance             base=   0.7841 ev=   0.4931 abs=  -0.2910 pct=  -37.11% dir=negative  | fp_match=True
+    module_temp            base=  54.4606 ev=  45.7263 abs=  -8.7343 pct=  -16.04% dir=negative  | fp_match=True
+    ac_dc_ratio            manual_base=   0.9768, manual_mean=NA, fp_mean=NA -> match=True
+    irr_power_consistency  base=   0.6729 ev=-100.0000 abs=-100.6729 pct=-14961.13% dir=negative  | fp_match=True
+
+--- Manual Check: EVT_0032 | inv=WRmjgnKYAwPKWDb | 2020-06-17 13:15:00 -> 2020-06-17 13:30:00 (30m, shape=TRANSIENT, tod=MIDDAY) ---
+  Original observations (timestamp, dc, ac, irr, temp, pr, res_pct, ac_dc):
+    2020-06-17 13:15:00 | dc=1083.90 | ac=1058.70 | irr=0.6022 | temp=42.58 | pr=1.2736 | res= +30.39% | ac/dc=0.9768
+    2020-06-17 13:30:00 | dc=1076.75 | ac=1051.50 | irr=0.6594 | temp=44.69 | pr=1.1658 | res= +19.37% | ac/dc=0.9765
+  Independent baseline & deviation comparison vs fingerprints.csv:
+    dc_power               base= 967.2517 ev=1080.3250 abs=+113.0733 pct=  +11.69% dir=positive  | fp_match=True
+    ac_power               base= 944.7800 ev=1055.1000 abs=+110.3200 pct=  +11.68% dir=positive  | fp_match=True
+    performance_ratio      base=   0.9988 ev=   1.2197 abs=  +0.2209 pct=  +22.11% dir=positive  | fp_match=True
+    irradiance             base=   0.7212 ev=   0.6308 abs=  -0.0904 pct=  -12.54% dir=negative  | fp_match=True
+    module_temp            base=  52.5871 ev=  43.6346 abs=  -8.9524 pct=  -17.02% dir=negative  | fp_match=True
+    ac_dc_ratio            base=   0.9771 ev=   0.9767 abs=  -0.0005 pct=   -0.05% dir=unchanged | fp_match=True
+    irr_power_consistency  base=   2.2243 ev=  24.8836 abs= +22.6593 pct=+1018.73% dir=positive  | fp_match=True
+============================================================================================

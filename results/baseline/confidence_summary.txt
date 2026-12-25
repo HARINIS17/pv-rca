@@ -1,0 +1,48 @@
+==============================================================================================
+PV-RCA PHASE 2 STEP 5 - COUNTERFACTUAL, STABILITY & CONFIDENCE SUMMARY
+==============================================================================================
+Clean training rows used:     20556 (split=='train' & is_valid_physics)
+Clean P_STC (median ratio):   1484.8474 (unverified W vs kW scale)
+Clean median PR / AC-DC:      0.977946 / 0.978496
+Conformal Q90 |residual_pct|: 14.4063% (method='linear')
+Stability seed & runs:        seed=42, runs_per_event=20 (+/-10% thresh, +/-15m shift)
+Confidence weighting design:  0.4*Stability + 0.3*Explained + 0.3*NormMargin
+
+1. FINAL DECISION STATUS DISTRIBUTION (32 EVENTS)
+  Status counts:                {'UNKNOWN / NEEDS INVESTIGATION': 16, 'HIGH': 14, 'MEDIUM': 2}
+  Top-1 cause distribution:     {'Inverter_Fault': 11, 'Grid_Curtailment': 8, 'Partial_Shading': 7, 'Sensor_Fault': 5, 'String_Module_Degradation': 1}
+  Clearly abnormal (|res|>Q90): {True: 23, False: 9}
+
+2. COMPONENT DISTRIBUTIONS
+  Counterfactual available:     27/32 (unavailable=5/32)
+  Explained fraction (valid):   min=0.0000, median=1.0000, max=1.0000
+  Ranking stability (20 runs):  min=0.0000, median=1.0000, max=1.0000
+  Confidence score (valid):     n=27/32, min=0.2063, median=0.6800, max=0.8470
+
+3. UNKNOWN / NEEDS INVESTIGATION EVENTS
+  EVT_0004 (top1=Sensor_Fault): conf=0.3405405405405405, ef=1.0, stab=0.00, cf_status=VALID_CIRCULAR_SENSOR
+  EVT_0008 (top1=Inverter_Fault): conf=0.3649473328062393, ef=0.9860384344570119, stab=0.00, cf_status=VALID_NON_CIRCULAR
+  EVT_0009 (top1=Sensor_Fault): conf=None, ef=None, stab=0.00, cf_status=UNAVAILABLE_NONPOSITIVE_LOSS_DENOMINATOR
+  EVT_0010 (top1=Sensor_Fault): conf=None, ef=None, stab=0.00, cf_status=UNAVAILABLE_NONPOSITIVE_LOSS_DENOMINATOR
+  EVT_0011 (top1=Sensor_Fault): conf=None, ef=None, stab=0.00, cf_status=UNAVAILABLE_NONPOSITIVE_LOSS_DENOMINATOR
+  EVT_0014 (top1=Inverter_Fault): conf=0.20626899383177358, ef=0.0, stab=0.50, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0015 (top1=Inverter_Fault): conf=0.4743610693254018, ef=0.0, stab=1.00, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0016 (top1=Inverter_Fault): conf=0.4836346595185159, ef=0.0003489153400098138, stab=1.00, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0017 (top1=Inverter_Fault): conf=0.2607997378928339, ef=0.0003708912402733827, stab=0.50, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0018 (top1=Inverter_Fault): conf=0.5067376492194242, ef=0.0002366085091916947, stab=1.00, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0019 (top1=Inverter_Fault): conf=0.506698129417646, ef=0.00010487583659761275, stab=1.00, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0024 (top1=String_Module_Degradation): conf=0.30057848543013244, ef=1.0, stab=0.00, cf_status=VALID_CIRCULAR
+  EVT_0027 (top1=Inverter_Fault): conf=0.5066673441564995, ef=2.2582994425692675e-06, stab=1.00, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0028 (top1=Inverter_Fault): conf=0.5066832528917758, ef=5.52874170304843e-05, stab=1.00, cf_status=VALID_NON_CIRCULAR_UNEXPLAINED_DC_TRIP
+  EVT_0030 (top1=Inverter_Fault): conf=None, ef=None, stab=1.00, cf_status=UNAVAILABLE_ZERO_DC
+  EVT_0032 (top1=Sensor_Fault): conf=None, ef=None, stab=0.50, cf_status=UNAVAILABLE_NONPOSITIVE_LOSS_DENOMINATOR
+
+4. SCIENTIFIC LIMITATIONS & UNIT NOTES
+  - Energy loss and priority use raw dc_power_scaled*hour (or ac_power*hour) units and are
+    explicitly flagged as UNVERIFIED (not confirmed kWh) per Phase 1 header inspection.
+  - Partial_Shading, String_Module_Degradation, Soiling, and Sensor_Fault counterfactuals are
+    mathematically circular or near-circular and act as physical consistency checks only.
+  - Grid_Curtailment and Inverter_Fault AC/DC restorations are non-circular; full zero-DC
+    inverter trips yield explained_fraction ~ 0 (or NA when DC==0 throughout), conservatively
+    flagging them as UNKNOWN / NEEDS INVESTIGATION rather than overclaiming confidence.
+==============================================================================================

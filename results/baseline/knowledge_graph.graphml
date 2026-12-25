@@ -1,0 +1,268 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d9" for="edge" attr.name="expected_direction" attr.type="string"/>
+<key id="d8" for="edge" attr.name="mechanism" attr.type="string"/>
+<key id="d7" for="edge" attr.name="relationship" attr.type="string"/>
+<key id="d6" for="edge" attr.name="edge_type" attr.type="string"/>
+<key id="d5" for="node" attr.name="recommended_action" attr.type="string"/>
+<key id="d4" for="node" attr.name="associated_signals" attr.type="string"/>
+<key id="d3" for="node" attr.name="cause_signature" attr.type="string"/>
+<key id="d2" for="node" attr.name="description" attr.type="string"/>
+<key id="d1" for="node" attr.name="node_type" attr.type="string"/>
+<key id="d0" for="graph" attr.name="name" attr.type="string"/>
+<graph edgedefault="directed"><data key="d0">PV_RCA_Knowledge_Graph</data>
+<node id="Irradiance">
+  <data key="d1">signal</data>
+  <data key="d2">Solar irradiance incident on plane of array</data>
+</node>
+<node id="Module_Temperature">
+  <data key="d1">signal</data>
+  <data key="d2">PV module cell/backsheet temperature</data>
+</node>
+<node id="DC_Power">
+  <data key="d1">signal</data>
+  <data key="d2">Scaled DC array output power</data>
+</node>
+<node id="AC_Power">
+  <data key="d1">signal</data>
+  <data key="d2">Inverter AC output power</data>
+</node>
+<node id="Performance_Ratio">
+  <data key="d1">signal</data>
+  <data key="d2">AC power normalized by irradiance-temperature expected DC</data>
+</node>
+<node id="Inverter">
+  <data key="d1">component</data>
+  <data key="d2">DC-to-AC power conversion and MPPT subsystem</data>
+</node>
+<node id="Soiling">
+  <data key="d1">fault_cause</data>
+  <data key="d3">Mild-to-moderate sustained DC+AC reduction, negative PR &amp; residual, normal AC/DC ratio, low volatility, non-zero min DC</data>
+  <data key="d4">DC_Power;AC_Power;Performance_Ratio</data>
+  <data key="d5">Schedule panel surface cleaning/washing and inspect for dust, pollen, or bird-dropping accumulation.</data>
+</node>
+<node id="Partial_Shading">
+  <data key="d1">fault_cause</data>
+  <data key="d3">Moderate-to-deep local DC+AC drop, negative PR &amp; residual, normal AC/DC ratio, step/transient shape, non-curtailed</data>
+  <data key="d4">DC_Power;AC_Power;Performance_Ratio</data>
+  <data key="d5">Inspect array around affected inverter for tree/structure shadows, nearby obstructions, or bypass-diode activation.</data>
+</node>
+<node id="Inverter_Fault">
+  <data key="d1">fault_cause</data>
+  <data key="d3">Either AC/DC conversion collapse without flat clipping OR full inverter trip (DC=0, AC=0) with deep negative residual</data>
+  <data key="d4">Inverter;AC_Power;DC_Power;Performance_Ratio</data>
+  <data key="d5">Inspect inverter fault/trip logs, DC/AC breakers, MPPT stage, and IGBT thermal protection; reset or service inverter.</data>
+</node>
+<node id="String_Module_Degradation">
+  <data key="d1">fault_cause</data>
+  <data key="d3">Sustained step/gradual DC+AC deficit across multiple intervals, negative PR &amp; residual, normal AC/DC ratio, low recovery</data>
+  <data key="d4">DC_Power;AC_Power;Performance_Ratio</data>
+  <data key="d5">Perform string-level IV-curve/Voc/Isc testing, check combiner fuses and MC4 connectors, and inspect modules for PID/hotspots.</data>
+</node>
+<node id="Sensor_Fault">
+  <data key="d1">fault_cause</data>
+  <data key="d3">Irradiance/temperature sensor bias causing apparent PR &amp; residual shift opposite to sensor offset while DC &amp; AC remain near baseline</data>
+  <data key="d4">Irradiance;Module_Temperature;Performance_Ratio</data>
+  <data key="d5">Inspect, clean, and recalibrate irradiance pyranometer and module temperature sensor; cross-check against reference irradiance.</data>
+</node>
+<node id="Grid_Curtailment">
+  <data key="d1">fault_cause</data>
+  <data key="d3">Flat AC power ceiling cap, sharp AC/DC ratio drop, negative PR, normal/high DC power, normal DC physics residual</data>
+  <data key="d4">Inverter;AC_Power;Performance_Ratio</data>
+  <data key="d5">Verify utility/SCADA active power export limit setpoints, grid curtailment logs, and inverter power-export caps.</data>
+</node>
+<node id="Environmental_Transient">
+  <data key="d1">fault_cause</data>
+  <data key="d3">Brief weather-driven swing with irradiance/temp shift, co-moving DC &amp; AC (normal AC/DC), high ramp/variability, rapid recovery</data>
+  <data key="d4">Irradiance;Module_Temperature;DC_Power;AC_Power;Performance_Ratio</data>
+  <data key="d5">No hardware maintenance required; monitor subsequent intervals to confirm return to irradiance-coupled baseline.</data>
+</node>
+<edge source="Irradiance" target="DC_Power">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">drives_generation</data>
+  <data key="d8">Incident irradiance drives photovoltaic current and DC power</data>
+</edge>
+<edge source="Irradiance" target="Module_Temperature">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">solar_heating</data>
+  <data key="d8">Higher irradiance increases module thermal load</data>
+</edge>
+<edge source="Irradiance" target="Performance_Ratio">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">expected_baseline_reference</data>
+  <data key="d8">Irradiance defines expected_dc denominator of PR</data>
+</edge>
+<edge source="Module_Temperature" target="DC_Power">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">thermal_derating</data>
+  <data key="d8">Higher module temperature lowers Voc and DC power (gamma=-0.004/C)</data>
+</edge>
+<edge source="Module_Temperature" target="Performance_Ratio">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">expected_temp_reference</data>
+  <data key="d8">Module temperature adjusts expected_dc denominator of PR</data>
+</edge>
+<edge source="DC_Power" target="Inverter">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">feeds_conversion</data>
+  <data key="d8">DC array feeds inverter MPPT stage</data>
+</edge>
+<edge source="DC_Power" target="AC_Power">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">dc_ac_coupling</data>
+  <data key="d8">Normal AC power scales tightly with DC power (AC/DC ~0.978)</data>
+</edge>
+<edge source="AC_Power" target="Performance_Ratio">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">determines_pr</data>
+  <data key="d8">Performance ratio numerator is measured AC power</data>
+</edge>
+<edge source="Inverter" target="AC_Power">
+  <data key="d6">physical_dependency</data>
+  <data key="d7">converts_to_ac</data>
+  <data key="d8">Inverter converts DC input to grid-synchronized AC output</data>
+</edge>
+<edge source="Soiling" target="DC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">attenuates_optical_input</data>
+  <data key="d9">negative</data>
+  <data key="d8">Dust attenuates effective irradiance reaching PV cells</data>
+</edge>
+<edge source="Soiling" target="AC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">cascading_power_loss</data>
+  <data key="d9">negative</data>
+  <data key="d8">AC power drops proportionally to DC power</data>
+</edge>
+<edge source="Soiling" target="Performance_Ratio">
+  <data key="d6">cause_effect</data>
+  <data key="d7">degrades_pr</data>
+  <data key="d9">negative</data>
+  <data key="d8">Power falls below clean irradiance sensor expectation</data>
+</edge>
+<edge source="Partial_Shading" target="DC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">local_array_shading_drop</data>
+  <data key="d9">negative</data>
+  <data key="d8">Localized shading reduces string/module DC current</data>
+</edge>
+<edge source="Partial_Shading" target="AC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">cascading_power_loss</data>
+  <data key="d9">negative</data>
+  <data key="d8">AC power tracks DC drop with normal AC/DC ratio</data>
+</edge>
+<edge source="Partial_Shading" target="Performance_Ratio">
+  <data key="d6">cause_effect</data>
+  <data key="d7">degrades_pr</data>
+  <data key="d9">negative</data>
+  <data key="d8">Measured generation drops relative to plant pyranometer</data>
+</edge>
+<edge source="Inverter_Fault" target="Inverter">
+  <data key="d6">cause_effect</data>
+  <data key="d7">subsystem_fault_or_trip</data>
+  <data key="d9">fault</data>
+  <data key="d8">Inverter conversion malfunction or protective trip</data>
+</edge>
+<edge source="Inverter_Fault" target="AC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">conversion_loss_or_zero</data>
+  <data key="d9">negative</data>
+  <data key="d8">AC output collapses or drops relative to DC input</data>
+</edge>
+<edge source="Inverter_Fault" target="DC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">conditional_trip_open_circuit</data>
+  <data key="d9">negative_or_unchanged</data>
+  <data key="d8">Zero DC on full trip; normal DC on AC-stage derating</data>
+</edge>
+<edge source="Inverter_Fault" target="Performance_Ratio">
+  <data key="d6">cause_effect</data>
+  <data key="d7">degrades_pr</data>
+  <data key="d9">negative</data>
+  <data key="d8">AC deficit collapses performance ratio</data>
+</edge>
+<edge source="String_Module_Degradation" target="DC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">chronic_dc_string_loss</data>
+  <data key="d9">negative</data>
+  <data key="d8">String outage or module degradation reduces DC output</data>
+</edge>
+<edge source="String_Module_Degradation" target="AC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">cascading_power_loss</data>
+  <data key="d9">negative</data>
+  <data key="d8">AC power drops proportionally with normal AC/DC ratio</data>
+</edge>
+<edge source="String_Module_Degradation" target="Performance_Ratio">
+  <data key="d6">cause_effect</data>
+  <data key="d7">sustained_pr_deficit</data>
+  <data key="d9">negative</data>
+  <data key="d8">Sustained negative PR across consecutive intervals</data>
+</edge>
+<edge source="Sensor_Fault" target="Irradiance">
+  <data key="d6">cause_effect</data>
+  <data key="d7">pyranometer_bias_or_drift</data>
+  <data key="d9">positive_or_negative</data>
+  <data key="d8">Irradiance sensor misreads without true generation fault</data>
+</edge>
+<edge source="Sensor_Fault" target="Module_Temperature">
+  <data key="d6">cause_effect</data>
+  <data key="d7">co_located_weather_sensor_shift</data>
+  <data key="d9">positive_or_negative</data>
+  <data key="d8">Weather-station temperature offset may co-occur</data>
+</edge>
+<edge source="Sensor_Fault" target="Performance_Ratio">
+  <data key="d6">cause_effect</data>
+  <data key="d7">apparent_pr_distortion</data>
+  <data key="d9">opposite_to_irradiance_bias</data>
+  <data key="d8">Biased expected_dc creates apparent PR shift while power is normal</data>
+</edge>
+<edge source="Grid_Curtailment" target="Inverter">
+  <data key="d6">cause_effect</data>
+  <data key="d7">active_power_limit_setpoint</data>
+  <data key="d9">curtailed</data>
+  <data key="d8">Grid export cap forces inverter AC clipping</data>
+</edge>
+<edge source="Grid_Curtailment" target="AC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">flat_ceiling_clipping</data>
+  <data key="d9">negative</data>
+  <data key="d8">AC power capped below available DC power</data>
+</edge>
+<edge source="Grid_Curtailment" target="Performance_Ratio">
+  <data key="d6">cause_effect</data>
+  <data key="d7">apparent_pr_reduction</data>
+  <data key="d9">negative</data>
+  <data key="d8">Capped AC lowers PR while DC tracks irradiance normally</data>
+</edge>
+<edge source="Environmental_Transient" target="Irradiance">
+  <data key="d6">cause_effect</data>
+  <data key="d7">rapid_cloud_ramp</data>
+  <data key="d9">positive_or_negative</data>
+  <data key="d8">Cloud passage alters incident irradiance rapidly</data>
+</edge>
+<edge source="Environmental_Transient" target="Module_Temperature">
+  <data key="d6">cause_effect</data>
+  <data key="d7">convective_or_radiative_shift</data>
+  <data key="d9">positive_or_negative</data>
+  <data key="d8">Transient shading/wind shifts module temperature</data>
+</edge>
+<edge source="Environmental_Transient" target="DC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">coupled_generation_swing</data>
+  <data key="d9">tracks_irradiance</data>
+  <data key="d8">DC power tracks weather change with high ramp rate</data>
+</edge>
+<edge source="Environmental_Transient" target="AC_Power">
+  <data key="d6">cause_effect</data>
+  <data key="d7">coupled_generation_swing</data>
+  <data key="d9">tracks_irradiance</data>
+  <data key="d8">AC power co-moves with DC power</data>
+</edge>
+<edge source="Environmental_Transient" target="Performance_Ratio">
+  <data key="d6">cause_effect</data>
+  <data key="d7">brief_transient_perturbation</data>
+  <data key="d9">unchanged_or_transient</data>
+  <data key="d8">PR remains near normal or recovers rapidly</data>
+</edge>
+</graph></graphml>

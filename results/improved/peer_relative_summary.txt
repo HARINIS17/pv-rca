@@ -1,0 +1,32 @@
+============================================================================================
+PV-RCA STAGE 1: PEER-RELATIVE, EWMA & CUSUM ANOMALY DETECTION SUMMARY
+============================================================================================
+1. DATASET & CAPACITY INSPECTION (STEP 1-2)
+  Clean rows: 68778 | Inverters: 22 | Unique timestamps: 3158
+  Timestamps with <22 inverters: 101
+  Daytime / Nighttime rows: 35428 / 33350 | Weather missing: 4
+  Daytime zero DC / AC rows: 77 / 77
+  Train inverter DC capacity proxy spread: 1373.04 .. 1489.51 .. 1537.17 (11.02% range)
+  Limitation: Rated capacities absent from Kaggle CSVs; train-period median ratio to factor is a proxy.
+
+2. TRAIN-ONLY PEER, EWMA & CUSUM PARAMETERS (STEPS 3-4)
+  Clean train valid-peer rows: 17804
+  Train PeerDev_min mean / std: 0.000345 / 0.074606
+  Peer Point threshold (3*std): |dev - mu0| > 0.223818
+  EWMA (lambda=0.05): neg threshold = -0.047137 (train mu-3*std)
+  CUSUM (k=0.03730): neg threshold H = 2.556205
+
+3. TEST-SET DETECTION COMPARISON SUMMARY (STEP 5: EXACT >=50% 1-TO-1 MATCHING, N=70)
+  original_consensus_2of4:     matched=11/70 ( 15.7%), obs_F1=0.0407, unm/day=0.000, gradual=0/20
+  peer_relative_point:         matched=28/70 ( 40.0%), obs_F1=0.1063, unm/day=0.500, gradual=0/20
+  peer_relative_ewma:          matched=18/70 ( 25.7%), obs_F1=0.6476, unm/day=1.929, gradual=0/20
+  peer_relative_cusum:         matched=13/70 ( 18.6%), obs_F1=0.5668, unm/day=3.571, gradual=0/20
+  combined_cons_or_peer_point: matched=28/70 ( 40.0%), obs_F1=0.1023, unm/day=0.500, gradual=0/20
+  combined_cons_or_peer_full:  matched=34/70 ( 48.6%), obs_F1=0.6127, unm/day=4.143, gradual=0/20
+
+4. PLANT-WIDE COMMON-MODE CHECK (STEP 6)
+  Grid curtailment obs recall under peer_point vs orig_consensus: 0.514 vs 0.431
+  Curtailment matched events (peer_point / orig_consensus):       6/10 vs 6/10
+  Finding: When grid curtailment or weather shifts hit peers together, peer ratio alone cannot
+  reliably isolate plant-wide events; a separate plant-wide/absolute detector remains essential.
+============================================================================================

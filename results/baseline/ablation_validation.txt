@@ -1,0 +1,29 @@
+==============================================================================================
+PV-RCA PHASE 3 STEP 2 - ABLATION VALIDATION REPORT
+==============================================================================================
+Ablation CSV:     C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\ablation_results.csv
+Ablation Summary: C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\ablation_summary.txt
+
+MANDATORY VALIDATION CHECKS
+  [PASS] 1. All configurations use identical evaluation population
+         Expected: det obs=14872, inj=70; attr matched=11, inj=70
+         Actual:   exact=True
+  [PASS] 2. Zero label leakage & zero threshold/ranking tuning
+         Expected: 0 leaks and exact parity with Step 1 consensus/attribution
+         Actual:   leaks=[], parity=True
+  [PASS] 3. One-to-one event matching (>= 50% overlap) maintained
+         Expected: No duplicate injection_id or event_id in any config
+         Actual:   valid_1to1=True
+  [PASS] 4. Deterministic random-ranking baseline reproducible
+         Expected: seed=42, trials=1000
+         Actual:   top1=0.1428, top2=0.2899
+  [PASS] 5. All seven fault categories represented in labels
+         Expected: 70 labels across 7 categories
+         Actual:   total=70, ok=True
+  [PASS] 6. Phase 1, Phase 2, and Phase 3 Step 1 outputs unchanged
+         Expected: All 15 SHA-256 hashes identical
+         Actual:   verified=15, matched=True
+  [PASS] 7. Ablation output SHA-256 digests recorded for determinism
+         Expected: Valid SHA-256 digests
+         Actual:   digests={'ablation_results.csv': '6ea940c701e51a917d13c2893e638ce16247e3f099b6f9a953e8335641371eeb', 'ablation_summary.txt': '7dfdc978e02664e81d3ae626c44d3c2c3193668d7053cc45c06f90f4bf7928d5'}
+==============================================================================================

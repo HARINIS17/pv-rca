@@ -1,0 +1,32 @@
+==============================================================================================
+PV-RCA PHASE 3 STEP 3 - CONFIDENCE CALIBRATION VALIDATION REPORT
+==============================================================================================
+Calibration CSV:     C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\calibration_results.csv
+Calibration Summary: C:\Users\harin\OneDrive\Documents\pva\pv_rca\results\calibration_summary.txt
+
+MANDATORY VALIDATION CHECKS
+  [PASS] 1. Zero ground-truth labels used by Phase 1 or Phase 2 scripts
+         Expected: 0 leaks across 01..06 scripts
+         Actual:   leaks=[]
+  [PASS] 2. Only matched 1-to-1 injected events used for correctness scoring
+         Expected: n_matched_evaluated=11 for both variants
+         Actual:   matched=11, orig_eval=11, alt_eval=11
+  [PASS] 3. Baseline-only and unmatched events excluded from correctness scoring
+         Expected: 21 unmatched/baseline events have NA correctness
+         Actual:   n_excluded=21, all_na=True
+  [PASS] 4. Original confidence scores and statuses preserved unchanged
+         Expected: Exact parity across all 32 events with diagnoses.json
+         Actual:   parity=True, events=32
+  [PASS] 5. Alternative circular-aware confidence matches audited formula
+         Expected: (0.4/0.7)*Stab + (0.3/0.7)*Margin on circular; orig on non-circular; NA if unavail
+         Actual:   formula_exact=True
+  [PASS] 6. Unavailable counterfactual evidence cannot yield HIGH confidence
+         Expected: 5 unavailable events stay NA & UNKNOWN / NEEDS INVESTIGATION
+         Actual:   unavail=5, safe=True
+  [PASS] 7. All Phase 1, Phase 2, Phase 3 Step 1 & Step 2 outputs unchanged
+         Expected: All 18 SHA-256 hashes identical
+         Actual:   verified=18, matched=True
+  [PASS] 8. Calibration output SHA-256 digests recorded for determinism
+         Expected: Valid SHA-256 digests
+         Actual:   digests={'calibration_results.csv': 'b2ce967e7efa08303b95414d8317eb80bdaf338802cb08d56d9023b03df674d7', 'calibration_summary.txt': '8007578e8c5bf2a0a807a3633b3e382ed3869d06f952ca0b31e0a555dc28cf97'}
+==============================================================================================

@@ -1,0 +1,208 @@
+================================================================================================
+PV-RCA PHASE 2 STEP 4 - SCIENTIFIC AUDIT & CORRECTION REPORT
+================================================================================================
+Audited script:   c:\Users\harin\OneDrive\Documents\pva\pv_rca\src\05_rootcause.py
+Knowledge graph:  c:\Users\harin\OneDrive\Documents\pva\pv_rca\results\knowledge_graph.graphml
+Ranked causes:    c:\Users\harin\OneDrive\Documents\pva\pv_rca\results\ranked_causes.csv
+
+================================================================================================
+TASK 1: KNOWLEDGE GRAPH & PHYSICAL SIGNATURE AUDIT
+================================================================================================
+Reference check:
+  - report/PV-RCA_3-Day_Project_Plan.pdf (Table 6.2): NOT PRESENT anywhere in workspace.
+    All signatures, relationships, and recommended actions were audited against standard solar PV
+    physics and the project mechanisms documented in README.md and report/injection_summary.txt.
+
+Discrepancies identified & corrections applied in src/05_rootcause.py:
+  1. [FIXED] Missing 'recommended_action' attribute on fault-cause nodes in knowledge_graph.graphml.
+     Correction: Added explicit maintenance/operational recommended_action to all 7 cause nodes.
+  2. [FIXED] Mismatch between 'associated_signals' metadata and outgoing cause_effect edges:
+     Soiling and Partial_Shading previously listed Irradiance, and String_Module_Degradation
+     listed Module_Temperature, without corresponding outgoing cause_effect edges (Plant 1 uses
+     a single shared plant weather sensor). Aligned associated_signals 1:1 with outgoing edges.
+  3. [FIXED] CAUSE_TO_GRANGER_WEIGHTS['Soiling'] previously assigned weight 0.20 to module_temp,
+     which is not a direct physical driver of dust accumulation residuals. Corrected to
+     {'irradiance': 1.00} so every predictor maps only to physically relevant causes.
+  4. [FIXED] STR_R2_NEG_RES_AND_PR and SHAD_R1_NEG_RES_AND_PR previously gave 1.0 satisfaction
+     even on total zero-power inverter trips (res_mean <= -75%), causing coincidental irradiance
+     Granger correlation on EVT_0014 to outrank Inverter_Fault (signature=1.000) while twin event
+     EVT_0015 ranked Inverter_Fault #1. Tapered both STR_R2 and SHAD_R1 to 0.40 when res_mean <= -75%.
+
+Knowledge Graph Node & Edge Audit:
+  - Environmental_Transient    edges=['AC_Power', 'DC_Power', 'Irradiance', 'Module_Temperature', 'Performance_Ratio'] | has_signature=True | has_action=True | assoc_exact_match=True
+      -> Irradiance         rel=rapid_cloud_ramp | dir=positive_or_negative
+      -> Module_Temperature rel=convective_or_radiative_shift | dir=positive_or_negative
+      -> DC_Power           rel=coupled_generation_swing | dir=tracks_irradiance
+      -> AC_Power           rel=coupled_generation_swing | dir=tracks_irradiance
+      -> Performance_Ratio  rel=brief_transient_perturbation | dir=unchanged_or_transient
+  - Grid_Curtailment           edges=['AC_Power', 'Inverter', 'Performance_Ratio'] | has_signature=True | has_action=True | assoc_exact_match=True
+      -> Inverter           rel=active_power_limit_setpoint | dir=curtailed
+      -> AC_Power           rel=flat_ceiling_clipping | dir=negative
+      -> Performance_Ratio  rel=apparent_pr_reduction | dir=negative
+  - Inverter_Fault             edges=['AC_Power', 'DC_Power', 'Inverter', 'Performance_Ratio'] | has_signature=True | has_action=True | assoc_exact_match=True
+      -> Inverter           rel=subsystem_fault_or_trip | dir=fault
+      -> AC_Power           rel=conversion_loss_or_zero | dir=negative
+      -> DC_Power           rel=conditional_trip_open_circuit | dir=negative_or_unchanged
+      -> Performance_Ratio  rel=degrades_pr | dir=negative
+  - Partial_Shading            edges=['AC_Power', 'DC_Power', 'Performance_Ratio'] | has_signature=True | has_action=True | assoc_exact_match=True
+      -> DC_Power           rel=local_array_shading_drop | dir=negative
+      -> AC_Power           rel=cascading_power_loss | dir=negative
+      -> Performance_Ratio  rel=degrades_pr | dir=negative
+  - Sensor_Fault               edges=['Irradiance', 'Module_Temperature', 'Performance_Ratio'] | has_signature=True | has_action=True | assoc_exact_match=True
+      -> Irradiance         rel=pyranometer_bias_or_drift | dir=positive_or_negative
+      -> Module_Temperature rel=co_located_weather_sensor_shift | dir=positive_or_negative
+      -> Performance_Ratio  rel=apparent_pr_distortion | dir=opposite_to_irradiance_bias
+  - Soiling                    edges=['AC_Power', 'DC_Power', 'Performance_Ratio'] | has_signature=True | has_action=True | assoc_exact_match=True
+      -> DC_Power           rel=attenuates_optical_input | dir=negative
+      -> AC_Power           rel=cascading_power_loss | dir=negative
+      -> Performance_Ratio  rel=degrades_pr | dir=negative
+  - String_Module_Degradation  edges=['AC_Power', 'DC_Power', 'Performance_Ratio'] | has_signature=True | has_action=True | assoc_exact_match=True
+      -> DC_Power           rel=chronic_dc_string_loss | dir=negative
+      -> AC_Power           rel=cascading_power_loss | dir=negative
+      -> Performance_Ratio  rel=sustained_pr_deficit | dir=negative
+
+================================================================================================
+TASK 2: GRANGER CAUSALITY AUDIT & PER-EVENT PREDICTOR CONTRIBUTIONS
+================================================================================================
+  [PASS] 2.1 Predictors mapped only to physically relevant causes: True
+  [PASS] 2.2 Missing Granger evidence remains NA: True (NA count=105/224)
+  [PASS] 2.3 Unavailable test not treated as negative evidence (w_sig=1.0, w_g=0.0): True
+  [PASS] 2.4 Final score formula exact (0.7*sig + 0.3*granger when avail): True
+  [PASS] 2.5 Weighting 0.7/0.3 documented and enforced: True
+  [PASS] 2.6 All scores bounded in [0, 1]: True
+
+  Per-event Granger predictor contributions (all 32 events):
+    EVT_0001 [ 30.0m | top1=Grid_Curtailment]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=0/7, unavail_causes=['Grid_Curtailment', 'Environmental_Transient', 'String_Module_Degradation', 'Inverter_Fault', 'Soiling', 'Partial_Shading', 'Sensor_Fault'], nonzero_granger=none
+    EVT_0002 [ 75.0m | top1=Partial_Shading]: module_temp=p0.3219@L1(n=9) | irradiance=p0.3689@L1(n=9) | ac_dc_ratio=p0.2310@L1(n=9)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0003 [ 30.0m | top1=Grid_Curtailment]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=0/7, unavail_causes=['Grid_Curtailment', 'Environmental_Transient', 'String_Module_Degradation', 'Inverter_Fault', 'Soiling', 'Sensor_Fault', 'Partial_Shading'], nonzero_granger=none
+    EVT_0004 [ 30.0m | top1=Sensor_Fault]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=0/7, unavail_causes=['Sensor_Fault', 'Partial_Shading', 'Soiling', 'String_Module_Degradation', 'Grid_Curtailment', 'Environmental_Transient', 'Inverter_Fault'], nonzero_granger=none
+    EVT_0005 [ 30.0m | top1=Grid_Curtailment]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=0/7, unavail_causes=['Grid_Curtailment', 'Soiling', 'Sensor_Fault', 'Environmental_Transient', 'String_Module_Degradation', 'Inverter_Fault', 'Partial_Shading'], nonzero_granger=none
+    EVT_0006 [ 45.0m | top1=Partial_Shading]: module_temp=NA(n=7) | irradiance=NA(n=7) | ac_dc_ratio=NA(n=7)
+      -> tested_causes=0/7, unavail_causes=['Partial_Shading', 'String_Module_Degradation', 'Sensor_Fault', 'Soiling', 'Environmental_Transient', 'Inverter_Fault', 'Grid_Curtailment'], nonzero_granger=none
+    EVT_0007 [ 30.0m | top1=Grid_Curtailment]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=0/7, unavail_causes=['Grid_Curtailment', 'Environmental_Transient', 'String_Module_Degradation', 'Inverter_Fault', 'Soiling', 'Sensor_Fault', 'Partial_Shading'], nonzero_granger=none
+    EVT_0008 [ 60.0m | top1=Inverter_Fault]: module_temp=p0.7716@L1(n=8) | irradiance=p0.2508@L1(n=8) | ac_dc_ratio=p0.1386@L1(n=8)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0009 [ 45.0m | top1=Sensor_Fault]: module_temp=NA(n=7) | irradiance=NA(n=7) | ac_dc_ratio=NA(n=7)
+      -> tested_causes=0/7, unavail_causes=['Sensor_Fault', 'Environmental_Transient', 'String_Module_Degradation', 'Soiling', 'Partial_Shading', 'Grid_Curtailment', 'Inverter_Fault'], nonzero_granger=none
+    EVT_0010 [ 45.0m | top1=Sensor_Fault]: module_temp=NA(n=7) | irradiance=NA(n=7) | ac_dc_ratio=NA(n=7)
+      -> tested_causes=0/7, unavail_causes=['Sensor_Fault', 'Environmental_Transient', 'String_Module_Degradation', 'Soiling', 'Partial_Shading', 'Grid_Curtailment', 'Inverter_Fault'], nonzero_granger=none
+    EVT_0011 [ 45.0m | top1=Sensor_Fault]: module_temp=NA(n=7) | irradiance=NA(n=7) | ac_dc_ratio=NA(n=7)
+      -> tested_causes=0/7, unavail_causes=['Sensor_Fault', 'Environmental_Transient', 'String_Module_Degradation', 'Soiling', 'Partial_Shading', 'Grid_Curtailment', 'Inverter_Fault'], nonzero_granger=none
+    EVT_0012 [ 90.0m | top1=Partial_Shading]: module_temp=p0.2732@L1(n=10) | irradiance=p0.2473@L1(n=10) | ac_dc_ratio=p0.0133*@L1(n=10)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=['Inverter_Fault(g=0.736)', 'Grid_Curtailment(g=0.920)']
+    EVT_0013 [150.0m | top1=Grid_Curtailment]: module_temp=p0.2140@L3(n=14) | irradiance=p0.1339@L3(n=14) | ac_dc_ratio=p0.2559@L3(n=14)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0014 [165.0m | top1=Inverter_Fault]: module_temp=p0.0077*@L3(n=15) | irradiance=p0.0000*@L3(n=15) | ac_dc_ratio=p0.3937@L1(n=8)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=['Inverter_Fault(g=0.191)', 'String_Module_Degradation(g=0.968)', 'Partial_Shading(g=1.000)', 'Soiling(g=1.000)', 'Environmental_Transient(g=0.981)', 'Sensor_Fault(g=0.986)']
+    EVT_0015 [165.0m | top1=Inverter_Fault]: module_temp=p0.0112*@L2(n=15) | irradiance=p0.0001*@L3(n=15) | ac_dc_ratio=NA(n=7)
+      -> tested_causes=6/7, unavail_causes=['Grid_Curtailment'], nonzero_granger=['Inverter_Fault(g=0.933)', 'String_Module_Degradation(g=0.953)', 'Partial_Shading(g=1.000)', 'Soiling(g=1.000)', 'Environmental_Transient(g=0.973)', 'Sensor_Fault(g=0.980)']
+    EVT_0016 [105.0m | top1=Inverter_Fault]: module_temp=p0.0266*@L2(n=11) | irradiance=p0.2396@L2(n=11) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=6/7, unavail_causes=['Grid_Curtailment'], nonzero_granger=['Inverter_Fault(g=0.840)', 'String_Module_Degradation(g=0.588)', 'Sensor_Fault(g=0.252)', 'Environmental_Transient(g=0.336)']
+    EVT_0017 [105.0m | top1=Inverter_Fault]: module_temp=p0.0340*@L2(n=11) | irradiance=p0.0464*@L2(n=11) | ac_dc_ratio=NA(n=5)
+      -> tested_causes=6/7, unavail_causes=['Grid_Curtailment'], nonzero_granger=['Inverter_Fault(g=0.796)', 'String_Module_Degradation(g=0.774)', 'Sensor_Fault(g=0.744)', 'Environmental_Transient(g=0.751)', 'Soiling(g=0.721)', 'Partial_Shading(g=0.721)']
+    EVT_0018 [ 75.0m | top1=Inverter_Fault]: module_temp=p0.3620@L1(n=9) | irradiance=p0.5401@L1(n=9) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=6/7, unavail_causes=['Grid_Curtailment'], nonzero_granger=none
+    EVT_0019 [ 75.0m | top1=Inverter_Fault]: module_temp=p0.3559@L1(n=9) | irradiance=p0.5654@L1(n=9) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=6/7, unavail_causes=['Grid_Curtailment'], nonzero_granger=none
+    EVT_0020 [ 75.0m | top1=Partial_Shading]: module_temp=p0.6185@L1(n=9) | irradiance=p0.3604@L1(n=9) | ac_dc_ratio=p0.0977@L1(n=9)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0021 [ 75.0m | top1=Partial_Shading]: module_temp=p0.3147@L1(n=9) | irradiance=p0.7799@L1(n=9) | ac_dc_ratio=p0.5239@L1(n=9)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0022 [120.0m | top1=Inverter_Fault]: module_temp=p0.6581@L2(n=12) | irradiance=p0.5785@L1(n=12) | ac_dc_ratio=p0.3672@L2(n=11)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0023 [ 45.0m | top1=Grid_Curtailment]: module_temp=NA(n=7) | irradiance=NA(n=7) | ac_dc_ratio=NA(n=7)
+      -> tested_causes=0/7, unavail_causes=['Grid_Curtailment', 'Environmental_Transient', 'String_Module_Degradation', 'Inverter_Fault', 'Soiling', 'Sensor_Fault', 'Partial_Shading'], nonzero_granger=none
+    EVT_0024 [ 75.0m | top1=String_Module_Degradation]: module_temp=p0.0070*@L1(n=9) | irradiance=p0.0085*@L1(n=9) | ac_dc_ratio=p0.6766@L1(n=9)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=['String_Module_Degradation(g=0.955)', 'Partial_Shading(g=0.949)', 'Sensor_Fault(g=0.952)', 'Soiling(g=0.949)', 'Environmental_Transient(g=0.953)', 'Inverter_Fault(g=0.192)']
+    EVT_0025 [ 30.0m | top1=Partial_Shading]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=0/7, unavail_causes=['Partial_Shading', 'String_Module_Degradation', 'Soiling', 'Sensor_Fault', 'Environmental_Transient', 'Inverter_Fault', 'Grid_Curtailment'], nonzero_granger=none
+    EVT_0026 [ 75.0m | top1=Grid_Curtailment]: module_temp=p0.6986@L1(n=9) | irradiance=p0.3747@L1(n=9) | ac_dc_ratio=p0.5538@L1(n=9)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0027 [210.0m | top1=Inverter_Fault]: module_temp=p0.0643@L4(n=18) | irradiance=p0.1059@L4(n=18) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=6/7, unavail_causes=['Grid_Curtailment'], nonzero_granger=none
+    EVT_0028 [210.0m | top1=Inverter_Fault]: module_temp=p0.0669@L4(n=18) | irradiance=p0.1136@L4(n=18) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=6/7, unavail_causes=['Grid_Curtailment'], nonzero_granger=none
+    EVT_0029 [ 75.0m | top1=Partial_Shading]: module_temp=p0.8536@L1(n=9) | irradiance=p0.1863@L1(n=9) | ac_dc_ratio=p0.0581@L1(n=9)
+      -> tested_causes=7/7, unavail_causes=none, nonzero_granger=none
+    EVT_0030 [ 30.0m | top1=Inverter_Fault]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=4)
+      -> tested_causes=0/7, unavail_causes=['Inverter_Fault', 'Partial_Shading', 'Environmental_Transient', 'String_Module_Degradation', 'Sensor_Fault', 'Soiling', 'Grid_Curtailment'], nonzero_granger=none
+    EVT_0031 [ 45.0m | top1=Grid_Curtailment]: module_temp=NA(n=7) | irradiance=NA(n=7) | ac_dc_ratio=NA(n=7)
+      -> tested_causes=0/7, unavail_causes=['Grid_Curtailment', 'Environmental_Transient', 'Sensor_Fault', 'String_Module_Degradation', 'Inverter_Fault', 'Soiling', 'Partial_Shading'], nonzero_granger=none
+    EVT_0032 [ 30.0m | top1=Sensor_Fault]: module_temp=NA(n=6) | irradiance=NA(n=6) | ac_dc_ratio=NA(n=6)
+      -> tested_causes=0/7, unavail_causes=['Sensor_Fault', 'Environmental_Transient', 'String_Module_Degradation', 'Soiling', 'Partial_Shading', 'Grid_Curtailment', 'Inverter_Fault'], nonzero_granger=none
+
+================================================================================================
+TASK 3: INDEPENDENT SCORE RECONSTRUCTION (6 DIVERSE EVENTS)
+================================================================================================
+  --- Independent Reconstruction: EVT_0002 (ZoEaEvLYb1n2sOq, 2020-06-04 12:15:00 -> 2020-06-04 13:15:00) ---
+    #1 Partial_Shading            indep_sig=1.0000 (csv=1.0000) | indep_g=0.0000 | indep_fin=0.7000 (csv=0.7000) | match=True
+    #2 String_Module_Degradation  indep_sig=1.0000 (csv=1.0000) | indep_g=0.0000 | indep_fin=0.7000 (csv=0.7000) | match=True
+    #3 Soiling                    indep_sig=0.9062 (csv=0.9062) | indep_g=0.0000 | indep_fin=0.6344 (csv=0.6344) | match=True
+    #4 Environmental_Transient    indep_sig=0.5250 (csv=0.5250) | indep_g=0.0000 | indep_fin=0.3675 (csv=0.3675) | match=True
+    #5 Inverter_Fault             indep_sig=0.3824 (csv=0.3824) | indep_g=0.0000 | indep_fin=0.2676 (csv=0.2676) | match=True
+    #6 Sensor_Fault               indep_sig=0.1875 (csv=0.1875) | indep_g=0.0000 | indep_fin=0.1312 (csv=0.1312) | match=True
+    #7 Grid_Curtailment           indep_sig=0.0000 (csv=0.0000) | indep_g=0.0000 | indep_fin=0.0000 (csv=0.0000) | match=True
+    Top-3 reconstruction: indep=['Partial_Shading', 'String_Module_Degradation', 'Soiling'] vs csv=['Partial_Shading', 'String_Module_Degradation', 'Soiling'] -> match=True
+  --- Independent Reconstruction: EVT_0009 (7JYdWkrLSPkdwr4, 2020-06-06 13:30:00 -> 2020-06-06 14:00:00) ---
+    #1 Sensor_Fault               indep_sig=1.0000 (csv=1.0000) | indep_g=NA | indep_fin=1.0000 (csv=1.0000) | match=True
+    #2 Environmental_Transient    indep_sig=0.6250 (csv=0.6250) | indep_g=NA | indep_fin=0.6250 (csv=0.6250) | match=True
+    #3 String_Module_Degradation  indep_sig=0.3889 (csv=0.3889) | indep_g=NA | indep_fin=0.3889 (csv=0.3889) | match=True
+    #4 Soiling                    indep_sig=0.3750 (csv=0.3750) | indep_g=NA | indep_fin=0.3750 (csv=0.3750) | match=True
+    #5 Partial_Shading            indep_sig=0.3333 (csv=0.3333) | indep_g=NA | indep_fin=0.3333 (csv=0.3333) | match=True
+    #6 Grid_Curtailment           indep_sig=0.2889 (csv=0.2889) | indep_g=NA | indep_fin=0.2889 (csv=0.2889) | match=True
+    #7 Inverter_Fault             indep_sig=0.1765 (csv=0.1765) | indep_g=NA | indep_fin=0.1765 (csv=0.1765) | match=True
+    Top-3 reconstruction: indep=['Sensor_Fault', 'Environmental_Transient', 'String_Module_Degradation'] vs csv=['Sensor_Fault', 'Environmental_Transient', 'String_Module_Degradation'] -> match=True
+  --- Independent Reconstruction: EVT_0013 (YxYtjZvoooNbGkE, 2020-06-07 11:00:00 -> 2020-06-07 13:15:00) ---
+    #1 Grid_Curtailment           indep_sig=1.0000 (csv=1.0000) | indep_g=0.0000 | indep_fin=0.7000 (csv=0.7000) | match=True
+    #2 Environmental_Transient    indep_sig=0.5875 (csv=0.5875) | indep_g=0.0000 | indep_fin=0.4113 (csv=0.4113) | match=True
+    #3 Sensor_Fault               indep_sig=0.2500 (csv=0.2500) | indep_g=0.0000 | indep_fin=0.1750 (csv=0.1750) | match=True
+    #4 String_Module_Degradation  indep_sig=0.2222 (csv=0.2222) | indep_g=0.0000 | indep_fin=0.1556 (csv=0.1556) | match=True
+    #5 Inverter_Fault             indep_sig=0.2059 (csv=0.2059) | indep_g=0.0000 | indep_fin=0.1441 (csv=0.1441) | match=True
+    #6 Soiling                    indep_sig=0.1875 (csv=0.1875) | indep_g=0.0000 | indep_fin=0.1312 (csv=0.1312) | match=True
+    #7 Partial_Shading            indep_sig=0.0000 (csv=0.0000) | indep_g=0.0000 | indep_fin=0.0000 (csv=0.0000) | match=True
+    Top-3 reconstruction: indep=['Grid_Curtailment', 'Environmental_Transient', 'Sensor_Fault'] vs csv=['Grid_Curtailment', 'Environmental_Transient', 'Sensor_Fault'] -> match=True
+  --- Independent Reconstruction: EVT_0014 (1BY6WEcLGh8j5v7, 2020-06-07 12:15:00 -> 2020-06-07 14:45:00) ---
+    #1 Inverter_Fault             indep_sig=1.0000 (csv=1.0000) | indep_g=0.1908 | indep_fin=0.7572 (csv=0.7572) | match=True
+    #2 String_Module_Degradation  indep_sig=0.6444 (csv=0.6444) | indep_g=0.9676 | indep_fin=0.7414 (csv=0.7414) | match=True
+    #3 Partial_Shading            indep_sig=0.5067 (csv=0.5067) | indep_g=0.9999 | indep_fin=0.6546 (csv=0.6546) | match=True
+    #4 Soiling                    indep_sig=0.3750 (csv=0.3750) | indep_g=0.9999 | indep_fin=0.5625 (csv=0.5625) | match=True
+    #5 Environmental_Transient    indep_sig=0.3375 (csv=0.3375) | indep_g=0.9815 | indep_fin=0.5307 (csv=0.5307) | match=True
+    #6 Sensor_Fault               indep_sig=0.1875 (csv=0.1875) | indep_g=0.9861 | indep_fin=0.4271 (csv=0.4271) | match=True
+    #7 Grid_Curtailment           indep_sig=0.0000 (csv=0.0000) | indep_g=0.0000 | indep_fin=0.0000 (csv=0.0000) | match=True
+    Top-3 reconstruction: indep=['Inverter_Fault', 'String_Module_Degradation', 'Partial_Shading'] vs csv=['Inverter_Fault', 'String_Module_Degradation', 'Partial_Shading'] -> match=True
+  --- Independent Reconstruction: EVT_0024 (iCRJl6heRkivqQ3, 2020-06-13 08:00:00 -> 2020-06-13 09:00:00) ---
+    #1 String_Module_Degradation  indep_sig=1.0000 (csv=1.0000) | indep_g=0.9554 | indep_fin=0.9866 (csv=0.9866) | match=True
+    #2 Partial_Shading            indep_sig=1.0000 (csv=1.0000) | indep_g=0.9491 | indep_fin=0.9847 (csv=0.9847) | match=True
+    #3 Sensor_Fault               indep_sig=0.6875 (csv=0.6875) | indep_g=0.9518 | indep_fin=0.7668 (csv=0.7668) | match=True
+    #4 Soiling                    indep_sig=0.6375 (csv=0.6375) | indep_g=0.9491 | indep_fin=0.7310 (csv=0.7310) | match=True
+    #5 Environmental_Transient    indep_sig=0.2500 (csv=0.2500) | indep_g=0.9527 | indep_fin=0.4608 (csv=0.4608) | match=True
+    #6 Inverter_Fault             indep_sig=0.3824 (csv=0.3824) | indep_g=0.1916 | indep_fin=0.3251 (csv=0.3251) | match=True
+    #7 Grid_Curtailment           indep_sig=0.0000 (csv=0.0000) | indep_g=0.0000 | indep_fin=0.0000 (csv=0.0000) | match=True
+    Top-3 reconstruction: indep=['String_Module_Degradation', 'Partial_Shading', 'Sensor_Fault'] vs csv=['String_Module_Degradation', 'Partial_Shading', 'Sensor_Fault'] -> match=True
+  --- Independent Reconstruction: EVT_0030 (zBIq5rxdHJRwDNY, 2020-06-16 12:30:00 -> 2020-06-16 12:45:00) ---
+    #1 Inverter_Fault             indep_sig=1.0000 (csv=1.0000) | indep_g=NA | indep_fin=1.0000 (csv=1.0000) | match=True
+    #2 Partial_Shading            indep_sig=0.5500 (csv=0.5500) | indep_g=NA | indep_fin=0.5500 (csv=0.5500) | match=True
+    #3 Environmental_Transient    indep_sig=0.4923 (csv=0.4923) | indep_g=NA | indep_fin=0.4923 (csv=0.4923) | match=True
+    #4 String_Module_Degradation  indep_sig=0.3733 (csv=0.3733) | indep_g=NA | indep_fin=0.3733 (csv=0.3733) | match=True
+    #5 Sensor_Fault               indep_sig=0.3077 (csv=0.3077) | indep_g=NA | indep_fin=0.3077 (csv=0.3077) | match=True
+    #6 Soiling                    indep_sig=0.2308 (csv=0.2308) | indep_g=NA | indep_fin=0.2308 (csv=0.2308) | match=True
+    #7 Grid_Curtailment           indep_sig=0.0000 (csv=0.0000) | indep_g=NA | indep_fin=0.0000 (csv=0.0000) | match=True
+    Top-3 reconstruction: indep=['Inverter_Fault', 'Partial_Shading', 'Environmental_Transient'] vs csv=['Inverter_Fault', 'Partial_Shading', 'Environmental_Transient'] -> match=True
+
+================================================================================================
+TASK 4: FINAL VERIFICATION
+================================================================================================
+  [PASS] All 32 events present: n_events=32
+  [PASS] All 224 event-cause rows present: rows=224
+  [PASS] No duplicate combinations: duplicates=0
+  [PASS] Knowledge graph relationships & actions complete: exact=True
+  [PASS] Independent 6-event score & top-3 reconstruction: match=True
+  [PASS] Deterministic across two CLI runs: rc_sha256=a1fb294c429f1d5c... (True), kg_sha256=3dc20747d76b39a3... (True)
+  [PASS] All 10 prior outputs unchanged: verified=10, matched=True
+================================================================================================

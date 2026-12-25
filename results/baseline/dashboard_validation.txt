@@ -1,0 +1,71 @@
+==============================================================================================
+PV-RCA DASHBOARD REDESIGN VALIDATION REPORT (EVENT-LEVEL ROOT-CAUSE DIAGNOSIS)
+==============================================================================================
+Dashboard File:      C:\Users\harin\OneDrive\Documents\pva\pv_rca\app.py
+Validation Date:     2026-12-23
+Automated Tests:     pytest pv_rca/tests -v -> 17 PASSED, 0 FAILED in 105.38s
+Protected Outputs:   28/28 protected files checked -> 0 SHA-256 mismatches
+
+----------------------------------------------------------------------------------------------
+1. MAIN DASHBOARD TRIAGE SUMMARY COUNTS (32 CONSENSUS EVENTS)
+----------------------------------------------------------------------------------------------
+- Total Detected Events:                    32
+- Events With Diagnosis (DIAGNOSED):        10 (clear Top-1 > Top-2 & HIGH scientific conf.)
+- Events Requiring Investigation:            7 (NEEDS INVESTIGATION: tied/MEDIUM plausibility)
+- Events With Insufficient Evidence:        15 (UNKNOWN: 5 unavailable CF, 10 unexplained/low)
+- Counterfactual Evidence Classes:
+    * Independent (Explained AC/DC):        10 events
+    * Independent (Unexplained DC Trip):     8 events
+    * Circular Consistency-Only:             9 events
+    * Unavailable:                           5 events
+- Top-1 Cause Counts Across 32 Events:
+    * Inverter_Fault: 11 | Grid_Curtailment: 8 | Partial_Shading: 7
+    * Sensor_Fault: 5    | String_Module_Degradation: 1
+
+----------------------------------------------------------------------------------------------
+2. MANDATORY 5-EVENT VERIFICATION AGAINST BACKEND JSON / CSV OUTPUTS
+----------------------------------------------------------------------------------------------
+1. Diagnosed Partial-Shading Event (`EVT_0006`, inverter `ZoEaEvLYb1n2sOq`) -> PASS
+   - Top-1: Partial_Shading (score=1.0, sig=1.0, Top-2=String_Module_Degradation 0.833)
+   - Granger: avail=False, score=NA
+   - Counterfactual: Circular Consistency-Only (`VALID_CIRCULAR`, EF=1.0)
+   - Confidence: orig=0.7500, alt=0.6429, sci_class=HIGH, pres_status=DIAGNOSED
+   - Action: Inspect for obstructions.
+
+2. Diagnosed Grid-Curtailment Event (`EVT_0001`, inverter `ZnxXDlPa8U1GXgE`) -> PASS
+   - Top-1: Grid_Curtailment (score=1.0, sig=1.0, Top-2=Environmental_Transient 0.5625)
+   - Granger: avail=False, score=NA
+   - Counterfactual: Independent (`VALID_NON_CIRCULAR`, EF=1.0)
+   - Confidence: orig=0.8312, alt=0.8312, sci_class=HIGH, pres_status=DIAGNOSED
+   - Action: Confirm dispatch limits.
+
+3. Circular Counterfactual Ambiguous Event (`EVT_0002`, inverter `ZoEaEvLYb1n2sOq`) -> PASS
+   - Top-1: Partial_Shading (0.700, sig=1.0) tied with Top-2: String_Module_Degradation (0.700)
+   - Granger: avail=True, score=0.0 (not significant)
+   - Counterfactual: Circular Consistency-Only (`VALID_CIRCULAR`, EF=1.0)
+   - Confidence: orig=0.7000, alt=0.5714, sci_class=HIGH (alt=MEDIUM), pres_status=NEEDS INVESTIGATION
+   - Action: Inspect for obstructions.
+
+4. Unavailable Counterfactual Event (`EVT_0030`, inverter `zBIq5rxdHJRwDNY`) -> PASS
+   - Top-1: Inverter_Fault (score=1.0, sig=1.0, Top-2=Partial_Shading 0.550)
+   - Granger: avail=False, score=NA
+   - Counterfactual: Unavailable (`UNAVAILABLE_ZERO_DC`, EF=NA)
+   - Confidence: orig=NA, alt=NA, sci_class=UNKNOWN / NEEDS INVESTIGATION, pres_status=UNKNOWN
+   - Action: Manual site investigation.
+
+5. Unexplained Low-Confidence UNKNOWN Event (`EVT_0014`, inverter `1BY6WEcLGh8j5v7`) -> PASS
+   - Top-1: Inverter_Fault (0.7571, sig=1.0, Top-2=String_Module_Degradation 0.7414)
+   - Granger: avail=True, score=0.1908
+   - Counterfactual: Independent (Unexplained DC Trip, EF=0.0)
+   - Confidence: orig=0.2063, alt=0.2063, sci_class=UNKNOWN / NEEDS INVESTIGATION, pres_status=UNKNOWN
+   - Action: Manual site investigation.
+
+----------------------------------------------------------------------------------------------
+3. FUNCTIONAL & SCIENTIFIC CONSTRAINT CHECKS
+----------------------------------------------------------------------------------------------
+- Main Dashboard KPIs, root-cause bar chart, recent queue & clickable View Diagnosis ...... PASS
+- Event-history filters (Root Cause, Date, Inverter, Confidence Class, Status) & CSV ........ PASS
+- Individual Event Diagnosis PDF (%PDF verified) & CSV exports .............................. PASS
+- Zero read/import of test_set_labels.csv in app.py ......................................... PASS
+- 28/28 protected SHA-256 outputs untouched by dashboard execution .......................... PASS
+==============================================================================================

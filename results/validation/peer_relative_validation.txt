@@ -1,0 +1,11 @@
+========================================================================================
+PV-RCA STAGE 1 VALIDATION REPORT (src/11_peer_relative_detection.py)
+========================================================================================
+[PASS] 1. Train-only normalization fit (split=='train' & valid_physics)
+[PASS] 2. Leave-one-out & peer count guard (>=5 valid peers)
+[PASS] 3. Low-irradiance denominator floor (>=0.10 norm, finite ratios)
+[PASS] 4. Nighttime & missing-weather excluded from is_valid_peer
+[PASS] 5. Zero injection label columns leaked into detection features/flags
+[PASS] 6. Original consensus baseline reproduced identically in comparison (11/70)
+[PASS] 7. Baseline snapshot files preserved byte-for-byte
+========================================================================================

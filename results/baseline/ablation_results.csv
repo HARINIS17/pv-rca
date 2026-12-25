@@ -1,0 +1,65 @@
+ablation_track,config_role,configuration,fault_category,n_obs_valid_physics,n_obs_evaluated,obs_precision,obs_recall,obs_f1,n_total_injections,n_matched_events,event_detection_rate,mean_detection_delay_min,median_detection_delay_min,n_detected_events_total,n_baseline_only_events,n_hybrid_events,n_newly_detected_inj_overlap,n_unmatched_new_events,unmatched_events_per_day_proxy,top1_accuracy,top1_accuracy_std,top2_accuracy,top2_accuracy_std,attribution_coverage,notes
+detection,primary_ablation,physics_only,ALL,14872.0,14872.0,0.47904191616766467,0.03008084226358338,0.056607111268353084,70,8,0.11428571428571428,3.75,0.0,51.0,9.0,0.0,38.0,4.0,0.2857142857142857,,,,,,Single detector (physics_flag) grouped with identical 03_detect rules
+detection,primary_ablation,physics_only,soiling,4204.0,4204.0,,0.011655566127497621,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for physics_only.
+detection,primary_ablation,physics_only,partial_shading,62.0,62.0,,0.7419354838709677,,10,8,0.8,3.75,0.0,,,,,,,,,,,,Per-category detection slice for physics_only.
+detection,primary_ablation,physics_only,inverter_fault,90.0,90.0,,0.0,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for physics_only.
+detection,primary_ablation,physics_only,string_degradation,729.0,729.0,,0.08367626886145405,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for physics_only.
+detection,primary_ablation,physics_only,sensor_fault,148.0,148.0,,0.02702702702702703,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for physics_only.
+detection,primary_ablation,physics_only,grid_curtailment,72.0,72.0,,0.0,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for physics_only.
+detection,primary_ablation,physics_only,environmental_transient,14.0,14.0,,0.0,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for physics_only.
+detection,primary_ablation,iforest_only,ALL,14872.0,14872.0,0.37800687285223367,0.020680579056213573,0.0392156862745098,70,7,0.1,0.0,0.0,44.0,12.0,1.0,19.0,12.0,0.8571428571428571,,,,,,Single detector (iforest_flag) grouped with identical 03_detect rules
+detection,primary_ablation,iforest_only,soiling,4204.0,4204.0,,0.006898192197906755,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for iforest_only.
+detection,primary_ablation,iforest_only,partial_shading,62.0,62.0,,0.016129032258064516,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for iforest_only.
+detection,primary_ablation,iforest_only,inverter_fault,90.0,90.0,,0.17777777777777778,,10,1,0.1,0.0,0.0,,,,,,,,,,,,Per-category detection slice for iforest_only.
+detection,primary_ablation,iforest_only,string_degradation,729.0,729.0,,0.02880658436213992,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for iforest_only.
+detection,primary_ablation,iforest_only,sensor_fault,148.0,148.0,,0.08108108108108109,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for iforest_only.
+detection,primary_ablation,iforest_only,grid_curtailment,72.0,72.0,,0.4305555555555556,,10,6,0.6,0.0,7.5,,,,,,,,,,,,Per-category detection slice for iforest_only.
+detection,primary_ablation,iforest_only,environmental_transient,14.0,14.0,,0.0,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for iforest_only.
+detection,primary_ablation,autoencoder_only,ALL,14872.0,14872.0,0.31390134529147984,0.02632073698063546,0.04856895056374675,70,9,0.12857142857142856,8.333333333333334,0.0,86.0,10.0,1.0,27.0,48.0,3.4285714285714284,,,,,,Single detector (autoencoder_flag) grouped with identical 03_detect rules
+detection,primary_ablation,autoencoder_only,soiling,4204.0,4204.0,,0.011655566127497621,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for autoencoder_only.
+detection,primary_ablation,autoencoder_only,partial_shading,62.0,62.0,,0.016129032258064516,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for autoencoder_only.
+detection,primary_ablation,autoencoder_only,inverter_fault,90.0,90.0,,0.4,,10,3,0.3,20.0,0.0,,,,,,,,,,,,Per-category detection slice for autoencoder_only.
+detection,primary_ablation,autoencoder_only,string_degradation,729.0,729.0,,0.0054869684499314125,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for autoencoder_only.
+detection,primary_ablation,autoencoder_only,sensor_fault,148.0,148.0,,0.0472972972972973,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for autoencoder_only.
+detection,primary_ablation,autoencoder_only,grid_curtailment,72.0,72.0,,0.5694444444444444,,10,6,0.6,2.5,7.5,,,,,,,,,,,,Per-category detection slice for autoencoder_only.
+detection,primary_ablation,autoencoder_only,environmental_transient,14.0,14.0,,0.14285714285714285,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for autoencoder_only.
+detection,primary_ablation,full_consensus_2of4,ALL,14872.0,14872.0,0.47280334728033474,0.021244594848655762,0.04066210867218424,70,11,0.15714285714285714,9.545454545454545,15.0,32.0,13.0,1.0,18.0,0.0,0.0,,,,,,"2-of-4 consensus across physics, group, iforest, autoencoder"
+detection,primary_ablation,full_consensus_2of4,soiling,4204.0,4204.0,,0.003330161750713606,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for full_consensus_2of4.
+detection,primary_ablation,full_consensus_2of4,partial_shading,62.0,62.0,,0.3709677419354839,,10,5,0.5,18.0,15.0,,,,,,,,,,,,Per-category detection slice for full_consensus_2of4.
+detection,primary_ablation,full_consensus_2of4,inverter_fault,90.0,90.0,,0.13333333333333333,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for full_consensus_2of4.
+detection,primary_ablation,full_consensus_2of4,string_degradation,729.0,729.0,,0.038408779149519894,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for full_consensus_2of4.
+detection,primary_ablation,full_consensus_2of4,sensor_fault,148.0,148.0,,0.033783783783783786,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for full_consensus_2of4.
+detection,primary_ablation,full_consensus_2of4,grid_curtailment,72.0,72.0,,0.4305555555555556,,10,6,0.6,2.5,7.5,,,,,,,,,,,,Per-category detection slice for full_consensus_2of4.
+detection,primary_ablation,full_consensus_2of4,environmental_transient,14.0,14.0,,0.0,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for full_consensus_2of4.
+detection,supplementary_comparison,group_only_supplementary,ALL,14872.0,14738.0,0.4166666666666667,0.023500658018424516,0.04449190247374978,70,5,0.07142857142857142,18.0,15.0,40.0,10.0,0.0,22.0,8.0,0.5714285714285714,,,,,,Single detector (group_flag) grouped with identical 03_detect rules
+detection,supplementary_comparison,group_only_supplementary,soiling,4204.0,4160.0,,0.007373929590865842,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for group_only_supplementary.
+detection,supplementary_comparison,group_only_supplementary,partial_shading,62.0,62.0,,0.4032258064516129,,10,5,0.5,18.0,15.0,,,,,,,,,,,,Per-category detection slice for group_only_supplementary.
+detection,supplementary_comparison,group_only_supplementary,inverter_fault,90.0,87.0,,0.0,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for group_only_supplementary.
+detection,supplementary_comparison,group_only_supplementary,string_degradation,729.0,728.0,,0.08641975308641975,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for group_only_supplementary.
+detection,supplementary_comparison,group_only_supplementary,sensor_fault,148.0,145.0,,0.02027027027027027,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for group_only_supplementary.
+detection,supplementary_comparison,group_only_supplementary,grid_curtailment,72.0,72.0,,0.041666666666666664,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for group_only_supplementary.
+detection,supplementary_comparison,group_only_supplementary,environmental_transient,14.0,14.0,,0.0,,10,0,0.0,,,,,,,,,,,,,,Per-category detection slice for group_only_supplementary.
+attribution,primary_ablation,signature_only,ALL,,,,,,70,11,,,,,,,,,,0.9090909090909091,0.0,0.9090909090909091,0.0,0.15714285714285714,Evaluated on 11 matched consensus events (>=50% overlap).
+attribution,primary_ablation,signature_only,soiling,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_only,partial_shading,,,,,,10,5,,,,,,,,,,1.0,0.0,1.0,0.0,0.5,Matched n=5.
+attribution,primary_ablation,signature_only,inverter_fault,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_only,string_degradation,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_only,sensor_fault,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_only,grid_curtailment,,,,,,10,6,,,,,,,,,,0.8333333333333334,0.0,0.8333333333333334,0.0,0.6,Matched n=6.
+attribution,primary_ablation,signature_only,environmental_transient,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_plus_granger,ALL,,,,,,70,11,,,,,,,,,,0.8181818181818182,0.0,0.9090909090909091,0.0,0.15714285714285714,Evaluated on 11 matched consensus events (>=50% overlap).
+attribution,primary_ablation,signature_plus_granger,soiling,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_plus_granger,partial_shading,,,,,,10,5,,,,,,,,,,0.8,0.0,1.0,0.0,0.5,Matched n=5.
+attribution,primary_ablation,signature_plus_granger,inverter_fault,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_plus_granger,string_degradation,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_plus_granger,sensor_fault,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,signature_plus_granger,grid_curtailment,,,,,,10,6,,,,,,,,,,0.8333333333333334,0.0,0.8333333333333334,0.0,0.6,Matched n=6.
+attribution,primary_ablation,signature_plus_granger,environmental_transient,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,random_baseline,ALL,,,,,,70,11,,,,,,,,,,0.14281818181818182,0.10213510826680142,0.2899090909090909,0.1337149565567081,0.15714285714285714,"Deterministic random permutation baseline (seed=42, trials=1000)."
+attribution,primary_ablation,random_baseline,soiling,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,random_baseline,partial_shading,,,,,,10,5,,,,,,,,,,0.14880000000000002,0.15761790318172425,0.2906,0.20067862843838633,0.5,Mean+/-SD over 1000 random trials.
+attribution,primary_ablation,random_baseline,inverter_fault,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,random_baseline,string_degradation,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,random_baseline,sensor_fault,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
+attribution,primary_ablation,random_baseline,grid_curtailment,,,,,,10,6,,,,,,,,,,0.1378333333333333,0.13619213743200556,0.28933333333333333,0.18344810918709378,0.6,Mean+/-SD over 1000 random trials.
+attribution,primary_ablation,random_baseline,environmental_transient,,,,,,10,0,,,,,,,,,,,,,,0.0,Zero matched events >= 50%; accuracy NA.
